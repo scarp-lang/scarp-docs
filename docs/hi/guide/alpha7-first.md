@@ -1,9 +1,9 @@
 # Scarp v0.0.7 में पहला कदम
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-यह पाठ [प्रकाशित v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.3) के interpreter तथा experimental Rust API की सीमाएँ बताता है।
+यह पाठ [प्रकाशित v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.5) के interpreter तथा experimental Rust API की सीमाएँ बताता है।
 
 ## Fixed arrays जोड़ना
 
@@ -53,3 +53,5 @@ Experimental x86-64 ELF64 Rust API में 16 तक required integer argument
 Compiler के [array example](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/examples/array_concat.srp), [integer example](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/examples/integer_reductions.srp) और [native contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-elf64.md) immutable source पर हैं।
 
 Alpha.3 की नई सुविधाओं और उनकी सीमाओं के लिए [Generic functions](/hi/guide/v007-alpha3-generics-strings) तथा [Native aggregate locals](/hi/guide/native-aggregate-locals) पढ़ें।
+
+[Alpha.5 tensors और native-exe पाठ](/hi/guide/tensors-and-native-alpha5)।

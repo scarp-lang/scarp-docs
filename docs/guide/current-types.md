@@ -1,9 +1,9 @@
 # Current Scarp type system
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-This reference describes the source type model of [published v0.0.7-alpha.3](/releases/v0.0.7-alpha.3). Install only from [official downloads](https://scarp-lang.github.io/downloads/). Types describe values and allowed operations; a mutable binding does not imply mutable backing storage. A successful interpreter example does not establish native-backend support.
+This reference describes the source type model of [published v0.0.7-alpha.5](/releases/v0.0.7-alpha.5). Install only from [official downloads](https://scarp-lang.github.io/downloads/). Types describe values and allowed operations; a mutable binding does not imply mutable backing storage. A successful interpreter example does not establish native-backend support.
 
 ## Choosing a type
 
@@ -162,3 +162,5 @@ For each example, save its Scarp block as a separate source file and run it usin
 For target layout, see [experimental native value layout](/guide/native-layout). The planner alone does not imply native execution. Alpha.3 separately supports private bounded flat aggregate locals.
 
 For alpha.3 additions and their limits, see [generics and strings](/guide/v007-alpha3-generics-strings) and [native aggregate locals](/guide/native-aggregate-locals).
+
+For new shaped `tensor<float, ...>` values and fixed-width integers, see the [alpha.5 guide](/guide/tensors-and-native-alpha5).

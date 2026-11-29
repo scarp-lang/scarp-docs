@@ -1,9 +1,9 @@
 # Generic functions and string operators
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-This lesson targets published [v0.0.7-alpha.3](/releases/v0.0.7-alpha.3). Examples target the interpreter, not a native executable.
+This lesson preserves examples first introduced with alpha.3 and supported by [current v0.0.7-alpha.5](/releases/v0.0.7-alpha.5). Examples target the interpreter, not the native-exe subset.
 
 ## Type inference
 
@@ -109,3 +109,5 @@ second
 A function may declare up to 64 type parameters; specialization is limited to 256 distinct instances, with expanded-source and plan-node budgets. User-defined generic records, variants and callable values are not supported.
 
 [Pinned generic contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/generic-functions.md) · [Pinned string contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/string-operators.md).
+
+For source tensors and native-exe introduced in alpha.5, read the [current guide](/guide/tensors-and-native-alpha5).

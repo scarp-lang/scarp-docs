@@ -1,8 +1,8 @@
 # Current Scarp compiler reference
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-**Current published snapshot:** [v0.0.7-alpha.3](/releases/v0.0.7-alpha.3), published November 27, 2026. This page describes **verified current behavior**, not a promise of stable syntax across future prereleases.
+**Current published snapshot:** [v0.0.7-alpha.5](/releases/v0.0.7-alpha.5), published November 29, 2026. This page describes **verified current behavior**, not a promise of stable syntax across future prereleases.
 
 ## CLI and entrypoint selection
 
@@ -65,14 +65,20 @@ File-level `funcra` supports explicit `::<...>` type arguments, contextual infer
 
 Alpha.19 introduced checked named/exported callable handles, signature/effect-constrained slots and cumulative execution receipts. Alpha.20 extends host argument admission to strings inside composite values, counted by logical UTF-8 occurrence. These quotas do not bound total process memory.
 
-The experimental native-object backend accepts pure integer functions, up to sixteen required arguments, and bounded nonrecursive direct calls within a file. The new CLI emits relocatable x86-64 ELF64 objects only. Work and call-stack bounds are checked; the ABI is experimental. See the [native-object tutorial](/guide/native-object) and [tagged compiler contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-elf64.md).
+The experimental native-object backend accepts pure integer functions, up to sixteen required arguments, and bounded nonrecursive direct calls within a file. The new CLI emits relocatable x86-64 ELF64 objects only. Work and call-stack bounds are checked; the ABI is experimental. See the [native-object tutorial](/guide/native-object) and [tagged compiler contract](https://github.com/scarp-lang/scarp/blob/e36ad4164244742bdfea65465783e274686dacda/docs/native-elf64.md).
 
 Read the [current release guide](/guide/alpha7-first) for array concatenation, integer reductions and native limitations.
 
 ## What remains outside this compiler
 
-ELF64 object emission is now exposed through an experimental CLI; C11 emission and checked aggregate layout planning remain Rust host APIs. Neither provides general executable compilation. Native recursion, external calls, heap-backed values and general aggregate parameters/results remain unsupported. Private flat integer/Boolean arrays, tuples and records are supported as bounded native stack locals. Scarp remains an experimental interpreter, with no stable compiler or standard-library compatibility promise.
+ELF64 object emission is now exposed through an experimental CLI; C11 emission and checked aggregate layout planning remain Rust host APIs. Only the separate bounded alpha.5 native-exe command emits a Linux executable; earlier APIs are not general-purpose executable compilers. The native-exe subset excludes recursion, I/O, external calls, heap-backed data and general aggregates; the object API has separate bounded recursion support. Private flat integer/Boolean arrays, tuples and records are supported as bounded native stack locals. Scarp remains an experimental interpreter, with no stable compiler or standard-library compatibility promise.
 
 ## Download and evidence
 
-Use [official downloads](https://scarp-lang.github.io/downloads/), the [current installation guide](/guide/install-latest), the [current language lesson](/guide/alpha7-first), and [immutable compiler source](https://github.com/scarp-lang/scarp/tree/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5). Archived versioned pages are **retired from current documentation discovery**, though their source and test evidence remain in Git.
+Use [official downloads](https://scarp-lang.github.io/downloads/), the [current installation guide](/guide/install-latest), the [current language lesson](/guide/alpha7-first), and [immutable compiler source](https://github.com/scarp-lang/scarp/tree/e36ad4164244742bdfea65465783e274686dacda). Archived versioned pages are **retired from current documentation discovery**, though their source and test evidence remain in Git.
+
+## Alpha.5: tensors and bounded Linux executables
+
+`tensor<float, ...>` includes shape in the type. Immutable source tensors support checked indexing, broadcasting, batched `matmul`, gradients and bounded SGD/Adam/AdamW updates. Signed `i8`–`i128` and unsigned `u8`–`u128` require explicit checked conversions. `scarp native-exe` emits a Linux x86-64 executable for a bounded pure scalar subset only; it is not a general compiler. `scarp exec` remains interpreted.
+
+[Alpha.5 detailed lesson](/guide/tensors-and-native-alpha5) · [Published release](/releases/v0.0.7-alpha.5).

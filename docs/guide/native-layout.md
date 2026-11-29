@@ -1,7 +1,7 @@
 # Experimental native value layout
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
 The alpha.3 Rust host API computes target layouts without serializing values or executing native aggregates. Interpreter storage is a separate representation.
 

@@ -1,9 +1,9 @@
 # First steps with Scarp v0.0.7
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-This lesson targets the interpreter and experimental native backend in [published v0.0.7-alpha.3](/releases/v0.0.7-alpha.3).
+This lesson targets the interpreter and experimental native backend in [published v0.0.7-alpha.3](/releases/v0.0.7-alpha.5).
 
 ## Join fixed arrays
 
@@ -46,10 +46,12 @@ print(integer_lcm(3, 0, 5));
 
 The interpreter can reuse a bounded set of frame buffers after ordinary calls. Returned immutable values remain valid across subsequent calls. This is not a process RAM cap or general cycle collector.
 
-The experimental x86-64 ELF64 Rust API supports up to 16 required integer arguments, scalar conditional expressions, counted repeats and nested loop control. Its ABI is provisional. `scarp exec` still interprets source. Alpha.2 adds an experimental `scarp native-object` command and nonrecursive same-file direct calls. General executable linking and external calls remain unsupported. Read the [native-object tutorial](/guide/native-object).
+The experimental x86-64 ELF64 Rust API supports up to 16 required integer arguments, scalar conditional expressions, counted repeats and nested loop control. Its ABI is provisional. `scarp exec` still interprets source. Alpha.2 adds an experimental `scarp native-object` command and nonrecursive same-file direct calls. A separate alpha.5 native-exe command now emits bounded Linux scalar executables; general executable linking and external calls remain unsupported. Read the [native-object tutorial](/guide/native-object).
 
 ## Source evidence
 
 Immutable upstream evidence: [array example](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/examples/array_concat.srp), [integer example](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/examples/integer_reductions.srp), and [native contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-elf64.md).
 
 For alpha.3 additions and their limits, see [generics and strings](/guide/v007-alpha3-generics-strings) and [native aggregate locals](/guide/native-aggregate-locals).
+
+[Alpha.5 tensor and native executable lesson](/guide/tensors-and-native-alpha5).
