@@ -22,9 +22,9 @@
 
 | सत्यापित v0.0.7-alpha.5 archive | SHA-256 |
 | --- | --- |
-| Windows x64 `scarp-0.0.7-alpha.3-x86_64-pc-windows-msvc.zip` | `082c2081e5db146627f31b6fa00c772f59ab4110afc3904fa8947a6739d3816b` |
-| Linux x64 `scarp-0.0.7-alpha.3-x86_64-unknown-linux-gnu.tar.gz` | `7132863023b7eeb9ac4d8a519e9d7a7f749bd09bfd1b2b3241859d9b6595e6d4` |
-| macOS ARM64 `scarp-0.0.7-alpha.3-aarch64-apple-darwin.tar.gz` | `d9f59f97eb4f14b514644b5e2fae3889e327c826e075037c21ede0f8cee5c019` |
+| Windows x64 `scarp-0.0.7-alpha.5-x86_64-pc-windows-msvc.zip` | `082c2081e5db146627f31b6fa00c772f59ab4110afc3904fa8947a6739d3816b` |
+| Linux x64 `scarp-0.0.7-alpha.5-x86_64-unknown-linux-gnu.tar.gz` | `7132863023b7eeb9ac4d8a519e9d7a7f749bd09bfd1b2b3241859d9b6595e6d4` |
+| macOS ARM64 `scarp-0.0.7-alpha.5-aarch64-apple-darwin.tar.gz` | `d9f59f97eb4f14b514644b5e2fae3889e327c826e075037c21ede0f8cee5c019` |
 
 ये hash **सिर्फ** [प्रकाशित v0.0.7-alpha.5 archives](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5) के लिए हैं। Hash सही होना experimental software के production-ready होने की गारंटी नहीं है। Mismatch होने पर **आगे न बढ़ें**।
 

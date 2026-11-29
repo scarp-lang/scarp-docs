@@ -22,9 +22,9 @@ After selecting the download, confirm the archive's **actual version** on the [o
 
 | Verified v0.0.7-alpha.5 archive | SHA-256 |
 | --- | --- |
-| Windows x64 `scarp-0.0.7-alpha.3-x86_64-pc-windows-msvc.zip` | `082c2081e5db146627f31b6fa00c772f59ab4110afc3904fa8947a6739d3816b` |
-| Linux x64 `scarp-0.0.7-alpha.3-x86_64-unknown-linux-gnu.tar.gz` | `7132863023b7eeb9ac4d8a519e9d7a7f749bd09bfd1b2b3241859d9b6595e6d4` |
-| macOS ARM64 `scarp-0.0.7-alpha.3-aarch64-apple-darwin.tar.gz` | `d9f59f97eb4f14b514644b5e2fae3889e327c826e075037c21ede0f8cee5c019` |
+| Windows x64 `scarp-0.0.7-alpha.5-x86_64-pc-windows-msvc.zip` | `082c2081e5db146627f31b6fa00c772f59ab4110afc3904fa8947a6739d3816b` |
+| Linux x64 `scarp-0.0.7-alpha.5-x86_64-unknown-linux-gnu.tar.gz` | `7132863023b7eeb9ac4d8a519e9d7a7f749bd09bfd1b2b3241859d9b6595e6d4` |
+| macOS ARM64 `scarp-0.0.7-alpha.5-aarch64-apple-darwin.tar.gz` | `d9f59f97eb4f14b514644b5e2fae3889e327c826e075037c21ede0f8cee5c019` |
 
 Those digests apply **only** to [the published v0.0.7-alpha.5 artifacts](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5). The hash matching is an integrity check, not a guarantee that experimental software is production-ready. If a hash fails to match, **stop**.
 
