@@ -25,7 +25,7 @@ export function checkSnippetPolicy(markdown: string): SnippetIssue[] {
   // published alpha.4 side demonstrates new project verbs.
   const alpha18Cli = ['v0.0.6-alpha.18', 'v0.0.6-alpha.19', 'v0.0.6-alpha.20', 'v0.0.7-alpha.1', 'v0.0.7-alpha.2', 'v0.0.7-alpha.3', 'v0.0.7-alpha.4', 'v0.0.7-alpha.5'].some(tag =>
     markdown.includes('<!-- scarp-cli-release: ' + tag + ' -->'))
-  const nativeObjectCli = ['v0.0.7-alpha.2', 'v0.0.7-alpha.3'].some(tag => markdown.includes('<!-- scarp-cli-release: '+tag+' -->'))
+  const nativeObjectCli = ['v0.0.7-alpha.2', 'v0.0.7-alpha.3', 'v0.0.7-alpha.4', 'v0.0.7-alpha.5'].some(tag => markdown.includes('<!-- scarp-cli-release: '+tag+' -->'))
   const alpha10Cli = alpha18Cli ||
     markdown.includes('<!-- scarp-cli-release: v0.0.6-alpha.17 -->') ||
     markdown.includes('<!-- scarp-cli-release: v0.0.6-alpha.10 -->') ||
