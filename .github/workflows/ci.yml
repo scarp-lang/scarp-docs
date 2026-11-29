@@ -866,3 +866,27 @@ jobs:
         run: npm run test:v007-alpha3 -- .compiler-v007-alpha3/target/debug/scarp .compiler-v007-alpha3
       - name: Run upstream language and aggregate regression tests
         run: cargo test --manifest-path .compiler-v007-alpha3/Cargo.toml --locked --offline --test generic_functions --test generic_variant_payloads --test string_operators --test native_object_aggregates
+
+  v007-alpha5-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: scarp-lang/scarp
+          ref: e36ad4164244742bdfea65465783e274686dacda
+          path: .compiler-v007-alpha5
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install TypeScript tooling
+        run: npm install --no-audit --no-fund
+      - name: Verify immutable alpha.5 compiler source
+        run: test "$(git -C .compiler-v007-alpha5 rev-parse HEAD)" = "e36ad4164244742bdfea65465783e274686dacda"
+      - name: Build the published alpha.5 compiler
+        run: cargo build --manifest-path .compiler-v007-alpha5/Cargo.toml --locked
+      - name: Run bilingual tensor and native Linux executable conformance
+        run: npm run test:v007-alpha5 -- .compiler-v007-alpha5/target/debug/scarp .compiler-v007-alpha5
+      - name: Test published tensor, fixed-integer and native output contracts
+        run: cargo test --manifest-path .compiler-v007-alpha5/Cargo.toml --locked --test source_tensors --test fixed_width_integer --test native_artifact_output

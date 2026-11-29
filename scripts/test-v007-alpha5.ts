@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { spawnSync } from 'node:child_process'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { extractCodeFences } from './lib/code-fences.ts'
@@ -25,7 +27,7 @@ for(const file of manifest.files){
   const hash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')
   assert.equal(hash,file.blob,'Pinned upstream blob drift: '+file.name)
   assert.equal(file.upstream,'examples/'+file.name)
-  if(process.argv[2]) assert.deepEqual(bytes,readFileSync(join(resolve(process.argv[2]),file.upstream)))
+  if(process.argv[3]) assert.deepEqual(bytes,readFileSync(join(resolve(process.argv[3]),file.upstream)))
 }
 for(const version of ['v0.0.7-alpha.4','v0.0.7-alpha.5']){
   const data=version===evidence.compilerRef?evidence:previous
@@ -53,3 +55,46 @@ for(const prefix of ['','hi/']){
  assert.ok(read('docs/'+prefix+'releases/v0.0.7-alpha.3.md').includes('44a3bb0a91e67570e46ce058a3f6211f8e5db0f5'))
 }
 console.log('PASS: exact published hashes, tagged compiler examples, bilingual code fences and previous release preservation')
+
+if (process.argv[2]) {
+  const compiler = resolve(process.argv[2])
+  const working = mkdtempSync(join(tmpdir(), 'scarp-alpha5-docs-'))
+  const run = (binary: string, args: string[], timeout = 60000) => {
+    const result = spawnSync(binary, args, {
+      cwd: working,
+      encoding: 'utf8',
+      timeout,
+      maxBuffer: 2 * 1024 * 1024
+    })
+    assert.equal(result.error, undefined, String(result.error))
+    assert.notEqual(result.status, null, 'Compiler timed out or terminated by signal')
+    return result
+  }
+  try {
+    const version = run(compiler, ['version'])
+    assert.equal(version.status, 0, version.stderr)
+    assert.equal(version.stdout, 'scarp 0.0.7-alpha.5\n')
+
+    const tensorFile = join(root, 'conformance/v007-alpha5/tensor_learning.srp')
+    const interpreted = run(compiler, ['exec', tensorFile])
+    assert.equal(interpreted.status, 0, interpreted.stderr)
+    assert.equal(interpreted.stderr, '')
+    assert.equal(interpreted.stdout, read('conformance/v007-alpha5/tensor_learning.stdout'))
+
+    if (process.platform === 'linux' && process.arch === 'x64') {
+      const sourceFile = join(root, 'conformance/v007-alpha5/native_linux_exit.srp')
+      const output = join(working, 'scarp-exit')
+      const emitted = run(compiler, ['native-exe', 'linux-x86_64', '1000', '4096',
+        sourceFile, '-o', output])
+      assert.equal(emitted.status, 0, emitted.stderr)
+      const executable = run(output, [])
+      assert.equal(executable.status, 45,
+        'A standalone native executable must return the documented result 45')
+      assert.equal(executable.stdout, '')
+      assert.equal(executable.stderr, '')
+    }
+  } finally {
+    rmSync(working, { recursive: true, force: true })
+  }
+}
+console.log('PASS: published alpha.5 interpreter and Linux native-executable conformance')
