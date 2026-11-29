@@ -60,9 +60,8 @@ jobs:
         run: npm run check:alpha17
       - name: Verify published alpha.18 exec, immutable arrays and Lifetime evidence
         run: npm run check:alpha18
-      - name: Verify bounded English/Hindi search parser, facets and ranking
+      - name: Test bounded bilingual local search query operators and ranking
         run: npm run test:search-engine
-
       - name: Validate Scarp-owned bilingual search and keyboard accessibility
         run: npm run check:hindi-search && npm run test:hindi-search
       - name: Test version-aware bilingual command finder and historical release boundaries
@@ -845,3 +844,51 @@ jobs:
         run: cargo build --manifest-path .compiler-v007-alpha2/Cargo.toml --locked --offline
       - name: Verify bilingual lessons and native object output
         run: npm run test:v007-alpha2 -- .compiler-v007-alpha2/target/debug/scarp
+
+  v007-alpha3-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: scarp-lang/scarp
+          ref: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5
+          path: .compiler-v007-alpha3
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install TypeScript tooling
+        run: npm install --no-audit --no-fund
+      - name: Confirm exact published compiler revision
+        run: test "$(git -C .compiler-v007-alpha3 rev-parse HEAD)" = "44a3bb0a91e67570e46ce058a3f6211f8e5db0f5"
+      - name: Build exact published compiler
+        run: cargo build --manifest-path .compiler-v007-alpha3/Cargo.toml --locked --offline
+      - name: Verify bilingual lessons and pinned examples
+        run: npm run test:v007-alpha3 -- .compiler-v007-alpha3/target/debug/scarp .compiler-v007-alpha3
+      - name: Run upstream language and aggregate regression tests
+        run: cargo test --manifest-path .compiler-v007-alpha3/Cargo.toml --locked --offline --test generic_functions --test generic_variant_payloads --test string_operators --test native_object_aggregates
+
+  v007-alpha5-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: scarp-lang/scarp
+          ref: e36ad4164244742bdfea65465783e274686dacda
+          path: .compiler-v007-alpha5
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install TypeScript tooling
+        run: npm install --no-audit --no-fund
+      - name: Verify immutable alpha.5 compiler source
+        run: test "$(git -C .compiler-v007-alpha5 rev-parse HEAD)" = "e36ad4164244742bdfea65465783e274686dacda"
+      - name: Build the published alpha.5 compiler
+        run: cargo build --manifest-path .compiler-v007-alpha5/Cargo.toml --locked
+      - name: Run bilingual tensor and native Linux executable conformance
+        run: npm run test:v007-alpha5 -- .compiler-v007-alpha5/target/debug/scarp .compiler-v007-alpha5
+      - name: Test published tensor, fixed-integer and native output contracts
+        run: cargo test --manifest-path .compiler-v007-alpha5/Cargo.toml --locked --test source_tensors --test fixed_width_integer --test native_artifact_output

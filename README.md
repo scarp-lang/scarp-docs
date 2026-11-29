@@ -11,7 +11,7 @@ Official TypeScript-generated documentation for the experimental [Scarp Programm
 
 **Compiler:** https://github.com/scarp-lang/scarp
 
-**Latest published compiler:** [v0.0.7-alpha.2](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.2), November 26, 2026, source `638dc4c227f34f1c660be66834bcc0cbdb22dec8`. Experimental native-object CLI, bounded direct calls and Rust aggregate layout queries are published. [English release](docs/releases/v0.0.7-alpha.2.md) · [हिन्दी रिलीज़](docs/hi/releases/v0.0.7-alpha.2.md) · [Current reference](docs/reference/current.md). **For binaries use [the official downloads hub](https://scarp-lang.github.io/downloads/)**; the object-only CLI is experimental; there is no general native executable compiler.
+**Latest published compiler:** [v0.0.7-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5), November 29, 2026, source `e36ad4164244742bdfea65465783e274686dacda`. Source tensors and autodiff, checked fixed-width integers, experimental Linux x86-64 native-exe for bounded pure scalar programs, and checksummed BigInt files. `scarp exec` remains interpreted; no general native compiler.
 
 **Supported documentation policy:** The public site now recommends only the **latest published Scarp prerelease**, via [Official Downloads](https://scarp-lang.github.io/downloads/), the [current English guide](docs/guide/current.md), [हिन्दी वर्तमान गाइड](docs/hi/guide/current.md), and the [current compiler reference](docs/reference/current.md). Older compiler pages are retired from public search, navigation and sitemap, and return noindex migration notices. Their tagged evidence remains in this repository for test reproducibility, not recommended installation.
 
