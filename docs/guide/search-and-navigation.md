@@ -29,7 +29,7 @@ You can combine a section dropdown with a query such as `body:array`. Both const
 
 ## Release accuracy and offline use
 
-Use the [current Scarp guide](/guide/current), [current reference](/reference/current), [official installation guide](/guide/install-latest), and [latest published compiler release](/releases/v0.0.7-alpha.5) to verify commands before running them. Search is not a compiler or a source-code interpreter; it cannot check your installed binary. Historical tutorials cannot be found through current search.
+Use the [current Scarp guide](/guide/current), [current reference](/reference/current), [official installation guide](/guide/install-latest), and [latest published compiler downloads](/releases/v0.0.7-alpha.5) to verify commands before running them. Search is not a compiler or a source-code interpreter; it cannot check your installed binary. Historical tutorials cannot be found through current search.
 
 Once the site and local index are loaded, query evaluation runs entirely in the browser. If JavaScript or the local index fails to load, follow the current guide links directly. Search does not require clipboard access.
 
