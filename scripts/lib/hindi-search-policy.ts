@@ -101,10 +101,12 @@ export function validateHindiLocalSearch(sources: SearchLocalizationSources): st
     if(!page.startsWith('# '))failures.push(name+': search help missing heading')
     requireText(name+' search help',page,[
       'Ctrl+K','⌘+K','Enter','Esc',
-      ']('+prefix+'/guide/learning-path)',
+      ']('+prefix+'/guide/current)',
+      ']('+prefix+'/guide/install-latest)',
+      ']('+prefix+'/reference/current)',
       ']('+prefix+'/releases/'+LATEST_RELEASE+')',
-      ']('+prefix+'/reference/status)',
-      ']('+prefix+'/tooling/cli-alpha6)'
+      'title:tensor', 'body:Lifetime', 'section:guide', 'in:reference',
+      'Ctrl+K', '⌘+K'
     ])
   }
   if((hindi.match(/[\u0900-\u097f]/gu)??[]).length<120){

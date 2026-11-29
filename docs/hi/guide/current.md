@@ -57,3 +57,5 @@ Object-only system programming के लिए [प्रयोगात्म�
 [Generic functions और strings](/hi/guide/v007-alpha3-generics-strings) तथा [Native aggregate locals](/hi/guide/native-aggregate-locals) के नए पाठ पढ़ें।
 
 [Alpha.5 tensors, gradients और native-exe पाठ](/hi/guide/tensors-and-native-alpha5) पढ़ें।
+
+Keyword, exact phrase और section filter खोजने के लिए [वर्तमान हिन्दी search guide](/hi/guide/search-and-navigation) पढ़ें।

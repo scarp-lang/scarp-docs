@@ -15,6 +15,10 @@ const manifest=JSON.parse(readFileSync(join(root,'data/compiler-latest-release.j
 const all=documentationPages(docs)
 const active=currentDocumentationSources(all,manifest.compilerRef)
 const activeRoutes=new Set(active.map(sourceRoute))
+for(const locale of ['', 'hi/']) {
+  assert.ok(active.includes(locale+'guide/search-and-navigation.md'),
+    'Current bilingual search help must be part of active discovery')
+}
 // Published tuple and decimal features must replace the obsolete development preview.
 for(const locale of ['', 'hi/']) {
   const lesson=locale+'guide/alpha20-language.md'

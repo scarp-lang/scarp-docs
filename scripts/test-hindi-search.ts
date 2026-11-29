@@ -49,6 +49,8 @@ mutate('renderer',"locale:view.locale","locale:'en'")
 mutate('renderer',"'दस्तावेज़ खोजें'","'Search documentation'")
 mutate('english','Ctrl+K','Alt+K')
 mutate('hindi','⌘+K','Alt+K')
+mutate('english','title:tensor','title:removed')
+mutate('hindi','section:guide','section:removed')
 mutate('english','](/releases/'+LATEST_RELEASE+')',
   '](/releases/v0.0.5-alpha.1)')
 mutate('hindi','](/hi/releases/'+LATEST_RELEASE+')',
