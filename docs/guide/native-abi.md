@@ -1,7 +1,7 @@
 # Native object ABI and host validation
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
 This guide explains the published alpha.3 experimental SysV AMD64 ABI. First complete [the native-object tutorial](/guide/native-object).
 

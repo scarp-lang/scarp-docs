@@ -1,8 +1,8 @@
 # वर्तमान Scarp compiler reference
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-**प्रकाशित वर्तमान snapshot:** [v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.3), 27 नवंबर 2026। यह पृष्ठ **सत्यापित वर्तमान व्यवहार** बताता है; भविष्य के releases में syntax हमेशा समान रहने की गारंटी नहीं।
+**प्रकाशित वर्तमान snapshot:** [v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5), 29 नवंबर 2026। यह पृष्ठ **सत्यापित वर्तमान व्यवहार** बताता है; भविष्य के releases में syntax हमेशा समान रहने की गारंटी नहीं।
 
 ## CLI और entrypoint चुनाव
 
@@ -65,7 +65,7 @@ File-level `funcra` में explicit `::<...>` type arguments, contextual infe
 
 Alpha.19 ने checked named/exported callable handles, signature/effect constrained slots और cumulative execution receipts दिए। Alpha.20 में composite strings के logical UTF-8 bytes भी quota में गिने जाते हैं। Ledger पूरे process की memory limit नहीं है।
 
-Experimental native-object backend pure integer functions, 16 तक required integer arguments तथा एक ही file के bounded nonrecursive direct calls स्वीकार करता है। नई CLI केवल relocatable x86-64 ELF64 object बनाती है। Work और call-stack bounds जाँचे जाते हैं; ABI experimental है। [Native-object पाठ](/hi/guide/native-object) तथा [tagged compiler contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-elf64.md) देखें।
+Experimental native-object backend pure integer functions, 16 तक required integer arguments तथा एक ही file के bounded nonrecursive direct calls स्वीकार करता है। नई CLI केवल relocatable x86-64 ELF64 object बनाती है। Work और call-stack bounds जाँचे जाते हैं; ABI experimental है। [Native-object पाठ](/hi/guide/native-object) तथा [tagged compiler contract](https://github.com/scarp-lang/scarp/blob/e36ad4164244742bdfea65465783e274686dacda/docs/native-elf64.md) देखें।
 
 [वर्तमान release guide](/hi/guide/alpha7-first) में array concatenation, integer reductions और native सीमाएँ पढ़ें।
 
@@ -75,4 +75,10 @@ ELF64 object emission अब experimental CLI से उपलब्ध है; 
 
 ## आधिकारिक डाउनलोड और प्रमाण
 
-[आधिकारिक Downloads](https://scarp-lang.github.io/downloads/), [वर्तमान इंस्टॉलेशन](/hi/guide/install-latest), [वर्तमान भाषा पाठ](/hi/guide/alpha7-first) तथा [compiler का मूल source](https://github.com/scarp-lang/scarp/tree/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5) पढ़ें। पुराने version-specific pages अब current search/navigation में नहीं दिखते; उनके परीक्षण Git में सुरक्षित हैं।
+[आधिकारिक Downloads](https://scarp-lang.github.io/downloads/), [वर्तमान इंस्टॉलेशन](/hi/guide/install-latest), [वर्तमान भाषा पाठ](/hi/guide/alpha7-first) तथा [compiler का मूल source](https://github.com/scarp-lang/scarp/tree/e36ad4164244742bdfea65465783e274686dacda) पढ़ें। पुराने version-specific pages अब current search/navigation में नहीं दिखते; उनके परीक्षण Git में सुरक्षित हैं।
+
+## Alpha.5: tensors और सीमित Linux executable
+
+`tensor<float, ...>` shape type में शामिल करता है। Immutable source tensors में shape-checked indexing, broadcasting, batched `matmul`, gradient computation और bounded SGD/Adam/AdamW updates उपलब्ध हैं। `i8`–`i128` तथा `u8`–`u128` के लिए explicit checked conversions हैं। `scarp native-exe` Linux x86-64 पर bounded pure scalar subset बनाता है; यह general compiler नहीं और `scarp exec` अभी interpreter है।
+
+[Alpha.5 का पूरा पाठ](/hi/guide/tensors-and-native-alpha5) · [Published release](/hi/releases/v0.0.7-alpha.5).

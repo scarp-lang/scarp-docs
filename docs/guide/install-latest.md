@@ -1,10 +1,10 @@
 # Install the latest published Scarp
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
 **Official download center:** [scarp-lang.github.io/downloads](https://scarp-lang.github.io/downloads/).
 
-As of November 27, 2026, the latest verified published compiler is **[Scarp v0.0.7-alpha.3](/releases/v0.0.7-alpha.3)**, an experimental interpreter prerelease. For the newest available version, including future prereleases, use the official Downloads website rather than the archived installation pages.
+As of November 29, 2026, the latest verified published compiler is **[Scarp v0.0.7-alpha.5](/releases/v0.0.7-alpha.5)**, an experimental interpreter prerelease. For the newest available version, including future prereleases, use the official Downloads website rather than the archived installation pages.
 
 ## Choose your platform
 
@@ -18,15 +18,15 @@ The permanent links check for the newest **published** Scarp release (including 
 
 ## Verify the download before running it
 
-After selecting the download, confirm the archive's **actual version** on the [official downloads page](https://scarp-lang.github.io/downloads/). Verify its SHA-256 against the checksum posted for **that exact version** before extraction or execution. Never assume the v0.0.7-alpha.3 checksum below is valid for a newer archive.
+After selecting the download, confirm the archive's **actual version** on the [official downloads page](https://scarp-lang.github.io/downloads/). Verify its SHA-256 against the checksum posted for **that exact version** before extraction or execution. Never assume the v0.0.7-alpha.5 checksum below is valid for a newer archive.
 
-| Verified v0.0.7-alpha.3 archive | SHA-256 |
+| Verified v0.0.7-alpha.5 archive | SHA-256 |
 | --- | --- |
-| Windows x64 `scarp-0.0.7-alpha.3-x86_64-pc-windows-msvc.zip` | `b92da1ab3f2c0e57daee46b494c66f67165843e8b4040aad02262062a2bbe310` |
-| Linux x64 `scarp-0.0.7-alpha.3-x86_64-unknown-linux-gnu.tar.gz` | `61de8af415f9e9650c3d6865f1821eba799a6fab45e8ff57bc5f4a115f82b989` |
-| macOS ARM64 `scarp-0.0.7-alpha.3-aarch64-apple-darwin.tar.gz` | `7bc234c84b7d21ff359ff2440d5bd179b8c2c3a5105c7cd2e2af7faceb1b2e4e` |
+| Windows x64 `scarp-0.0.7-alpha.5-x86_64-pc-windows-msvc.zip` | `082c2081e5db146627f31b6fa00c772f59ab4110afc3904fa8947a6739d3816b` |
+| Linux x64 `scarp-0.0.7-alpha.5-x86_64-unknown-linux-gnu.tar.gz` | `7132863023b7eeb9ac4d8a519e9d7a7f749bd09bfd1b2b3241859d9b6595e6d4` |
+| macOS ARM64 `scarp-0.0.7-alpha.5-aarch64-apple-darwin.tar.gz` | `d9f59f97eb4f14b514644b5e2fae3889e327c826e075037c21ede0f8cee5c019` |
 
-Those digests apply **only** to [the published v0.0.7-alpha.3 artifacts](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.3). The hash matching is an integrity check, not a guarantee that experimental software is production-ready. If a hash fails to match, **stop**.
+Those digests apply **only** to [the published v0.0.7-alpha.5 artifacts](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5). The hash matching is an integrity check, not a guarantee that experimental software is production-ready. If a hash fails to match, **stop**.
 
 ## Check your installed interpreter
 
@@ -40,7 +40,7 @@ Extract the verified archive to a directory you control and invoke its own binar
 ./scarp version
 ~~~
 
-The printed version should agree with the archive you actually downloaded. For a verified v0.0.7-alpha.3 project, `scarp exec` selects a valid project manifest, then `src/main.srp`, then `main.srp` when no manifest is present; malformed manifests are an error. From the appropriate project directory, with the extracted executable accessible:
+The printed version should agree with the archive you actually downloaded. For a verified v0.0.7-alpha.5 project, `scarp exec` selects a valid project manifest, then `src/main.srp`, then `main.srp` when no manifest is present; malformed manifests are an error. From the appropriate project directory, with the extracted executable accessible:
 
 ~~~sh
 scarp exec

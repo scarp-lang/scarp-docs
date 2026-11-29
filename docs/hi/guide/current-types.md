@@ -1,9 +1,9 @@
 # वर्तमान Scarp type system
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-यह reference [प्रकाशित v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.3) के source types समझाता है। केवल [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से compiler लें। Type बताता है कि value किस प्रकार की है और कौन से operations मान्य हैं। Mutable binding का अर्थ mutable backing storage नहीं है। Interpreter में चलने वाला example अपने आप native backend में समर्थित नहीं होता।
+यह reference [प्रकाशित v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.5) के source types समझाता है। केवल [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से compiler लें। Type बताता है कि value किस प्रकार की है और कौन से operations मान्य हैं। Mutable binding का अर्थ mutable backing storage नहीं है। Interpreter में चलने वाला example अपने आप native backend में समर्थित नहीं होता।
 
 ## सही type चुनें
 
@@ -162,3 +162,5 @@ Interpreter यहाँ बताए source aggregates को चलाता �
 Target layout के लिए [experimental native value layout](/hi/guide/native-layout) पढ़ें।
 
 Alpha.3 की नई सुविधाओं और उनकी सीमाओं के लिए [Generic functions](/hi/guide/v007-alpha3-generics-strings) तथा [Native aggregate locals](/hi/guide/native-aggregate-locals) पढ़ें।
+
+नए `tensor<float, ...>` और fixed-width integers के लिए [Alpha.5 guide](/hi/guide/tensors-and-native-alpha5) पढ़ें।

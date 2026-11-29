@@ -1,9 +1,9 @@
 # Experimental native-object CLI
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-This tutorial targets the published alpha.3 object-only backend. It is not a complete operating-system, kernel or executable compiler.
+This tutorial covers the experimental relocatable native-object backend, not a complete OS, kernel or executable compiler. Alpha.5 separately provides a limited Linux native-exe path.
 
 ## A small call graph
 
@@ -49,10 +49,12 @@ A target such as `x86_64` is invalid; use the explicit `x86_64-none` target. A m
 
 ## What is not supported
 
-Native recursion, external calls, heap-backed values, general aggregate parameters/results, project input and executable linking remain outside this backend. Alpha.3 adds private flat integer/Boolean aggregate stack locals and concrete integer generic specialization. Use `scarp exec` for interpreter execution.
+External calls, heap-backed values, general aggregate parameters/results and executable linking remain outside this object command; bounded native recursion is available in the underlying Rust API. Alpha.3 adds private flat integer/Boolean aggregate stack locals and concrete integer generic specialization. Use `scarp exec` for interpreter execution.
 
-[Current reference](/reference/current) · [Immutable native-object contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-object-output.md) · [Release](/releases/v0.0.7-alpha.3).
+[Current reference](/reference/current) · [Immutable native-object contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-object-output.md) · [Release](/releases/v0.0.7-alpha.5).
 
 [Native ABI and host testing](/guide/native-abi) · [Native value layout](/guide/native-layout).
 
 For alpha.3 additions and their limits, see [generics and strings](/guide/v007-alpha3-generics-strings) and [native aggregate locals](/guide/native-aggregate-locals).
+
+See the [separate alpha.5 Linux native-executable contract](/guide/tensors-and-native-alpha5).

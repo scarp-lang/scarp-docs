@@ -1,9 +1,9 @@
 # Generic functions और string operators
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-यह पाठ प्रकाशित [v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.3) पर आधारित है। उदाहरण interpreter के लिए हैं, native executable के लिए नहीं।
+यह पाठ प्रकाशित [v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.5) पर आधारित है। उदाहरण interpreter के लिए हैं, native executable के लिए नहीं।
 
 ## Type inference
 
@@ -109,3 +109,5 @@ second
 Compiler में प्रति function 64 type parameters और 256 distinct specializations की सीमा है; expanded source और plan node budgets भी लागू हैं। Generic records, variants और callable values अभी उपलब्ध नहीं हैं।
 
 [मूल generic contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/generic-functions.md) · [मूल string contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/string-operators.md).
+
+वर्तमान alpha.5 tensors और नए native-exe नियमों के लिए [नया guide](/hi/guide/tensors-and-native-alpha5) पढ़ें।

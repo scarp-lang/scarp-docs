@@ -35,11 +35,13 @@ export const RELEASES = [
   { tag: 'v0.0.6-alpha.20', label: 'v0.0.6-alpha.20', source: 'b1a9347f93540fdf95b0ddecba4adc55a3b4bb98' },
   { tag: 'v0.0.7-alpha.1', label: 'v0.0.7-alpha.1', source: '996bd5b83c8cb26e98637563729f67bdacc61cd4' },
   { tag: 'v0.0.7-alpha.2', label: 'v0.0.7-alpha.2', source: '638dc4c227f34f1c660be66834bcc0cbdb22dec8' },
-  { tag: 'v0.0.7-alpha.3', label: 'v0.0.7-alpha.3 (latest)', source: '44a3bb0a91e67570e46ce058a3f6211f8e5db0f5' }
+  { tag: 'v0.0.7-alpha.3', label: 'v0.0.7-alpha.3', source: '44a3bb0a91e67570e46ce058a3f6211f8e5db0f5' },
+  { tag: 'v0.0.7-alpha.4', label: 'v0.0.7-alpha.4', source: 'e620bdcb512fbe909b08f1b4cc625865e4cdf339' },
+  { tag: 'v0.0.7-alpha.5', label: 'v0.0.7-alpha.5 (latest)', source: 'e36ad4164244742bdfea65465783e274686dacda' }
 ] as const
 
 export type ReleaseTag = (typeof RELEASES)[number]['tag']
-export const LATEST_RELEASE: ReleaseTag = 'v0.0.7-alpha.3'
+export const LATEST_RELEASE: ReleaseTag = 'v0.0.7-alpha.5'
 
 export const TASKS = [
   { id: 'run-file', en: 'Run a source file', hi: 'Source file चलाएँ', first: 0, reference: '/tooling/cli-alpha1' },
@@ -54,11 +56,12 @@ export const TASKS = [
   { id: 'project-info', en: 'Inspect project metadata', hi: 'Project metadata देखें', first: 12, reference: '/tooling/project-alpha8' },
   { id: 'test-json-v2', en: 'Get structured test failures', hi: 'संरचित test errors देखें', first: 13, reference: '/tooling/test-json-v2-alpha9' },
   { id: 'exec-default', en: 'Run the current project or default entrypoint', hi: 'वर्तमान project या default file चलाएँ', first: 22, reference: '/guide/exec-and-lifetime-alpha18' },
-  { id: 'native-object', en: 'Emit a native ELF64 object', hi: 'Native ELF64 object बनाएँ', first: 26, reference: '/guide/native-object' }
+  { id: 'native-object', en: 'Emit a native ELF64 object', hi: 'Native ELF64 object बनाएँ', first: 26, reference: '/guide/native-object' },
+  { id: 'native-exe', en: 'Build a bounded Linux executable', hi: 'सीमित Linux executable बनाएँ', first: 29, reference: '/guide/tensors-and-native-alpha5' }
 ] as const
 
 export type CommandTask = (typeof TASKS)[number]['id']
-export type NoteKey = 'legacy-run' | 'exec' | 'verify' | 'project' | 'modules' | 'symbols' | 'diagnose' | 'ast' | 'init' | 'test' | 'info' | 'testv2' | 'exec-default' | 'native-object'
+export type NoteKey = 'legacy-run' | 'exec' | 'verify' | 'project' | 'modules' | 'symbols' | 'diagnose' | 'ast' | 'init' | 'test' | 'info' | 'testv2' | 'exec-default' | 'native-object' | 'native-exe'
 
 export interface CommandAdvice {
   release: ReleaseTag
@@ -97,6 +100,8 @@ export function commandAdvice(release: ReleaseTag, task: CommandTask): CommandAd
     case 'exec-default':
       return { ...result, commands: ['scarp exec'],
         reference: '/guide/exec-and-lifetime-alpha18', note: 'exec-default' }
+    case 'native-exe':
+      return { ...result, commands: ['scarp native-exe linux-x86_64 1000 4096 main.srp -o scarp-exit'], note: 'native-exe' }
     case 'native-object':
       return { ...result, commands: ['scarp native-object --json x86_64-none bounded-entry ENTRY 1000 512 FILE.srp -o OUTPUT.o'],
         note: 'native-object' }
@@ -161,6 +166,7 @@ export const FINDER_TEXT = {
       'legacy-run': 'Before alpha.3, use run. The historical check command can evaluate runtime paths; it is not static verify.',
       exec: 'Exec runs through the Scarp interpreter, not a native compiled executable.',
       'exec-default': 'Alpha.18 selects the current project manifest, otherwise src/main.srp then main.srp. A malformed manifest never falls back; exec runs in the interpreter.',
+      'native-exe': 'Alpha.5 emits a bounded pure scalar Linux x86-64 executable. I/O, tensors, heap data and recursion are unsupported; use a new output path.',
       'native-object': 'Since alpha.2 this command emits an experimental ELF64 object, not an executable. ENTRY selects a pure integer function; use a new OUTPUT.o and check the reported stack budget.',
       verify: 'Verify checks source and imports without executing ordinary runtime statements.',
       project: 'Create writes a new directory and refuses to overwrite an existing one. Launch runs its entrypoint through the interpreter.',
@@ -193,6 +199,7 @@ export const FINDER_TEXT = {
       'legacy-run': 'Alpha.3 से पहले run प्रयोग करें। पुराना check runtime के कुछ भाग चलाता है; यह static verify नहीं है।',
       exec: 'Exec, Scarp interpreter से चलता है; native executable compilation नहीं करता।',
       'exec-default': 'Alpha.18 में मौजूदा project manifest, फिर src/main.srp और उसके बाद main.srp चुना जाता है। गलत manifest पर fallback नहीं होता; यह interpreter command है।',
+      'native-exe': 'Alpha.5 से केवल bounded pure scalar Linux x86-64 executable बनता है। I/O, tensors, heap data और recursion समर्थित नहीं; नया output path दें।',
       'native-object': 'Alpha.2 से यह command experimental ELF64 object बनाता है, executable नहीं। ENTRY pure integer function चुनता है; नया OUTPUT.o और reported stack budget जाँचें।',
       verify: 'Verify सामान्य program statements चलाए बिना source और imports की static जाँच करता है।',
       project: 'Create नया directory बनाता है; पुराने folder को overwrite नहीं करता। Launch interpreter से entrypoint चलाता है।',

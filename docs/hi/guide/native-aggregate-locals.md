@@ -1,7 +1,7 @@
 # प्रयोगात्मक native aggregate locals
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
 यह पाठ alpha.3 के bounded integer entry backend का है। Interpreter में source aggregates का समर्थन और native stack locals का सीमित समर्थन अलग हैं।
 
@@ -43,3 +43,5 @@ scarp native-object --json x86_64-none bounded-entry entry 200 4096 aggregate.sr
 इस example में entry(1, 7) का सफल result 17 है; entry(0, 7) का result 7 है। यह bootable kernel या स्थिर aggregate ABI नहीं है।
 
 [Native ABI](/hi/guide/native-abi) · [Layout API](/hi/guide/native-layout) · [Upstream test](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/tests/native_object_aggregates.rs).
+
+[नया alpha.5 native-exe guide](/hi/guide/tensors-and-native-alpha5)।

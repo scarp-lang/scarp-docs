@@ -29,14 +29,14 @@ const sources: FinderSources = {
 assert.deepEqual(validateCommandFinder(sources), [])
 assert.equal(LATEST_RELEASE, RELEASES.at(-1)?.tag)
 assert.equal(commandAdvice('v0.0.6-alpha.6', 'run-file').commands[0], 'scarp exec FILE.srp')
-assert.equal(RELEASES.at(-1)?.source, '44a3bb0a91e67570e46ce058a3f6211f8e5db0f5')
+assert.equal(RELEASES.at(-1)?.source, 'e36ad4164244742bdfea65465783e274686dacda')
 assert.equal(RELEASES.find(entry => entry.tag === 'v0.0.6-alpha.17')?.source, '7831a37939965f557ce746e1d86bf82d3d629f74')
 assert.equal(RELEASES.find(entry => entry.tag === 'v0.0.6-alpha.15')?.source,
   'a21b7b6d942bd1ca9abbbbb522f92f9c8e21e281')
 const expected = new Map<CommandTask,number>([
   ['run-file',0], ['static-verify',2], ['create-project',3],
   ['inspect-project',4], ['inspect-symbols',5], ['diagnose-host',2], ['inspect-ast',2],
-  ['init-project',12], ['test-project',12], ['project-info',12], ['test-json-v2',13], ['exec-default',22], ['native-object',26]
+  ['init-project',12], ['test-project',12], ['project-info',12], ['test-json-v2',13], ['exec-default',22], ['native-object',26], ['native-exe',29]
 ])
 let combinations = 0
 let unavailable = 0
@@ -66,7 +66,7 @@ for (const [index,release] of RELEASES.entries()) {
   }
 }
 assert.equal(combinations,RELEASES.length * TASKS.length)
-assert.equal(unavailable,115,'release-sensitive unsupported capabilities must stay explicit')
+assert.equal(unavailable,144,'release-sensitive unsupported capabilities must stay explicit')
 assert.deepEqual(commandAdvice('v0.0.5-alpha.1','run-file').commands,['scarp run FILE.srp'])
 assert.deepEqual(commandAdvice('v0.0.5-alpha.2','run-file').commands,['scarp run FILE.srp'])
 assert.deepEqual(commandAdvice('v0.0.5-alpha.3','run-file').commands,['scarp exec FILE.srp'])
@@ -111,15 +111,17 @@ for (const release of RELEASES.slice(0,26)) {
   assert.deepEqual(advice.commands,[])
 }
 assert.equal(commandAdvice('v0.0.7-alpha.2','native-object').supported,true)
+assert.deepEqual(commandAdvice('v0.0.7-alpha.4','native-exe').commands,[])
+assert.deepEqual(commandAdvice(LATEST_RELEASE,'native-exe').commands,['scarp native-exe linux-x86_64 1000 4096 main.srp -o scarp-exit'])
 assert.deepEqual(commandAdvice(LATEST_RELEASE,'native-object').commands,['scarp native-object --json x86_64-none bounded-entry ENTRY 1000 512 FILE.srp -o OUTPUT.o'])
 assert.equal(commandAdvice(LATEST_RELEASE,'native-object').reference,'/guide/native-object')
 assert.equal(commandAdvice(LATEST_RELEASE,'native-object').note,'native-object')
 
 type MutableTextSource = Exclude<keyof FinderSources,'pages'>
 const mutations: Array<[MutableTextSource,string,string]> = [
-  ['english','latest published release is [v0.0.7-alpha.3](/releases/v0.0.7-alpha.3)',
+  ['english','latest published release is [v0.0.7-alpha.5](/releases/v0.0.7-alpha.5)',
     'latest published release is [v0.0.6-alpha.8](/releases/v0.0.6-alpha.9)'],
-  ['hindi','नवीनतम प्रकाशित release [v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.3)',
+  ['hindi','नवीनतम प्रकाशित release [v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)',
     'नवीनतम प्रकाशित release [v0.0.6-alpha.9](/hi/releases/v0.0.6-alpha.8)'],
   ['english','<ScarpCommandFinder />','<OutdatedSelector />'],
   ['hindi','<ScarpCommandFinder />','<OutdatedSelector />'],

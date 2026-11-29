@@ -1,7 +1,7 @@
 # प्रयोगात्मक native-object CLI
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
 यह पाठ प्रकाशित alpha.3 के object-only backend पर आधारित है। यह operating system, bootable kernel या executable बनाने का पूरा compiler नहीं है।
 
@@ -51,8 +51,10 @@ Reported peak_stack_bytes इस exact source और selected entry के ल�
 
 Native recursion, external calls, heap-backed values, general aggregate parameters/results, project inputs और executable linking उपलब्ध नहीं हैं। Alpha.3 में private flat integer/Boolean aggregate stack locals तथा concrete integer generic specialization उपलब्ध हैं। Interpreter के लिए `scarp exec` इस्तेमाल करें।
 
-[वर्तमान reference](/hi/reference/current) · [मूल native-object contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-object-output.md) · [Release](/hi/releases/v0.0.7-alpha.3).
+[वर्तमान reference](/hi/reference/current) · [मूल native-object contract](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/native-object-output.md) · [Release](/hi/releases/v0.0.7-alpha.5).
 
 [Native ABI और host testing](/hi/guide/native-abi) · [Native value layout](/hi/guide/native-layout).
 
 Alpha.3 की नई सुविधाओं और उनकी सीमाओं के लिए [Generic functions](/hi/guide/v007-alpha3-generics-strings) तथा [Native aggregate locals](/hi/guide/native-aggregate-locals) पढ़ें।
+
+[Alpha.5 Linux native executable की अलग सीमाएँ](/hi/guide/tensors-and-native-alpha5) पढ़ें।

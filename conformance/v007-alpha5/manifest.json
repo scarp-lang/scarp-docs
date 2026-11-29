@@ -1,0 +1,20 @@
+{
+  "compilerCommit": "e36ad4164244742bdfea65465783e274686dacda",
+  "files": [
+    {
+      "name": "tensor_learning.srp",
+      "upstream": "examples/tensor_learning.srp",
+      "blob": "c59d44ae7545249c8bb67d5964daf8c29b2e2650"
+    },
+    {
+      "name": "tensor_learning.stdout",
+      "upstream": "examples/tensor_learning.stdout",
+      "blob": "38a0ad014e3b776d73ae70f44d0a9050332661a7"
+    },
+    {
+      "name": "native_linux_exit.srp",
+      "upstream": "examples/native_linux_exit.srp",
+      "blob": "63f12015c190ed379f11dc6f3633fea0b38ab8fb"
+    }
+  ]
+}

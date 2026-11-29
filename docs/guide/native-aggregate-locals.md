@@ -1,7 +1,7 @@
 # Experimental native aggregate locals
 
-<!-- scarp-cli-release: v0.0.7-alpha.3 -->
-<!-- scarp-current-source: 44a3bb0a91e67570e46ce058a3f6211f8e5db0f5 -->
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
 This lesson targets alpha.3's bounded integer entry backend. Interpreter aggregates and restricted native stack locals are separate capabilities.
 
@@ -30,7 +30,7 @@ pure funcra entry(i: integer, n: integer) -> integer {
 }
 ~~~
 
-Emit a bounded entry to a new output path. This command produces an object, not an executable.
+Emit a bounded entry to a new output path. The native-object command produces a relocatable object, not an executable. The separate bounded alpha.5 native-exe command is documented in the current guide.
 
 ~~~sh
 scarp native-object --json x86_64-none bounded-entry entry 200 4096 aggregate.srp -o aggregate.o
@@ -43,3 +43,5 @@ Two integer arguments use the scalar ABI. Compare peak_stack_bytes in the JSON r
 For this example, entry(1, 7) yields 17 and entry(0, 7) yields 7 when execution succeeds. This is not a bootable kernel or stable aggregate ABI.
 
 [Native ABI](/guide/native-abi) · [Layout API](/guide/native-layout) · [Upstream test](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/tests/native_object_aggregates.rs).
+
+[Current alpha.5 Linux native executable guide](/guide/tensors-and-native-alpha5).
