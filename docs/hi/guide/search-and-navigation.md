@@ -1,30 +1,40 @@
-# Scarp Docs में खोजें और पृष्ठ खोलें
+# Scarp Docs में वर्तमान दस्तावेज़ खोजें
 
-Scarp के सही keyword, compiler command या किसी प्रकाशित release के example को आधिकारिक दस्तावेज़ में खोज सकते हैं। English और हिन्दी पृष्ठों के लिए **Scarp Docs की अपनी local search** उपलब्ध है। Search queries किसी बाहरी search provider को नहीं भेजी जातीं।
+Scarp Docs में **English और हिन्दी की स्थानीय खोज** उपलब्ध है। Browser इस वेबसाइट से static index लोड करता है; query किसी बाहरी search provider को नहीं भेजता। Search में केवल **वर्तमान प्रकाशित compiler के सक्रिय दस्तावेज़** आते हैं। पुराने releases के bookmark URLs सुरक्षित हैं, लेकिन उनके पृष्ठ search, active navigation और sitemap में नहीं हैं।
 
 ## Search कैसे खोलें?
 
-1. ऊपर navigation में **दस्तावेज़ खोजें** चुनें। Windows/Linux पर **Ctrl+K** तथा macOS पर **⌘+K** भी दबा सकते हैं।
-2. `funcra`, `Scarp.project`, `inspect ast`, `RMS` या `E0034` जैसे keyword लिखें।
-3. Arrow keys से परिणाम बदलें और **Enter** से संबंधित पृष्ठ खोलें। Search बंद करने के लिए **Esc** दबाएँ।
-4. **English / हिन्दी** language switcher से दूसरी भाषा के दस्तावेज़ चुनें और फिर खोजें।
+1. **दस्तावेज़ खोजें** चुनें। Windows/Linux में **Ctrl+K**, macOS में **⌘+K**, या किसी input में typing न करते समय **/** दबाएँ।
+2. `E0063`, `tensor`, `funcra` या कोई अन्य term लिखें।
+3. **दस्तावेज़ अनुभाग** dropdown से शुरुआत, संदर्भ या प्रकाशित releases जैसे section चुनें।
+4. परिणामों में **↓** और **↑** से जाएँ, **Enter** से link खोलें और **Esc** से dialog बंद करें। **Tab** तथा **Shift+Tab** भी काम करते हैं।
 
-Search button के साथ दिखाई देने वाला **K** shortcut, उसके accessible name में भी शामिल है, ताकि screen-reader और keyboard users को एक-समान जानकारी मिले। हिन्दी पृष्ठों में search button, परिणाम न मिलने का संदेश और keyboard सहायता हिन्दी में दिखाई जाती है। Search हिन्दी दस्तावेज़ों को सीधे index करती है; यह English उत्तरों का अपने-आप **अनुवाद नहीं** करती। Scarp code के keywords तथा release tags मूल लिखावट में ही रहते हैं।
+Section बदलने पर query सुरक्षित रहती है। परिणामों की संख्या और कोई परिणाम न मिलने का संदेश screen-reader status region में उपलब्ध होते हैं। हिन्दी पृष्ठों पर हिन्दी search चलती है; दूसरी भाषा के लिए **English / हिन्दी** switcher चुनें।
 
-## सही compiler version चुनें
+## Search operators और filters
 
-Search परिणाम में कोई **पुराना** tutorial भी हो सकता है। Code चलाने से पहले [सात-चरण वाला learning path](/hi/guide/learning-path), [नवीनतम प्रकाशित compiler डाउनलोड](/hi/releases/v0.0.7-alpha.5) और [प्रकाशित feature status](/hi/reference/status) देखें। मुख्य language reference alpha.1 पर आधारित है; नई सुविधाएँ अपने अलग प्रकाशित compiler releases से सत्यापित हैं।
+सभी positive terms का match होना आवश्यक है। किसी term से पहले `-` लिखने पर उस term वाले परिणाम हटते हैं। Quotation marks के भीतर exact phrase खोजा जाता है। Prefix से खोज का क्षेत्र चुन सकते हैं:
 
-सही CLI command पहचानने के लिए [alpha.6 CLI](/hi/tooling/cli-alpha6), [AST inspection](/hi/tooling/inspect-ast-alpha6) तथा [troubleshooting](/hi/tooling/troubleshooting) पढ़ें। [English search help](/guide/search-and-navigation) भी उपलब्ध है।
+| Query | उपयोग |
+| --- | --- |
+| `tensor gradient` | दोनों terms वाले पृष्ठ |
+| `"native executable"` | लगातार आने वाला exact phrase |
+| `E0063 -decimal` | Error code वाले, पर decimal term के बिना |
+| `title:tensor` | केवल page title में term |
+| `body:Lifetime` | Document text में term |
+| `section:guide` | शुरुआत section तक सीमित |
+| `in:reference` | `section:reference` का छोटा रूप |
 
-## कोई परिणाम न मिले तो
+Dropdown filter और query operator एक साथ काम करते हैं। Search case-insensitive है और हिन्दी Unicode text तथा `C++` जैसे identifiers भी पहचानती है। बहुत बड़ी query की लंबाई और terms सीमित रखे जाते हैं। केवल negative terms लिखने पर सभी पृष्ठ नहीं दिखाए जाते।
 
-Keyword की spelling जाँचें, छोटा शब्द खोजें या भाषा बदलें। Local search को परिणाम दिखाने के लिए browser में JavaScript चाहिए, क्योंकि index static website से लोड होता है। Offline Chromium परीक्षण में कोई परिणाम न मिलने वाला संदेश और search button से खोलने के बाद **Esc** दबाने पर keyboard focus वापस आने की भी जाँच होती है। Search विफल होने से यह सिद्ध **नहीं** होता कि compiler में कोई सुविधा नहीं है। ऐसे में [learning path](/hi/guide/learning-path) या [प्रकाशित compiler release](/hi/releases/v0.0.6-alpha.9) से सीधे आगे बढ़ें।
+## वर्तमान compiler और offline search
 
-## Keyboard और clipboard accessibility
+Scarp command चलाने से पहले [वर्तमान शुरुआत](/hi/guide/current), [वर्तमान reference](/hi/reference/current), [आधिकारिक installation](/hi/guide/install-latest) और [नवीनतम प्रकाशित compiler डाउनलोड](/hi/releases/v0.0.7-alpha.5) देखें। Search आपका binary version नहीं पहचानती, और Scarp code execute नहीं करती। पुराने tutorials सक्रिय search में नहीं हैं।
 
-Search में परिणाम आने के बाद **↓** से पहला link, **↑** से आखिरी link चुन सकते हैं। परिणामों में ↑/↓ से आगे-पीछे जाएँ; **Enter** से link खोलें। **Tab** से भी सामान्य क्रम में चल सकते हैं और **Esc** से search बंद कर सकते हैं। Search button से खोलने पर बंद करने के बाद focus उसी button पर लौटता है।
+Index लोड हो जाने के बाद search browser में ही चलती है। JavaScript बंद होने या index उपलब्ध न होने पर current guide links से सीधे आगे बढ़ें। Clipboard permission की जरूरत नहीं है।
 
-[Version-aware Command Finder](/hi/tooling/command-finder) में keyboard से compiler version चुन सकते हैं। पुराने version में अनुपलब्ध commands का स्पष्ट हिन्दी संदेश मिलता है। **कॉपी करें** काम न करे या browser permission मना कर दे, तो command text चयन के लिए उपलब्ध रहता है। स्वचालित Chromium परीक्षण keyboard, अनुमति-अस्वीकृति, 320px layout और reduced-motion की जाँच करते हैं; इन्हें **manual screen-reader या पूर्ण WCAG certification** न समझें।
+## Keyboard accessibility और परीक्षण
 
-Input और tuple से जुड़े पुराने परिणामों के लिए [ऐतिहासिक alpha.6 release](/hi/releases/v0.0.6-alpha.6) का अलग सत्यापित विवरण भी उपलब्ध है।
+Dialog खोलने/बंद करने, section बदलने, result links चुनने और trigger पर focus लौटाने का keyboard समर्थन है। English/Hindi Chromium tests keyboard, section filter, छोटे screen और reduced motion जाँचते हैं। **Automatic tests को manual screen-reader review या WCAG certification न समझें।**
+
+[English search help](/guide/search-and-navigation) भी उपलब्ध है।

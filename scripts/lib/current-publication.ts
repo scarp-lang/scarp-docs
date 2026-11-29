@@ -13,6 +13,7 @@ export function isActiveDocumentationSource(source: string, currentTag: string):
     'index.md',
     'guide/current.md',
     'guide/install-latest.md',
+    'guide/search-and-navigation.md',
     'reference/current.md',
     'community/social.md',
     'community/contributing.md',

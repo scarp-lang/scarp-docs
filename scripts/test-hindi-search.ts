@@ -9,6 +9,7 @@ const root=resolve(fileURLToPath(new URL('..',import.meta.url)))
 const read=(p:string):string=>readFileSync(resolve(root,p),'utf8')
 const pages:SearchLocalizationSources={
   client:read('scripts/scarp-site/client.ts'),
+  engine:read('scripts/scarp-site/search-index.ts'),
   renderer:read('scripts/scarp-site/build.ts'),
   readme:read('README.md'),
   english:read('docs/guide/search-and-navigation.md'),
@@ -26,8 +27,11 @@ function mutate(key:keyof SearchLocalizationSources,from:string,to:string):void{
 // The old VitePress theme is not used by any test or acceptance check here.
 mutate('client',"const hindi=document.documentElement.lang.startsWith('hi')",
   "const hindi=false")
-mutate('client',"entries.filter(e=>e.locale===locale)","entries.filter(e=>true)")
+mutate('engine',"if (page.entry.locale !== options.locale) continue",
+  "if (false) continue")
 mutate('client',"fetch(BASE+'assets/search-index.json')","fetch('https://search.example.com/index')")
+mutate('client',"section:scope.value||undefined",
+  "section:undefined")
 mutate('client',"t('No results found','कोई परिणाम नहीं मिला')",
   "t('No results found','No results found')")
 mutate('client',"dialog.showModal()","dialog.show()")
@@ -38,12 +42,15 @@ mutate('client',"event.key!=='ArrowDown'&&event.key!=='ArrowUp'",
   "event.key!=='Tab'&&event.key!=='Tab'")
 mutate('renderer','aria-keyshortcuts="Control+K Meta+K /"',
   'aria-keyshortcuts="Control+L"')
+mutate('renderer','id="search-scope"','id="missing-scope"')
 mutate('renderer','id="search-status" role="status" aria-live="polite"',
   'id="search-status"')
 mutate('renderer',"locale:view.locale","locale:'en'")
 mutate('renderer',"'दस्तावेज़ खोजें'","'Search documentation'")
 mutate('english','Ctrl+K','Alt+K')
 mutate('hindi','⌘+K','Alt+K')
+mutate('english','title:tensor','title:removed')
+mutate('hindi','section:guide','section:removed')
 mutate('english','](/releases/'+LATEST_RELEASE+')',
   '](/releases/v0.0.5-alpha.1)')
 mutate('hindi','](/hi/releases/'+LATEST_RELEASE+')',
@@ -57,4 +64,4 @@ mutate('readme','docs/hi/guide/search-and-navigation.md',
 assert.ok(validateHindiLocalSearch({...pages,
   hindi:pages.hindi.replace(/[\u0900-\u097f]/gu,'')}).length>0,
   'Removing all Hindi script must fail')
-console.log('PASS: 21 owned-search localization, ARIA, network, keyboard and release-drift regressions')
+console.log('PASS: 23 owned-search localization, ARIA, network, keyboard and release-drift regressions')

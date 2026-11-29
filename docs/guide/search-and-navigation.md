@@ -1,30 +1,40 @@
-# Search and navigate Scarp Docs
+# Search and navigate current Scarp Docs
 
-Find an implemented feature, an exact CLI command or a release-specific example without leaving the official documentation. Scarp Docs provides **local Scarp Docs search** for both English and Hindi pages; it does **not** send search terms to an external search provider.
+Search is a **local, English/Hindi-aware documentation feature**. The browser downloads a static index from this site; it does not send your query to a third-party search service. The index includes **current published compiler documentation only**. Retired release documents still have their original bookmarked URLs but are excluded from active search, navigation and the sitemap.
 
-## Open search
+## Start a search
 
-1. Click **Search** in the navigation bar, or press **Ctrl+K** on Windows/Linux or **⌘+K** on macOS.
-2. Enter a term such as `funcra`, `Scarp.project`, `inspect ast`, `RMS` or an error code such as `E0034`.
-3. Use the arrow keys to move through results and **Enter** to open one. Press **Esc** to close search.
-4. Choose the **English / हिन्दी** language switcher to search the other translated set of pages.
+1. Select **Search documentation**, press **Ctrl+K** on Windows/Linux, press **⌘+K** on macOS, or use the **/** shortcut when not typing in a field.
+2. Type a keyword, phrase, CLI command or error code (for example `E0063`).
+3. Use the **Documentation section** dropdown to restrict results to Getting started, Reference, Published releases or another available section.
+4. Press **↓**/**↑** to focus results, **Enter** to open the selected link, or **Esc** to close the dialog. **Tab** and **Shift+Tab** also work.
 
-The keyboard shortcut shown in the search trigger is part of its accessible name, so its text remains consistent for keyboard and screen-reader users. The search dialog follows the current documentation locale. The **Hindi** interface includes translated search buttons, results messages and keyboard hints. It indexes Hindi documents directly; it is not automatic translation of English answers. Code identifiers and release tags remain written as in the published compiler.
+The section dropdown is keyboard-accessible and never clears your query. The visible result count and empty-result message are announced through a status region. Search matches the language of the current page; switch between **English / हिन्दी** in the site navigation to search the other locale.
 
-## Find the right version
+## Query operators
 
-A search result may come from a **historical** tutorial. Start with the [seven-stage learning path](/guide/learning-path), [latest published compiler downloads](/releases/v0.0.7-alpha.5) or [published feature status](/reference/status) to determine the correct compiler version before running an example. The core language reference remains pinned to alpha.1, while newer guides identify their own prereleases.
+Each positive term must match. Prefix a term with `-` to exclude results containing it. A pair of quotation marks searches a contiguous phrase. Field prefixes narrow where the term is matched:
 
-For exact commands, compare the [alpha.6 CLI](/tooling/cli-alpha6), [AST inspection](/tooling/inspect-ast-alpha6) and [troubleshooting](/tooling/troubleshooting). Use the [Hindi search help](/hi/guide/search-and-navigation) to read these instructions in हिन्दी.
+| Search | Meaning |
+| --- | --- |
+| `tensor gradient` | Both terms must appear |
+| `"native executable"` | Exact phrase in the indexed text |
+| `E0063 -decimal` | Include the error code, exclude decimal references |
+| `title:tensor` | Look in page titles |
+| `body:Lifetime` | Look in page content |
+| `section:guide` | Look within the Getting started section |
+| `in:reference` | Alias for `section:reference` |
 
-## When search shows no results
+You can combine a section dropdown with a query such as `body:array`. Both constraints apply. Filters are case-insensitive, support Hindi text and preserve literal punctuation in identifiers such as `C++`. Extremely long input is bounded rather than producing an unbounded search. A search containing only exclusions returns no results.
 
-Check the spelling of Scarp keywords, use a shorter term, or switch locale using the language menu. Search is provided by Scarp Docs' generated static full-text index and needs JavaScript enabled to display results. The offline Chromium suite also checks the no-results message and that **Esc** returns focus to the search trigger when opened from that button. A failed local index load is not evidence that a compiler feature does not exist: use the [page navigation](/guide/learning-path) or the [compiler's published release notes](/releases/v0.0.6-alpha.9) instead.
+## Release accuracy and offline use
 
-## Keyboard and clipboard accessibility
+Use the [current Scarp guide](/guide/current), [current reference](/reference/current), [official installation guide](/guide/install-latest), and [latest published compiler downloads](/releases/v0.0.7-alpha.5) to verify commands before running them. Search is not a compiler or a source-code interpreter; it cannot check your installed binary. Historical tutorials cannot be found through current search.
 
-After results load, press **↓** to focus the first search link or **↑** to focus the last. Use Up/Down to move between links, **Enter** to open one, and **Esc** to close the dialog. Normal **Tab** navigation remains available. Closing a search opened from its trigger restores focus to that trigger.
+Once the site and local index are loaded, query evaluation runs entirely in the browser. If JavaScript or the local index fails to load, follow the current guide links directly. Search does not require clipboard access.
 
-Use the [version-aware Command Finder](/tooling/command-finder) with the keyboard to select the installed compiler. Older versions explicitly indicate unavailable commands. If **Copy commands** fails or the browser denies clipboard permission, the command block remains keyboard-focusable and can be selected manually. The real Chromium suite tests keyboard navigation, permission denial, 320px layouts and reduced motion. **Automated testing does not replace a manual screen-reader review or constitute WCAG certification.**
+## Accessibility and verification
 
-For version-specific input and tuple search results, the [historical alpha.6 release](/releases/v0.0.6-alpha.6) remains available independently of the newest compiler.
+The dialog supports keyboard open/close, the section selector, result-link navigation, and focus restoration when closed from its trigger. The English and Hindi browser tests cover keyboard interaction, search-scope filtering, small screens and reduced-motion settings. **Automated tests do not replace a manual assistive-technology review or imply WCAG certification.**
+
+Read the [Hindi search guide](/hi/guide/search-and-navigation).

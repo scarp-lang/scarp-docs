@@ -57,3 +57,5 @@ For object-only system programming, read the [experimental native-object tutoria
 Read the new [generics and strings lesson](/guide/v007-alpha3-generics-strings) and [native aggregate locals lesson](/guide/native-aggregate-locals).
 
 Read the [alpha.5 tensors, gradients and native executable guide](/guide/tensors-and-native-alpha5).
+
+For local keyword, phrase and section-filter searches, read the [current bilingual search guide](/guide/search-and-navigation).
