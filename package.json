@@ -136,7 +136,7 @@
     "test:v007-alpha5": "tsx scripts/test-v007-alpha5.ts"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "typescript": "6.0.3",
     "tsx": "4.23.15",
     "playwright": "1.64.1",
