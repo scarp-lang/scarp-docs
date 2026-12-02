@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { comparePublishedCompiler, latestPublishedCompiler, compareCompilerEvidence, requiredCompilerAssets, validateCompilerEvidence, resolveCompilerTag } from './lib/compiler-release-drift.ts'
+import { comparePublishedCompiler, latestPublishedCompiler, compareCompilerEvidence, compilerAssetReadinessIssues, requiredCompilerAssets, validateCompilerEvidence, resolveCompilerTag } from './lib/compiler-release-drift.ts'
 
 const alpha5 = {
   tag_name: 'v0.0.5-alpha.5', prerelease: true, draft: false,
@@ -85,6 +85,29 @@ const next = { ...published, tag_name: 'v0.0.7-alpha.1', published_at: '2026-11-
 const drift = compareCompilerEvidence([published, next], evidence, commit)
 assert.equal(drift.length, 1)
 assert.match(drift[0], /v0\.0\.7-alpha\.1/)
+// Drift is still an error, and the old release's evidence must remain intact.
+const corruptPinned = { ...published, assets: published.assets.map((asset, index) =>
+  index === 0 ? { ...asset, digest: 'sha256:' + '0'.repeat(64) } : asset) }
+assert.ok(compareCompilerEvidence([corruptPinned, next], evidence, commit).some(x => x.includes('digest differs')))
+assert.ok(compareCompilerEvidence([next], evidence, commit).some(x => x.includes('published pinned compiler release')))
+assert.ok(compareCompilerEvidence([published, published, next], evidence, commit).some(x => x.includes('published pinned compiler release')))
+assert.ok(compareCompilerEvidence([{ ...published, draft: true }, next], evidence, commit).some(x => x.includes('published pinned compiler release')))
+assert.deepEqual(compilerAssetReadinessIssues(published), [])
+assert.equal(compilerAssetReadinessIssues(next).length, 7)
+assert.ok(compilerAssetReadinessIssues({ ...published, draft: true }).length)
+assert.ok(compilerAssetReadinessIssues({ ...published, prerelease: false }).length)
+assert.ok(compilerAssetReadinessIssues({ ...published, published_at: 'invalid' }).length)
+assert.ok(compilerAssetReadinessIssues({ ...published, assets: undefined }).length)
+assert.ok(compilerAssetReadinessIssues({ ...published, tag_name: '../invalid' }).length)
+for (const name of assets) {
+  assert.ok(compilerAssetReadinessIssues({ ...published, assets: published.assets.filter(a => a.name !== name) }).some(x => x.includes(name)))
+  assert.ok(compilerAssetReadinessIssues({ ...published, assets: [...published.assets, published.assets.find(a => a.name === name)] }).some(x => x.includes(name)))
+  for (const replacement of [{ digest: null }, { digest: 'invalid' }, { size: 0 }, { size: 1.5 }, { state: 'new' }]) {
+    const changed = published.assets.map(a => a.name === name ? { ...a, ...replacement } : a)
+    assert.ok(compilerAssetReadinessIssues({ ...published, assets: changed }).some(x => x.includes(name)))
+  }
+}
+console.log('PASS: pinned release verification during drift and candidate asset readiness regressions')
 
 const first = 'a'.repeat(40)
 const second = 'b'.repeat(40)
