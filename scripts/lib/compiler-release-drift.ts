@@ -99,13 +99,18 @@ export function compareCompilerEvidence(releases: unknown, manifest: unknown, re
   if (errors.length) return errors
   const pinned = manifest as CompilerReleaseEvidence
   errors.push(...comparePublishedCompiler(releases, pinned.compilerRef, pinned.compilerCommit, resolvedCommit))
-  const latest = latestPublishedCompiler(releases)
-  // If the latest release moved, do not misreport its assets as corruption of the old release.
-  if (!latest || latest.tag_name !== pinned.compilerRef) return errors
-  if (latest.prerelease !== (pinned.status === 'published-prerelease')) errors.push('Remote prerelease status differs from manifest')
-  if (Date.parse(latest.published_at!) !== Date.parse(pinned.releasedAt)) errors.push('Remote publication timestamp differs from manifest')
-  if (!Array.isArray(latest.assets)) return [...errors, 'Remote release asset inventory unavailable']
-  const remote = latest.assets.filter(isObject)
+  // A newer publication must not hide corruption or deletion of the currently
+  // documented release. Compare assets only against the exact pinned tag.
+  const matches = Array.isArray(releases) ? releases.filter(item =>
+    isObject(item) && item.tag_name === pinned.compilerRef && item.draft === false &&
+    typeof item.published_at === 'string' && Number.isFinite(Date.parse(item.published_at))
+  ) as CompilerReleaseRecord[] : []
+  if (matches.length !== 1) return [...errors, 'Expected exactly one published pinned compiler release: ' + pinned.compilerRef]
+  const published = matches[0]!
+  if (published.prerelease !== (pinned.status === 'published-prerelease')) errors.push('Remote prerelease status differs from manifest')
+  if (Date.parse(published.published_at!) !== Date.parse(pinned.releasedAt)) errors.push('Remote publication timestamp differs from manifest')
+  if (!Array.isArray(published.assets)) return [...errors, 'Remote release asset inventory unavailable']
+  const remote = published.assets.filter(isObject)
   for (const name of requiredCompilerAssets(pinned.compilerRef)) {
     const matches = remote.filter(asset => asset.name === name)
     if (matches.length !== 1) {
@@ -116,6 +121,31 @@ export function compareCompilerEvidence(releases: unknown, manifest: unknown, re
     if (asset.state !== 'uploaded' || typeof asset.size !== 'number' ||
         !Number.isSafeInteger(asset.size) || asset.size <= 0) errors.push('Asset is not a nonempty completed upload: ' + name)
     if (asset.digest !== pinned.assetDigests[name]) errors.push('Published asset digest differs from pinned digest: ' + name)
+  }
+  return errors
+}
+
+/** Assess whether a newer release has the metadata necessary to begin a docs migration.
+ * This is not binary verification and must never automatically promote the docs pin.
+ */
+export function compilerAssetReadinessIssues(release: CompilerReleaseRecord): string[] {
+  if (typeof release.tag_name !== 'string' || !tagPattern.test(release.tag_name)) return ['Invalid compiler release tag']
+  if (release.draft !== false || typeof release.published_at !== 'string' ||
+      !Number.isFinite(Date.parse(release.published_at))) return ['Compiler release is not published']
+  if (release.prerelease !== release.tag_name.includes('-')) return ['Compiler prerelease status differs from tag']
+  if (!Array.isArray(release.assets)) return ['Remote release asset inventory unavailable']
+  const remote = release.assets.filter(isObject)
+  const errors: string[] = []
+  for (const name of requiredCompilerAssets(release.tag_name)) {
+    const matches = remote.filter(asset => asset.name === name)
+    if (matches.length !== 1) {
+      errors.push('Expected exactly one published asset: ' + name)
+      continue
+    }
+    const asset = matches[0]!
+    if (asset.state !== 'uploaded' || typeof asset.size !== 'number' ||
+        !Number.isSafeInteger(asset.size) || asset.size <= 0) errors.push('Asset is not a nonempty completed upload: ' + name)
+    if (typeof asset.digest !== 'string' || !digestPattern.test(asset.digest)) errors.push('Invalid or missing published digest: ' + name)
   }
   return errors
 }
