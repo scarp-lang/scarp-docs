@@ -7,16 +7,16 @@ on:
       - '.github/workflows/compiler-v008-alpha1-candidate.yml'
       - 'data/compiler-v008-alpha1-release.json'
       - 'conformance/v008-alpha1/**'
-      - 'scripts/*v008-alpha1-compiler.mjs'
-      - 'scripts/*verify-compiler-assets.mjs'
+      - 'scripts/*v008-alpha1-compiler.ts'
+      - 'scripts/*verify-compiler-assets.ts'
   push:
     branches: [main]
     paths:
       - '.github/workflows/compiler-v008-alpha1-candidate.yml'
       - 'data/compiler-v008-alpha1-release.json'
       - 'conformance/v008-alpha1/**'
-      - 'scripts/*v008-alpha1-compiler.mjs'
-      - 'scripts/*verify-compiler-assets.mjs'
+      - 'scripts/*v008-alpha1-compiler.ts'
+      - 'scripts/*verify-compiler-assets.ts'
 
 permissions:
   contents: read
@@ -32,8 +32,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Install documentation tooling
+        run: npm install --no-audit --no-fund
       - name: Run standalone verifier and runner regression tests
-        run: node --test scripts/test-verify-compiler-assets.mjs scripts/test-check-v008-alpha1-compiler.mjs
+        run: node --import tsx --test scripts/test-verify-compiler-assets.ts scripts/test-check-v008-alpha1-compiler.ts
       - name: Download exact published release assets
         shell: bash
         run: |
@@ -49,7 +51,7 @@ jobs:
             done
           done
           curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15 --max-time 90 --max-filesize 65536 --output "$download/SHA256SUMS" "$base/SHA256SUMS"
-          node scripts/verify-compiler-assets.mjs data/compiler-v008-alpha1-release.json "$download"
+          node --import tsx scripts/verify-compiler-assets.ts data/compiler-v008-alpha1-release.json "$download"
       - name: Verify extracted release identity and run collection conformance
         shell: bash
         run: |
@@ -65,4 +67,4 @@ jobs:
           grep -Fx 'target=x86_64-unknown-linux-gnu' "$root/BUILD-INFO.txt"
           grep -Fx 'commit=1fb543716cdac3ecf99d271a071c3129cfc6ab86' "$root/BUILD-INFO.txt"
           grep -Fx 'working_tree=clean' "$root/BUILD-INFO.txt"
-          node scripts/check-v008-alpha1-compiler.mjs "$root/scarp"
+          node --import tsx scripts/check-v008-alpha1-compiler.ts "$root/scarp"

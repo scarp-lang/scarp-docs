@@ -72,10 +72,11 @@ Scarp v0.0.8-alpha.1 में `map_get`, `array_get` और `list_get` सं�
 
 ## Verification workflow
 
-1. Run the standalone regression suite with Node 20.19+:
+1. Install the documentation tooling and run the regression suite with Node 20.19+:
 
    ```sh
-   node --test scripts/test-verify-compiler-assets.mjs scripts/test-check-v008-alpha1-compiler.mjs
+   npm install --no-audit --no-fund
+   node --import tsx --test scripts/test-verify-compiler-assets.ts scripts/test-check-v008-alpha1-compiler.ts
    ```
 
 2. Download the three archives, their three individual `.sha256` files and
@@ -86,7 +87,7 @@ Scarp v0.0.8-alpha.1 में `map_get`, `array_get` और `list_get` सं�
 3. Verify all seven downloaded files against the candidate manifest:
 
    ```sh
-   node scripts/verify-compiler-assets.mjs data/compiler-v008-alpha1-release.json /path/to/downloads
+   node --import tsx scripts/verify-compiler-assets.ts data/compiler-v008-alpha1-release.json /path/to/downloads
    ```
 
    A passing result checks sizes, the SHA-256 hashes of all seven files,
@@ -109,7 +110,7 @@ Scarp v0.0.8-alpha.1 में `map_get`, `array_get` और `list_get` सं�
    `E0024` for call arity). Pass an explicit, already verified binary path:
 
    ```sh
-   node scripts/check-v008-alpha1-compiler.mjs /path/to/scarp
+   node --import tsx scripts/check-v008-alpha1-compiler.ts /path/to/scarp
    ```
 
    The candidate GitHub Actions workflow checks the seven actual asset bytes,

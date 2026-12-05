@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, isAbsolute } from 'node:path';
 import test from 'node:test';
-import { checkCompiler, negativeCases } from './check-v008-alpha1-compiler.mjs';
+import { checkCompiler, negativeCases, type CompilerExecutor } from './check-v008-alpha1-compiler.ts';
 
-const ok = stdout => ({ status: 0, stdout, stderr: '', signal: null });
-const bad = stderr => ({ status: 1, stdout: '', stderr, signal: null });
-function simulated(transform = result => result) {
-  const calls = [];
-  const execute = (binary, args, options) => {
+type CompilerResult = ReturnType<CompilerExecutor>;
+const ok = (stdout: string) => ({ status: 0, stdout, stderr: '', signal: null });
+const bad = (stderr: string) => ({ status: 1, stdout: '', stderr, signal: null });
+function simulated(transform: (result: ReturnType<typeof ok> | ReturnType<typeof bad>, args: string[]) => CompilerResult = result => result) {
+  const calls: { binary: string; args: string[]; options: Parameters<CompilerExecutor>[2] }[] = [];
+  const execute: CompilerExecutor = (binary, args, options) => {
     calls.push({ binary, args, options });
     assert.ok(isAbsolute(binary));
     assert.equal(options.shell, false);
@@ -44,7 +45,7 @@ test('wrong version stops before any fixture runs', () => {
   assert.ok(!existsSync(calls[0].options.cwd));
 });
 test('missing executable, timeout and signal are not mistaken for expected diagnostics', () => {
-  for (const result of [{ error: new Error('ENOENT') }, { error: new Error('ETIMEDOUT') }, { status: null, signal: 'SIGTERM' }]) {
+  for (const result of [{ error: new Error('ENOENT') }, { error: new Error('ETIMEDOUT') }, { status: null, signal: 'SIGTERM' as const }]) {
     const { execute } = simulated(() => result);
     assert.throws(() => checkCompiler('test-scarp', execute), /Compiler process failed|without exit status/);
   }

@@ -3,22 +3,22 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile, mkdir, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import test from 'node:test';
-import { archiveNames, parseChecksumFile, validateAssetManifest, verifyCompilerAssets } from './verify-compiler-assets.mjs';
+import test, { type TestContext } from 'node:test';
+import { archiveNames, parseChecksumFile, validateAssetManifest, verifyCompilerAssets } from './verify-compiler-assets.ts';
 
-const digest = bytes => 'sha256:' + createHash('sha256').update(bytes).digest('hex');
+const digest = (bytes: Uint8Array | string) => 'sha256:' + createHash('sha256').update(bytes).digest('hex');
 const tag = 'v0.0.8-alpha.1';
 const names = archiveNames(tag);
-const line = (hash, name) => `${hash.slice(7)}  ${name}\n`;
-async function fixture(t) {
+const line = (hash: string, name: string) => `${hash.slice(7)}  ${name}\n`;
+async function fixture(t: TestContext) {
   const root = await mkdtemp(join(tmpdir(), 'scarp-assets-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const manifest = {
     compilerRepository: 'scarp-lang/scarp', compilerRef: tag,
     compilerCommit: 'a'.repeat(40), releasedAt: '2026-12-01T15:44:11Z',
-    status: 'published-prerelease', assets: [], assetDigests: {}, assetSizes: {},
+    status: 'published-prerelease', assets: [] as string[], assetDigests: {} as Record<string, string>, assetSizes: {} as Record<string, number>,
   };
-  async function put(name, content) {
+  async function put(name: string, content: string) {
     const bytes = Buffer.from(content);
     await writeFile(join(root, name), bytes);
     if (!manifest.assets.includes(name)) manifest.assets.push(name);
@@ -34,16 +34,16 @@ async function fixture(t) {
 }
 
 test('candidate metadata has complete, internally consistent checksum evidence', async () => {
-  const m = JSON.parse(await readFile(new URL('../data/compiler-v008-alpha1-release.json', import.meta.url), 'utf8'));
-  const { archives, names: assets } = validateAssetManifest(m);
+  const m: unknown = JSON.parse(await readFile(new URL('../data/compiler-v008-alpha1-release.json', import.meta.url), 'utf8'));
+  const { archives, names: assets, digests, sizes } = validateAssetManifest(m);
   assert.equal(assets.length, 7);
-  const entries = archives.map(name => line(m.assetDigests[name], name));
+  const entries = archives.map(name => line(digests[name], name));
   for (let i = 0; i < archives.length; i++) {
-    assert.equal(digest(entries[i]), m.assetDigests[`${archives[i]}.sha256`]);
-    assert.equal(Buffer.byteLength(entries[i]), m.assetSizes[`${archives[i]}.sha256`]);
+    assert.equal(digest(entries[i]), digests[`${archives[i]}.sha256`]);
+    assert.equal(Buffer.byteLength(entries[i]), sizes[`${archives[i]}.sha256`]);
   }
   const permutations = entries.flatMap((first, i) => entries.filter((_, j) => j !== i).map(second => first + second + entries.find(entry => entry !== first && entry !== second)));
-  assert.ok(permutations.some(value => digest(value) === m.assetDigests.SHA256SUMS && Buffer.byteLength(value) === m.assetSizes.SHA256SUMS));
+  assert.ok(permutations.some(value => digest(value) === digests.SHA256SUMS && Buffer.byteLength(value) === sizes.SHA256SUMS));
 });
 
 test('accepts all seven intact fixture files', async t => {
@@ -89,14 +89,15 @@ test('strict parser rejects paths, duplicate, extra, missing, and malformed entr
 });
 test('manifest rejects invalid version, digest, sizes, extra or missing assets', async t => {
   const { manifest } = await fixture(t);
-  for (const mutate of [
+  const mutations: ((value: typeof manifest) => void)[] = [
     m => { m.compilerRef = '../escape'; }, m => { m.status = 'published-stable'; },
     m => { m.assets.push('extra'); }, m => { m.assets.pop(); },
     m => { m.assetDigests[names[0]] = 'invalid'; },
     m => { m.assetSizes[names[0]] = 0; }, m => { m.assetSizes.SHA256SUMS = 65537; },
     m => { m.assetDigests.extra = 'sha256:' + '0'.repeat(64); },
     m => { delete m.assetSizes[names[0]]; },
-  ]) {
+  ];
+  for (const mutate of mutations) {
     const copy = structuredClone(manifest); mutate(copy);
     assert.throws(() => validateAssetManifest(copy));
   }
@@ -109,7 +110,7 @@ test('rejects symlinked asset files', async t => {
   await writeFile(target, await readFile(path));
   await rm(path);
   try { await symlink(target, path, 'file'); } catch (error) {
-    if (error.code === 'EPERM' || error.code === 'EACCES' || error.code === 'ENOSYS') { t.skip('Symlink creation is unavailable on this platform'); return; }
+    if (error instanceof Error && 'code' in error && (error.code === 'EPERM' || error.code === 'EACCES' || error.code === 'ENOSYS')) { t.skip('Symlink creation is unavailable on this platform'); return; }
     throw error;
   }
   await assert.rejects(verifyCompilerAssets(root, manifest), /Not a regular file/);
