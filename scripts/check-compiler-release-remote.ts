@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  compareCompilerEvidence, resolveCompilerTag, validateCompilerEvidence,
+  compareCompilerEvidence, compilerAssetReadinessIssues, latestPublishedCompiler, resolveCompilerTag, validateCompilerEvidence,
   type CompilerReleaseEvidence
 } from './lib/compiler-release-drift.ts'
 
@@ -27,6 +27,16 @@ const releases = await api('/releases?per_page=100')
 const ref = await api('/git/ref/tags/' + encodeURIComponent(manifest.compilerRef))
 const target = typeof ref === 'object' && ref !== null && 'object' in ref ? ref.object : null
 const commit = await resolveCompilerTag(target, sha => api('/git/tags/' + sha))
+const latest = latestPublishedCompiler(releases)
+if (latest && latest.tag_name !== manifest.compilerRef) {
+  const readiness = compilerAssetReadinessIssues(latest)
+  if (readiness.length) {
+    console.log('New compiler ' + latest.tag_name + ' is not ready for binary-backed documentation migration:')
+    for (const issue of readiness) console.log('  - ' + issue)
+  } else {
+    console.log('New compiler ' + latest.tag_name + ' has the required archive/checksum metadata; verify its tag, examples and binaries before promotion.')
+  }
+}
 const failures = compareCompilerEvidence(releases, manifest, commit)
 if (failures.length) {
   for (const issue of failures) console.error('::error::' + issue)
