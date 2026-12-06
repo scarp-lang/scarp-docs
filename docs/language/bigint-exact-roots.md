@@ -1,4 +1,5 @@
 # Exact integer roots without floating point
+<!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
 The example was checked on [Scarp v0.0.7-alpha.5](/releases/v0.0.7-alpha.5), the current documentation target, and on [Scarp v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1), source commit [`1fb543716cda`](https://github.com/scarp-lang/scarp/commit/1fb543716cdac3ecf99d271a071c3129cfc6ab86).
 
