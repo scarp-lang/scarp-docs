@@ -40,6 +40,40 @@ scarp verify src/main.srp
 
 किसी खास source file के लिए `scarp exec path/to/file.srp` इस्तेमाल करें। यह interpreted program चलाता है; native executable नहीं बनाता। नए projects `scarp.project` बनाते हैं; पुराना `Scarp.project` पढ़ा जा सकता है। [वर्तमान release guide](/hi/guide/alpha7-first) देखें।
 
+### Static verification या runtime check चुनें
+
+<!-- scarp-example: verify-check-exec -->
+
+`verify` statements चलाए बिना source और imports की जाँच करता है। `check` चुने हुए execution path को बिना print किए चलाता है; गणना और execution की सीमाएँ फिर भी लागू होती हैं। `exec` प्रोग्राम चलाकर उसका output देता है। प्रकाशित alpha.5 compiler में `check` के दौरान चलने वाला `read_line` stdin से नहीं पढ़ता। ऐसे प्रोग्राम की static जाँच के लिए `verify` और terminal input के लिए `exec --interactive` चलाएँ (या `exec` में stdin redirect करें)।
+
+इस प्रोग्राम को `runtime.srp` नाम से सहेजें:
+
+~~~scarp
+print("before");
+bind divisor = 0;
+print(8 / divisor);
+~~~
+
+~~~sh
+scarp verify --diagnostic-format=json -- runtime.srp
+scarp check --diagnostic-format=json -- runtime.srp
+scarp exec --diagnostic-format=json -- runtime.srp
+~~~
+
+Commands अलग-अलग चलाएँ। `verify` बिना print या division चलाए सफल होता है। `check` और `exec` दोनों शून्य से भाग देने की त्रुटि (`E0008`) stderr पर दिखाते हैं। इस गैर-interactive उदाहरण में त्रुटि से पहले लिखा गया print भी stdout तक नहीं पहुँचता।
+
+Static त्रुटि देखने के लिए यह प्रोग्राम `types.srp` नाम से सहेजें:
+
+~~~scarp
+bind label = "नमस्ते"; bind amount: integer = "eight";
+~~~
+
+~~~sh
+scarp verify --diagnostic-format=json -- types.srp
+~~~
+
+अब `verify` भी `E0015` देता है: integer binding में string `"eight"` नहीं रख सकते। अपने औज़ार में stderr से JSON diagnostic पढ़ें और अंग्रेज़ी संदेश के बजाय `code` देखें। Schema 1 में `primary.span` UTF-8 bytes की अर्ध-खुली range है, यानी अंत शामिल नहीं है। `line` और `column` की गिनती 1 से शुरू होती है। Column Unicode scalar values गिनता है, bytes या स्क्रीन के खाने नहीं। ऊपर की एक-पंक्ति वाली मिसाल में गलत string byte offset 58 पर, लेकिन column 47 पर शुरू होती है। Diagnostic का filename source चलाने के तरीके पर निर्भर है।
+
 ## चरण 4: वर्तमान सुविधाओं को समझें
 
 वर्तमान release में generic functions, contextual inference, string operators और bounded native aggregate locals उपलब्ध हैं; पुराने interpreter सुधार भी बने हुए हैं।

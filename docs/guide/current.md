@@ -40,6 +40,40 @@ scarp verify src/main.srp
 
 For an explicit file, use `scarp exec path/to/file.srp`. `exec` runs interpreted source code; it does **not** produce a native executable. New projects write `scarp.project`; legacy `Scarp.project` remains readable. Read the [current release guide](/guide/alpha7-first).
 
+### Choose static verification or a runtime check
+
+<!-- scarp-example: verify-check-exec -->
+
+Use `verify` for source and import validation without executing statements. Use `check` to evaluate the selected path without printing; it still evaluates arithmetic and applies execution budgets. Use `exec` to run the program and see its output. With the published alpha.5 compiler, a selected `read_line` cannot read stdin under `check`; use `verify` for static validation and `exec --interactive` for terminal input (or redirect stdin to `exec`).
+
+Save this program as `runtime.srp`:
+
+~~~scarp
+print("before");
+bind divisor = 0;
+print(8 / divisor);
+~~~
+
+~~~sh
+scarp verify --diagnostic-format=json -- runtime.srp
+scarp check --diagnostic-format=json -- runtime.srp
+scarp exec --diagnostic-format=json -- runtime.srp
+~~~
+
+Run the commands separately. `verify` exits successfully without running a print or a division; `check` and `exec` both report a division-by-zero error (`E0008`). The diagnostic is on stderr. In this non-interactive example, even the print before the error does not reach stdout.
+
+To see a static error, save this program as `types.srp`:
+
+~~~scarp
+bind label = "नमस्ते"; bind amount: integer = "eight";
+~~~
+
+~~~sh
+scarp verify --diagnostic-format=json -- types.srp
+~~~
+
+This time `verify` rejects the program with `E0015` because an integer binding cannot hold the string `"eight"`. For automated tooling, read the JSON diagnostic from stderr and branch on its `code`, not its English message. The schema-1 `primary.span` is a half-open UTF-8 byte range; `line` and `column` are one-based and columns count Unicode scalar values, not bytes or rendered cells. In the exact one-line example above, the bad string starts at byte offset 58 but at column 47. The filename in the diagnostic depends on how the source was invoked.
+
 ## Step 4: Understand the current capabilities
 
 The published alpha.5 release adds typed tensors, gradient computation, bounded optimizers, checked fixed-width integers and a limited Linux native-exe command. Earlier interpreted language features remain available.

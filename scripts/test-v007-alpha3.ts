@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { validateCompilerEvidence } from './lib/compiler-release-drift.ts'
 import { extractCodeFences } from './lib/code-fences.ts'
+import { verifyModuleSnapshotLesson } from './lib/module-snapshot-lesson.ts'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const read = (path: string) => readFileSync(join(root, path), 'utf8')
@@ -115,4 +116,6 @@ if (process.argv[2]) {
     }
   } finally {rmSync(work,{recursive:true,force:true})}
 }
+verifyModuleSnapshotLesson(root, process.argv[2])
+console.log('PASS: bilingual module snapshots, visibility, and cumulative allocations' +(process.argv[2]?' (executed)':' (static only)'))
 console.log('PASS: alpha.3 release evidence, bilingual examples and tagged fixture integrity'+(process.argv[2]?' (executed)':' (static only)'))

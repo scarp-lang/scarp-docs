@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 import { join, resolve } from 'node:path'
@@ -54,6 +54,15 @@ for(const prefix of ['','hi/']){
  assert.ok(read('docs/'+prefix+'reference/current.md').includes('/'+prefix+'releases/v0.0.7-alpha.5'))
  assert.ok(read('docs/'+prefix+'releases/v0.0.7-alpha.3.md').includes('44a3bb0a91e67570e46ce058a3f6211f8e5db0f5'))
 }
+const fractionMarker='<!-- scarp-example: exact-bigint-fractions -->'
+const fractions=['','hi/'].map(prefix=>{
+  const parts=read('docs/'+prefix+'reference/current.md').split(fractionMarker)
+  assert.equal(parts.length,2,'One exact fractions example is required: '+prefix)
+  const section=parts[1]!.split(/^## /m,1)[0]!
+  return extractCodeFences(section).map(f=>({language:f.language,code:f.code}))
+})
+assert.deepEqual(fractions[0]!.map(f=>f.language),['scarp','text'])
+assert.deepEqual(fractions[0],fractions[1],'English/Hindi exact fractions examples must match')
 console.log('PASS: exact published hashes, tagged compiler examples, bilingual code fences and previous release preservation')
 
 if (process.argv[2]) {
@@ -74,6 +83,16 @@ if (process.argv[2]) {
     const version = run(compiler, ['version'])
     assert.equal(version.status, 0, version.stderr)
     assert.equal(version.stdout, 'scarp 0.0.7-alpha.5\n')
+
+    const fractionFile=join(working,'exact-bigint-fractions.srp')
+    writeFileSync(fractionFile,fractions[0]![0]!.code+'\n')
+    const verified=run(compiler,['verify',fractionFile])
+    assert.equal(verified.status,0,verified.stderr)
+    assert.equal(verified.stderr,'')
+    const fractionResult=run(compiler,['exec',fractionFile])
+    assert.equal(fractionResult.status,0,fractionResult.stderr)
+    assert.equal(fractionResult.stderr,'')
+    assert.equal(fractionResult.stdout,fractions[0]![1]!.code+'\n')
 
     const tensorFile = join(root, 'conformance/v007-alpha5/tensor_learning.srp')
     const interpreted = run(compiler, ['exec', tensorFile])

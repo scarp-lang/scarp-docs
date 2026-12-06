@@ -66,6 +66,8 @@ print(0.1 + 0.2);
 
 Use explicit conversions between numeric types. Decimal division must be exactly representable unless explicit rounding is requested. See [BigInt](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/bigint.md), [Decimal](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/decimal.md) and the [current release lesson](/guide/alpha7-first). Some source documents retain draft-era headings: the immutable published tag is the evidence boundary.
 
+For roots above the signed 64-bit range, follow the [exact integer roots example](/language/bigint-exact-roots).
+
 ## Fixed tuples and arrays
 
 A tuple may hold different member types and its arity is part of its type. Tuple member indices must be compile-time constants. Alpha.20 supports constant-index replacement through var, but prior aliases retain the old snapshot. An array holds one exact element type at a fixed length, using checked integer indices; use array_set rather than indexed assignment.

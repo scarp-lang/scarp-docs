@@ -76,3 +76,5 @@ echo $?  # 45
 Experimental file-backed `scarp bigint` के लिए checksummed `SCBIGV01` conversion है। Interpreter BigInt से file-backed backend की budgets अलग हैं। Interpreter का Lifetime मृत bindings को अंतिम use के बाद release करता है; यह process RAM cap या cycle collector नहीं है।
 
 [BigInt source guide](https://github.com/scarp-lang/scarp/blob/e36ad4164244742bdfea65465783e274686dacda/docs/development/bigint-file-arithmetic.md).
+
+Interpreter में module calls और fixed-array updates के लिए [module snapshots का उदाहरण](/hi/guide/alpha5-module-snapshots) देखें।

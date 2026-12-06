@@ -55,6 +55,73 @@ Alpha.20 में `0.1d + 0.2d` exact `0.3` देता है; unsuffixed bin
 
 [वर्तमान type system guide](/hi/guide/current-types) में scalar, composite और nominal types के उदाहरण पढ़ें।
 
+## BigInt जोड़ी से सटीक भिन्न
+
+एक तिहाई जैसी संख्या का सटीक मान सीमित दशमलव या बाइनरी फ़्लोट में नहीं समा सकता। `tuple<bigint, bigint>` में अंश और धनात्मक हर रखें और भिन्न को सरलतम रूप में रखें। यह अपना फ़ंक्शन लिखने का तरीका है, कंपाइलर का अलग rational type नहीं। नीचे का पहला फ़ंक्शन शून्य हर पर `None` देता है। जोड़ने वाला फ़ंक्शन मानक रूप वाली भिन्नें लेता है और शून्य या ऋणात्मक हर अस्वीकार करता है।
+
+<!-- scarp-example: exact-bigint-fractions -->
+
+~~~scarp
+pure funcra fraction(n: bigint, d: bigint) -> option<tuple<bigint, bigint>> {
+    bind zero = bigint_from_integer(0);
+    if d == zero {
+        return new option<tuple<bigint, bigint>>::None();
+    }
+    bind g = bigint_gcd(n, d);
+    if d < zero {
+        return new option<tuple<bigint, bigint>>::Some((-n / g, -d / g));
+    }
+    return new option<tuple<bigint, bigint>>::Some((n / g, d / g));
+}
+
+pure funcra add_fraction(
+    a: tuple<bigint, bigint>, b: tuple<bigint, bigint>
+) -> option<tuple<bigint, bigint>> {
+    bind zero = bigint_from_integer(0);
+    if a[1] <= zero or b[1] <= zero {
+        return new option<tuple<bigint, bigint>>::None();
+    }
+    bind shared = bigint_gcd(a[1], b[1]);
+    bind left = a[1] / shared;
+    bind right = b[1] / shared;
+    return fraction(a[0] * right + b[0] * left, left * b[1]);
+}
+
+match on fraction(bigint("-42"), bigint("-56")) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+match on add_fraction((bigint("1"), bigint("3")), (bigint("1"), bigint("6"))) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+bind base = bigint("1000000000000000000000000000000");
+match on add_fraction((bigint("1"), base), (bigint("3"), base)) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+match on fraction(bigint("0"), bigint("-5")) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+match on fraction(bigint("1"), bigint("0")) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+~~~
+
+~~~text
+3 4
+1 2
+1 250000000000000000000000000000
+0 1
+invalid denominator
+~~~
+
+`a/b` और `c/d` के लिए फ़ंक्शन पहले `g = gcd(b,d)` निकालता है। फिर अंश `a × (d/g) + c × (b/g)` और हर `(b/g) × d` से बनी भिन्न को सरल करता है। इससे साझा गुणनखंड होने पर दोनों हरों का पूरा गुणनफल नहीं बनाना पड़ता। उदाहरण की दोनों बड़ी भिन्नों का हर समान है। शून्य सरल होकर `0/1` बनता है।
+
+भिन्नों का क्रम निकालने के लिए tuples का क्रम न देखें। धनात्मक हरों के साथ सटीक गुणनफल `a × d` और `c × b` की तुलना करें। बीच की BigInt गणनाओं पर भी अंक, मेमोरी आवंटन और कार्य की सीमाएँ लागू हैं। संसाधन सीमा की त्रुटि को `None` नहीं संभालता। उदाहरण को प्रकाशित [v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5) और [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1) के Linux कंपाइलर पर जाँचा गया है।
+
 ## Generic functions, strings और Lifetime
 
 File-level `funcra` में explicit `::<...>` type arguments, contextual inference और generic Option/Result payloads उपलब्ध हैं। `Numeric` तथा `Comparable` constraints concrete type की सीमाएँ रखते हैं। String concatenation `+`, repetition `*`, raw और multiline literals interpreter में उपलब्ध हैं; interpolation नहीं। Function completion पर अनुपयोगी values retire होती हैं और result ownership transfer होती है। यह process RAM cap नहीं है।
