@@ -49,6 +49,8 @@ if(['v0.0.7-alpha.3','v0.0.7-alpha.4','v0.0.7-alpha.5'].includes(manifest.compil
     assert.ok(!active.includes(locale+'releases/v0.0.7-alpha.2.md'),'Alpha.2 release remains active')
     if(manifest.compilerRef==='v0.0.7-alpha.5') {
       assert.ok(active.includes(locale+'guide/tensors-and-native-alpha5.md'),'Missing current alpha.5 lesson')
+      assert.ok(active.includes(locale+'language/bigint-exact-roots.md'),
+        'Exact BigInt root guide should be discoverable in both locales')
       for(const oldTag of ['v0.0.7-alpha.3','v0.0.7-alpha.4'])
         assert.ok(!active.includes(locale+'releases/'+oldTag+'.md'),'Old release is still active: '+oldTag)
     }

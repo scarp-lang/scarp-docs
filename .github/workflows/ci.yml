@@ -890,5 +890,7 @@ jobs:
         run: cargo build --manifest-path .compiler-v007-alpha5/Cargo.toml --locked
       - name: Run bilingual tensor and native Linux executable conformance
         run: npm run test:v007-alpha5 -- .compiler-v007-alpha5/target/debug/scarp .compiler-v007-alpha5
+      - name: Verify bilingual static and runtime CLI diagnostics
+        run: node --import tsx scripts/test-current-cli-diagnostics.ts .compiler-v007-alpha5/target/debug/scarp
       - name: Test published tensor, fixed-integer and native output contracts
         run: cargo test --manifest-path .compiler-v007-alpha5/Cargo.toml --locked --test source_tensors --test fixed_width_integer --test native_artifact_output

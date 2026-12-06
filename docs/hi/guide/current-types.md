@@ -3,7 +3,7 @@
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 <!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-यह reference [प्रकाशित v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.5) के source types समझाता है। केवल [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से compiler लें। Type बताता है कि value किस प्रकार की है और कौन से operations मान्य हैं। Mutable binding का अर्थ mutable backing storage नहीं है। Interpreter में चलने वाला example अपने आप native backend में समर्थित नहीं होता।
+यह reference [प्रकाशित v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5) के source types समझाता है। केवल [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से compiler लें। Type बताता है कि value किस प्रकार की है और कौन से operations मान्य हैं। Mutable binding का अर्थ mutable backing storage नहीं है। Interpreter में चलने वाला example अपने आप native backend में समर्थित नहीं होता।
 
 ## सही type चुनें
 
@@ -65,6 +65,8 @@ print(0.1 + 0.2);
 ~~~
 
 Numeric types में explicit conversion करें। Decimal division तभी सफल है जब exact result representable हो, या explicit rounding चुनी गई हो। [BigInt](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/bigint.md), [Decimal](https://github.com/scarp-lang/scarp/blob/44a3bb0a91e67570e46ce058a3f6211f8e5db0f5/docs/decimal.md) और [वर्तमान release lesson](/hi/guide/alpha7-first) देखें। कुछ source docs में draft-era headings हैं; प्रकाशित immutable tag वास्तविक प्रमाण है।
+
+signed 64-bit की सीमा से बड़ी संख्या के मूल के लिए [सटीक पूर्णांक मूल उदाहरण](/hi/language/bigint-exact-roots) देखें।
 
 ## Fixed tuples और arrays
 

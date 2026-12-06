@@ -76,3 +76,5 @@ echo $?  # 45
 Experimental file-backed `scarp bigint` can convert checksummed `SCBIGV01` storage. File-backed and interpreter BigInt have separate budgets. Lifetime releases dead interpreter bindings after their last use; this is neither a process RAM cap nor a cycle collector.
 
 [BigInt file contract](https://github.com/scarp-lang/scarp/blob/e36ad4164244742bdfea65465783e274686dacda/docs/development/bigint-file-arithmetic.md).
+
+For interpreted module calls and fixed-array updates, follow the [module snapshots example](/guide/alpha5-module-snapshots).

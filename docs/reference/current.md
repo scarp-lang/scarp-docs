@@ -55,6 +55,73 @@ Alpha.20 supports exact decimal literals (`0.1d + 0.2d` is exactly `0.3`), persi
 
 Read the [current type system guide](/guide/current-types) for scalar, composite and nominal types with runnable examples.
 
+## Exact fractions with BigInt pairs
+
+For a ratio such as one third, a bounded base-10 decimal or a binary float may not represent the exact value. Use a `tuple<bigint, bigint>` storing a numerator and a strictly positive denominator, in lowest terms. This is an application pattern, not a native rational type. The constructor below returns `None` for a zero denominator; the addition helper expects normalized fractions and rejects nonpositive denominators.
+
+<!-- scarp-example: exact-bigint-fractions -->
+
+~~~scarp
+pure funcra fraction(n: bigint, d: bigint) -> option<tuple<bigint, bigint>> {
+    bind zero = bigint_from_integer(0);
+    if d == zero {
+        return new option<tuple<bigint, bigint>>::None();
+    }
+    bind g = bigint_gcd(n, d);
+    if d < zero {
+        return new option<tuple<bigint, bigint>>::Some((-n / g, -d / g));
+    }
+    return new option<tuple<bigint, bigint>>::Some((n / g, d / g));
+}
+
+pure funcra add_fraction(
+    a: tuple<bigint, bigint>, b: tuple<bigint, bigint>
+) -> option<tuple<bigint, bigint>> {
+    bind zero = bigint_from_integer(0);
+    if a[1] <= zero or b[1] <= zero {
+        return new option<tuple<bigint, bigint>>::None();
+    }
+    bind shared = bigint_gcd(a[1], b[1]);
+    bind left = a[1] / shared;
+    bind right = b[1] / shared;
+    return fraction(a[0] * right + b[0] * left, left * b[1]);
+}
+
+match on fraction(bigint("-42"), bigint("-56")) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+match on add_fraction((bigint("1"), bigint("3")), (bigint("1"), bigint("6"))) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+bind base = bigint("1000000000000000000000000000000");
+match on add_fraction((bigint("1"), base), (bigint("3"), base)) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+match on fraction(bigint("0"), bigint("-5")) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+match on fraction(bigint("1"), bigint("0")) {
+    case Some(value) { print(value[0], value[1]); }
+    case None { print("invalid denominator"); }
+}
+~~~
+
+~~~text
+3 4
+1 2
+1 250000000000000000000000000000
+0 1
+invalid denominator
+~~~
+
+For fractions `a/b` and `c/d`, the helper finds `g = gcd(b,d)`, forms the numerator `a × (d/g) + c × (b/g)`, then reduces it over `(b/g) × d`. This avoids forming the full denominator product when the two denominators share factors. For example, the two large fractions above share the same denominator. Zero normalizes to `0/1`.
+
+Do not compare these tuples lexicographically to order fractions. With positive denominators, compare the exact cross products `a × d` and `c × b` instead. Intermediate BigInts still consume digit, allocation and work budgets; `None` does not catch a resource diagnostic. This example was verified with published [v0.0.7-alpha.5](/releases/v0.0.7-alpha.5) and [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1) Linux binaries.
+
 ## Generics, strings and Lifetime
 
 File-level `funcra` supports explicit `::<...>` type arguments, contextual inference and generic Option/Result payloads. Numeric and Comparable constraints preserve concrete type rules. String concatenation `+`, repetition `*`, raw and multiline literals are interpreted; interpolation is not supported. Function completion retires unneeded values and transfers result ownership without duplicating it for contract evaluation. This is not a process RAM cap.
