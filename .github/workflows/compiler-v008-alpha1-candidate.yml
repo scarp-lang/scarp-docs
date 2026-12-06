@@ -1,0 +1,68 @@
+name: Compiler alpha.1 candidate conformance
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/compiler-v008-alpha1-candidate.yml'
+      - 'data/compiler-v008-alpha1-release.json'
+      - 'conformance/v008-alpha1/**'
+      - 'scripts/*v008-alpha1-compiler.mjs'
+      - 'scripts/*verify-compiler-assets.mjs'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/compiler-v008-alpha1-candidate.yml'
+      - 'data/compiler-v008-alpha1-release.json'
+      - 'conformance/v008-alpha1/**'
+      - 'scripts/*v008-alpha1-compiler.mjs'
+      - 'scripts/*verify-compiler-assets.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  released-linux-compiler:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Run standalone verifier and runner regression tests
+        run: node --test scripts/test-verify-compiler-assets.mjs scripts/test-check-v008-alpha1-compiler.mjs
+      - name: Download exact published release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          download="$RUNNER_TEMP/scarp-v008-alpha1-downloads"
+          mkdir "$download"
+          # Fixed tag and filenames: no redirect to a moving release or untrusted path.
+          prefix=scarp-0.0.8-alpha.1
+          base=https://github.com/scarp-lang/scarp/releases/download/v0.0.8-alpha.1
+          for archive in "$prefix-aarch64-apple-darwin.tar.gz" "$prefix-x86_64-pc-windows-msvc.zip" "$prefix-x86_64-unknown-linux-gnu.tar.gz"; do
+            for asset in "$archive" "$archive.sha256"; do
+              curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15 --max-time 90 --max-filesize 10000000 --output "$download/$asset" "$base/$asset"
+            done
+          done
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 15 --max-time 90 --max-filesize 65536 --output "$download/SHA256SUMS" "$base/SHA256SUMS"
+          node scripts/verify-compiler-assets.mjs data/compiler-v008-alpha1-release.json "$download"
+      - name: Verify extracted release identity and run collection conformance
+        shell: bash
+        run: |
+          set -euo pipefail
+          package=scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu
+          download="$RUNNER_TEMP/scarp-v008-alpha1-downloads"
+          extracted="$RUNNER_TEMP/scarp-v008-alpha1-extracted"
+          mkdir "$extracted"
+          tar -xzf "$download/$package.tar.gz" --no-same-owner --no-same-permissions -C "$extracted"
+          root="$extracted/$package"
+          test -f "$root/scarp" && test ! -L "$root/scarp" && test -x "$root/scarp"
+          grep -Fx 'version=0.0.8-alpha.1' "$root/BUILD-INFO.txt"
+          grep -Fx 'target=x86_64-unknown-linux-gnu' "$root/BUILD-INFO.txt"
+          grep -Fx 'commit=1fb543716cdac3ecf99d271a071c3129cfc6ab86' "$root/BUILD-INFO.txt"
+          grep -Fx 'working_tree=clean' "$root/BUILD-INFO.txt"
+          node scripts/check-v008-alpha1-compiler.mjs "$root/scarp"

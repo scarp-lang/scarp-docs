@@ -1,0 +1,34 @@
+{
+  "compilerRepository": "scarp-lang/scarp",
+  "compilerRef": "v0.0.8-alpha.1",
+  "compilerCommit": "1fb543716cdac3ecf99d271a071c3129cfc6ab86",
+  "releasedAt": "2026-12-01T15:44:11Z",
+  "status": "published-prerelease",
+  "assets": [
+    "scarp-0.0.8-alpha.1-aarch64-apple-darwin.tar.gz",
+    "scarp-0.0.8-alpha.1-aarch64-apple-darwin.tar.gz.sha256",
+    "scarp-0.0.8-alpha.1-x86_64-pc-windows-msvc.zip",
+    "scarp-0.0.8-alpha.1-x86_64-pc-windows-msvc.zip.sha256",
+    "scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu.tar.gz",
+    "scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu.tar.gz.sha256",
+    "SHA256SUMS"
+  ],
+  "assetDigests": {
+    "scarp-0.0.8-alpha.1-aarch64-apple-darwin.tar.gz": "sha256:900900187f7430c2fa46a1f26f9198c0b874084e8aa621bdbaad971ee9792284",
+    "scarp-0.0.8-alpha.1-aarch64-apple-darwin.tar.gz.sha256": "sha256:a16506c62143f835d232fa78bb52cc297feb5f2cc28b54d3e40ccda44ec2b66e",
+    "scarp-0.0.8-alpha.1-x86_64-pc-windows-msvc.zip": "sha256:8874c36065f438b5d2dd0edd332f1df29eb13b055bfa968786e620e19575b9f7",
+    "scarp-0.0.8-alpha.1-x86_64-pc-windows-msvc.zip.sha256": "sha256:2e3c2a648ce6969ae60672b38520f777ce5ef104708129eab5bfc48d97136f6b",
+    "scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu.tar.gz": "sha256:9d13fa9c2393d477d8d0dc6093ef9ecc6255402f74486a201ebf3b87f3b16661",
+    "scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu.tar.gz.sha256": "sha256:1811dad028b37a71e489be87225d64a807d2b056fd7aff809c4fc0d97385cd8e",
+    "SHA256SUMS": "sha256:c090b76825d9424be0305a0740e97c7b4922b4e7a591d7e4a8b3d49483265a9b"
+  },
+  "assetSizes": {
+    "scarp-0.0.8-alpha.1-aarch64-apple-darwin.tar.gz": 1912212,
+    "scarp-0.0.8-alpha.1-aarch64-apple-darwin.tar.gz.sha256": 114,
+    "scarp-0.0.8-alpha.1-x86_64-pc-windows-msvc.zip": 2133770,
+    "scarp-0.0.8-alpha.1-x86_64-pc-windows-msvc.zip.sha256": 113,
+    "scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu.tar.gz": 2076626,
+    "scarp-0.0.8-alpha.1-x86_64-unknown-linux-gnu.tar.gz.sha256": 118,
+    "SHA256SUMS": 345
+  }
+}
