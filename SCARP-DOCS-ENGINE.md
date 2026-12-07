@@ -52,6 +52,9 @@ and malformed HTTPS/HTTP destinations before writing HTML attributes.
 Use percent encoding (%20) for intentional URL spaces. This matters because
 browsers may interpret backslash-prefixed paths as protocol-relative links,
 even when they look local in source review.
+For Markdown destinations such as `./पाठ%201.md#शुरू`, the renderer
+decodes filename segments once before generating the canonical route.
+It does not decode the link's query or fragment during route rewriting.
 
 Only standalone ScarpCommandFinder, PagesDeployments and supported callout
 directives can create trusted HTML. The renderer chooses source-unique temporary

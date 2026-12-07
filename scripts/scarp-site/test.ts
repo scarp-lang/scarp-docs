@@ -43,6 +43,15 @@ assert.equal(localLink('/scarp-docs/hi/guide/first-program.md#example','index.md
   '/scarp-docs/hi/guide/first-program#example')
 assert.equal(localLink('index.md?mode=source','hi/guide/test.md'),
   '/scarp-docs/hi/guide/?mode=source')
+assert.equal(localLink('../hi/guide/%E0%A4%AA%E0%A4%BE%E0%A4%A0%201.md?x=%25#first',
+  'tutorials/test.md'), '/scarp-docs/hi/guide/%E0%A4%AA%E0%A4%BE%E0%A4%A0%201?x=%25#first')
+assert.equal(localLink('/guide/100%25.md', 'index.md'), '/scarp-docs/guide/100%25')
+assert.equal(localLink('/scarp-docs/guide/one%2520two.md', 'index.md'),
+  '/scarp-docs/guide/one%2520two')
+for (const invalid of ['broken%zz.md', 'bad%FF.md', 'dir%2Fpage.md',
+  'dir%5Cpage.md', '%2e%2e/private.md', 'bad%00.md']) {
+  assert.equal(localLink(invalid, 'guide/test.md'), '#', invalid)
+}
 assert.equal(localLink('../../../private.md?x#y','tutorials/test.md'),'#')
 assert.equal(localLink('//example.org/file.md?x','index.md'),'#')
 // URL parsers treat backslashes like slashes for special schemes: two leading
@@ -98,6 +107,11 @@ check(fixture.html.includes('href="/scarp-docs/guide/first-program"'),'Internal 
 const renderedLink = renderMarkdown('[example](../guide/first-program.md?view=source&lang=hi#top)', 'tutorials/test.md')
 check(renderedLink.html.includes('href="/scarp-docs/guide/first-program?view=source&amp;lang=hi#top"'),
   'Markdown links with query parameters and fragments must resolve to browser routes')
+const localizedLink = renderMarkdown('[पाठ](./पाठ%201.md?lang=hi#शुरू)', 'hi/guide/test.md')
+assert.deepEqual(auditPublishedLinks([
+  { source: 'hi/guide/test.md', html: localizedLink.html },
+  { source: 'hi/guide/पाठ 1.md', html: '<h1 id="शुरू">शुरू</h1>' }
+]), [], 'Rendered links must match the canonical routes for localized filenames')
 check(fixture.html.includes('rel="noopener noreferrer"'),'External links should be hardened')
 check(!fixture.html.includes('<script>alert('),'Raw HTML must not execute')
 check(fixture.html.includes('&lt;script&gt;'),'Raw HTML must be escaped')

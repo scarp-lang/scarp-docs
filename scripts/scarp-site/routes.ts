@@ -50,6 +50,20 @@ export function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;')
 }
 
+function decodeMarkdownPath(pathname: string): string {
+  // Markdown destinations arrive as URLs, while sourceRoute expects a
+  // filesystem path. Decode one segment at a time so URL escapes cannot
+  // become path separators or encoded directory navigation.
+  return pathname.split('/').map(segment => {
+    const decoded = decodeURIComponent(segment)
+    if (/[\/\\\u0000-\u001f\u007f]/u.test(decoded) ||
+        (decoded !== segment && (decoded === '.' || decoded === '..'))) {
+      throw new TypeError('Invalid Markdown path segment')
+    }
+    return decoded
+  }).join('/')
+}
+
 export function localLink(href: string, pageSource: string): string {
   if (!href) return href
   // WHATWG URLs treat backslashes as separators for special schemes, so a
@@ -71,14 +85,15 @@ export function localLink(href: string, pageSource: string): string {
   const suffix = suffixStart === -1 ? '' : href.slice(suffixStart)
 
   if (pathname.endsWith('.md')) {
-    const source = pathname.startsWith(BASE)
-      ? pathname.slice(BASE.length)
-      : pathname.startsWith('/')
-        ? pathname.slice(1)
-        : posix.normalize(posix.join(posix.dirname(pageSource), pathname))
     // Keep traversal and malformed paths inert. sourceRoute validates the
     // fully resolved source path, including attempts to escape docs/.
     try {
+      const decoded = decodeMarkdownPath(pathname)
+      const source = pathname.startsWith(BASE)
+        ? decoded.slice(BASE.length)
+        : decoded.startsWith('/')
+          ? decoded.slice(1)
+          : posix.normalize(posix.join(posix.dirname(pageSource), decoded))
       return sourceRoute(source) + suffix
     } catch {
       return '#'
