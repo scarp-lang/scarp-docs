@@ -35,6 +35,61 @@ true true
 
 The second line checks the floor-root contract using exact powers. This verification also consumes the normal BigInt and execution budgets; its extra power calculations are not part of `bigint_root` itself.
 
+## Repair E0007 when cubing an integer
+
+This separate example was checked on the published [Scarp v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1). The input `2097152` fits in an `integer`, but its cube is 2⁶³, one above the signed 64-bit maximum. Widen the **input before multiplication**; converting `n * n * n` afterward cannot repair an overflow that has already occurred.
+
+Save the public function as `lib/cube.srp`:
+
+~~~scarp
+pub pure funcra cube(n: bigint) -> bigint {
+    return n * n * n;
+}
+~~~
+
+Save the entry file as `main.srp` beside the `lib` directory. The import path is relative to `main.srp`, and `powers` is its module alias.
+
+~~~scarp
+import "lib/cube.srp" as powers;
+
+bind n: integer = 2097152;
+bind cubed: bigint = powers.cube(bigint_from_integer(n));
+bind expected: bigint = bigint("9223372036854775808");
+print(cubed);
+print(cubed == expected);
+~~~
+
+Run both commands from the directory containing `main.srp`:
+
+~~~sh
+scarp verify main.srp
+scarp exec main.srp
+~~~
+
+Verification succeeds silently. Execution prints:
+
+~~~text
+9223372036854775808
+true
+~~~
+
+`bigint_from_integer(n)` widens an existing `integer` exactly. For a known value already beyond the `integer` range, start with decimal text such as `bigint("9223372036854775808")`. Passing `n` directly as `powers.cube(n)` fails verification with `E0015` (expected `bigint`, found `integer`); Scarp does not widen arguments implicitly.
+
+As a comparison, save this separate program as `overflow.srp`:
+
+~~~scarp
+print("this line is buffered");
+bind n: integer = 2097152;
+print(n * n * n);
+~~~
+
+~~~sh
+scarp verify overflow.srp
+scarp exec overflow.srp
+~~~
+
+Verification still succeeds: all operands have the same type. Execution exits with status 1, reports [`E0007`](/reference/diagnostics) on stderr and writes no stdout, not even the earlier print.
+
 ## Choose the right operation
 
 - Use `bigint_sqrt(n)` for degree two. It also returns a floor, not a rounded real value.
