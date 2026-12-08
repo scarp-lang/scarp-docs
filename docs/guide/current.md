@@ -74,6 +74,45 @@ scarp verify --diagnostic-format=json -- types.srp
 
 This time `verify` rejects the program with `E0015` because an integer binding cannot hold the string `"eight"`. For automated tooling, read the JSON diagnostic from stderr and branch on its `code`, not its English message. The schema-1 `primary.span` is a half-open UTF-8 byte range; `line` and `column` are one-based and columns count Unicode scalar values, not bytes or rendered cells. In the exact one-line example above, the bad string starts at byte offset 58 but at column 47. The filename in the diagnostic depends on how the source was invoked.
 
+### Follow one call through its contracts
+
+<!-- scarp-example: runtime-contracts -->
+
+This example was checked with both published v0.0.7-alpha.5 and [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1). Save it as `reservation.srp` and run `scarp exec reservation.srp`.
+
+~~~scarp
+funcra reserve(start: integer, count: integer = 3, end: integer = start + count) -> integer
+    needs count >= 0;
+    needs end >= start;
+    ensures result <= end;
+{
+    print("body", start, count, end);
+    return start + count;
+}
+print(reserve(10));
+print(reserve(end: 18, start: 10, count: 2));
+~~~
+
+The first call fills in `count = 3`, then its `end` default reads the already-bound `start` and `count`. The second call supplies all three by name, so neither default runs even though `end` appears first at the call site. The exact output is:
+
+~~~text
+body 10 3 13
+13
+body 10 2 18
+12
+~~~
+
+To see a failed contract, replace both final `print` lines with one of these calls:
+
+| Call to pass to `print` | What fails at runtime |
+| --- | --- |
+| `reserve(start: 10, count: -1, end: 9)` | The first `needs` clause fails before the body starts. Both conditions are false, but the diagnostic points to `needs count >= 0;`. |
+| `reserve(start: 10, count: 4, end: 13)` | Both `needs` clauses pass. The body computes 14, then `ensures result <= end;` fails before the result reaches the caller. |
+
+Both failure examples pass `scarp verify reservation.srp`: it checks source without running it. Use `scarp exec --diagnostic-format=json reservation.srp` to see the E0026 diagnostic. The primary location points to the failed clause and a related location points to the call. In ordinary buffered execution stdout is empty on either failure; the missing `body` line alone does **not** tell you whether the body ran. Explicit stream flushes in interactive execution are a separate path; this example does not use them.
+
+A default can itself fail before either `needs` is evaluated. For example, omitting `end` while supplying the minimum signed 64-bit integer for `start` and `-1` for `count` makes `start + count` overflow in the default (E0007). A contract cannot protect arithmetic already run while evaluating its arguments or defaults.
+
 ## Step 4: Understand the current capabilities
 
 The published alpha.5 release adds typed tensors, gradient computation, bounded optimizers, checked fixed-width integers and a limited Linux native-exe command. Earlier interpreted language features remain available.
