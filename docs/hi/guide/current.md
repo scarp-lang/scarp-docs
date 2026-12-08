@@ -93,3 +93,54 @@ Object-only system programming के लिए [प्रयोगात्म�
 [Alpha.5 tensors, gradients और native-exe पाठ](/hi/guide/tensors-and-native-alpha5) पढ़ें।
 
 Keyword, exact phrase और section filter खोजने के लिए [वर्तमान हिन्दी search guide](/hi/guide/search-and-navigation) पढ़ें।
+
+## इंडेक्स और भाग के लिए short-circuit शर्तें
+
+<!-- scarp-example: short-circuit-guards -->
+
+सुरक्षा की जाँच `and` या `or` के **बाएँ** रखें। `and` का बायाँ भाग `true` हो तभी Scarp दायाँ भाग चलाता है। `or` का बायाँ भाग `false` हो तभी वह दायाँ भाग चलाता है। नीचे `and` वेक्टर को पढ़ने से पहले जाँचता है कि इंडेक्स शून्य से कम या लंबाई के बराबर अथवा उससे अधिक न हो। भाजक शून्य होने पर `or` भाग नहीं देता, क्योंकि इस उदाहरण में शून्य भाजक का मामला `true` माना गया है।
+
+इसे `guards.srp` के नाम से सहेजें और `scarp exec guards.srp` चलाएँ:
+
+~~~scarp
+pure funcra has_positive(index: integer) -> boolean {
+    bind values = [5.0, 0.0, 9.0];
+    return (0 <= index and index < 3) and values[index] > 0.0;
+}
+
+pure funcra skip_ratio(divisor: integer) -> boolean {
+    return divisor == 0 or 8 / divisor >= 4;
+}
+
+print(has_positive(-1));
+print(has_positive(1));
+print(has_positive(2));
+print(has_positive(3));
+print(skip_ratio(0));
+print(skip_ratio(2));
+print(skip_ratio(4));
+~~~
+
+~~~text
+false
+false
+true
+false
+true
+true
+false
+~~~
+
+अगर जाँच से पहले वेक्टर पढ़ते हैं, तो जाँच सुरक्षा नहीं देती। नीचे का अलग प्रोग्राम `scarp verify` में सफल होता है, पर चलाने पर दाएँ भाग तक पहुँचने से पहले इंडेक्स 3 पढ़ते समय `E0033` देता है:
+
+~~~scarp
+bind values = [5.0, 0.0, 9.0];
+bind index = 3;
+print(values[index] > 0.0 and index < 3);
+~~~
+
+Short-circuit चलाते समय दायाँ भाग छोड़ सकता है, पर प्रकार की जाँच नहीं छोड़ता। इस अलग प्रोग्राम पर `scarp verify` में `E0015` आता है: केवल छोड़ दिए जाने से integer का प्रकार Boolean नहीं हो जाता।
+
+~~~scarp
+print(false and 7);
+~~~

@@ -93,3 +93,54 @@ Read the new [generics and strings lesson](/guide/v007-alpha3-generics-strings) 
 Read the [alpha.5 tensors, gradients and native executable guide](/guide/tensors-and-native-alpha5).
 
 For local keyword, phrase and section-filter searches, read the [current bilingual search guide](/guide/search-and-navigation).
+
+## Use short-circuit guards for indexing and division
+
+<!-- scarp-example: short-circuit-guards -->
+
+Put a safety check on the **left** of `and` or `or`. Scarp evaluates the right operand of `and` only when the left is true, and the right operand of `or` only when the left is false. In the examples below, `and` skips a vector read for either an index below zero or one at or beyond the length. `or` skips division when the divisor is zero, because the zero-divisor case counts as true for this particular predicate.
+
+Save this as `guards.srp` and run `scarp exec guards.srp`:
+
+~~~scarp
+pure funcra has_positive(index: integer) -> boolean {
+    bind values = [5.0, 0.0, 9.0];
+    return (0 <= index and index < 3) and values[index] > 0.0;
+}
+
+pure funcra skip_ratio(divisor: integer) -> boolean {
+    return divisor == 0 or 8 / divisor >= 4;
+}
+
+print(has_positive(-1));
+print(has_positive(1));
+print(has_positive(2));
+print(has_positive(3));
+print(skip_ratio(0));
+print(skip_ratio(2));
+print(skip_ratio(4));
+~~~
+
+~~~text
+false
+false
+true
+false
+true
+true
+false
+~~~
+
+Putting the read before its check does not protect it. This separate program passes `scarp verify` but fails with `E0033` at runtime when it reads index 3, before reaching the right operand:
+
+~~~scarp
+bind values = [5.0, 0.0, 9.0];
+bind index = 3;
+print(values[index] > 0.0 and index < 3);
+~~~
+
+Short-circuiting skips runtime evaluation, not static validation. This separate program fails `scarp verify` with `E0015`: an integer does not become a Boolean just because its operand would be skipped.
+
+~~~scarp
+print(false and 7);
+~~~
