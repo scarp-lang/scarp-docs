@@ -7,17 +7,22 @@ import { fileURLToPath } from 'node:url'
 import { extractCodeFences } from './lib/code-fences.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const marker = '<!-- scarp-example: verify-check-exec -->'
-const examples = ['', 'hi/'].map(locale => {
-  const page = readFileSync(join(root, 'docs', locale, 'guide/current.md'), 'utf8')
-  const blocks = page.split(marker)
-  assert.equal(blocks.length, 2, 'Expected one CLI diagnostics lesson in ' + locale)
-  const section = blocks[1]!.split(/^## /m, 1)[0]!
-  return extractCodeFences(section).map(({ language, code }) => ({ language, code }))
-})
-assert.deepEqual(examples[0], examples[1], 'Bilingual CLI examples must match byte for byte')
-const blocks = examples[0]!
+function bilingualExample(name: string) {
+  const marker = `<!-- scarp-example: ${name} -->`
+  const examples = ['', 'hi/'].map(locale => {
+    const page = readFileSync(join(root, 'docs', locale, 'guide/current.md'), 'utf8')
+    const blocks = page.split(marker)
+    assert.equal(blocks.length, 2, `Expected one ${name} lesson in ${locale}`)
+    const section = blocks[1]!.split(/^#{2,3} /m, 1)[0]!
+    return extractCodeFences(section).map(({ language, code }) => ({ language, code }))
+  })
+  assert.deepEqual(examples[0], examples[1], `Bilingual ${name} examples must match byte for byte`)
+  return examples[0]!
+}
+const blocks = bilingualExample('verify-check-exec')
 assert.deepEqual(blocks.map(block => block.language), ['scarp', 'sh', 'scarp', 'sh'])
+const contracts = bilingualExample('runtime-contracts')
+assert.deepEqual(contracts.map(block => block.language), ['scarp', 'text'])
 
 const arg = process.argv[2]
 assert.ok(arg, 'Pass the path to the pinned alpha.5 compiler')
@@ -39,6 +44,7 @@ const success = (result: ReturnType<typeof cli>, stdout = '') => {
 interface Diagnostic {
   schema_version: number
   severity: string
+  message: string
   code: string
   span_encoding: string
   column_encoding: string
@@ -49,6 +55,7 @@ interface Diagnostic {
     start: { line: number, column: number }
     end: { line: number, column: number }
   }
+  related: Array<{ message: string; location: Diagnostic['primary'] }>
 }
 function failure(result: ReturnType<typeof cli>, code: string): Diagnostic {
   assert.notEqual(result.status, 0)
@@ -88,7 +95,31 @@ try {
   success(diagnose('verify', 'input.srp'))
   failure(diagnose('check', 'input.srp', 'Scarp\n'), 'E0054')
   success(diagnose('exec', 'input.srp', 'Scarp\n'), 'Scarp\n')
-  console.log('PASS: bilingual static/runtime CLI examples, JSON diagnostics, and Unicode spans')
+  const program = contracts[0]!.code + '\n'
+  const path = 'reservation.srp'
+  writeFileSync(join(cwd, path), program)
+  success(diagnose('verify', path))
+  success(diagnose('check', path))
+  success(diagnose('exec', path), contracts[1]!.code + '\n')
+  const onlyDeclaration = program.split(/^print\(/m, 1)[0]!
+  for (const [call, code, phase, fragment] of [
+    ['reserve(start: 10, count: -1, end: 9)', 'E0026', 'needs contract failed', 'needs count >= 0;'],
+    ['reserve(start: 10, count: 4, end: 13)', 'E0026', 'ensures contract failed', 'ensures result <= end;'],
+    ['reserve(start: (-9223372036854775807 - 1), count: -1)', 'E0007', 'integer arithmetic overflow', '+'],
+  ] as const) {
+    const source = onlyDeclaration + 'print("queued");\n' + `print(${call});\n`
+    writeFileSync(join(cwd, path), source)
+    success(diagnose('verify', path))
+    for (const command of ['check', 'exec']) {
+      const report = failure(diagnose(command, path), code)
+      assert.ok(report.related[0]?.message.startsWith('called funcra reserve'))
+      const excerpt = (span: [number, number]) => Buffer.from(source).subarray(...span).toString('utf8')
+      assert.equal(excerpt(report.primary.span), fragment)
+      assert.equal(excerpt(report.related[0]!.location.span), call)
+      assert.ok(report.message.startsWith(phase), report.message)
+    }
+  }
+  console.log('PASS: bilingual static/runtime CLI examples, atomic contract failures, and exact JSON spans')
 } finally {
   rmSync(cwd, { force: true, recursive: true })
 }

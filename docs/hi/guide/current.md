@@ -74,6 +74,45 @@ scarp verify --diagnostic-format=json -- types.srp
 
 अब `verify` भी `E0015` देता है: integer binding में string `"eight"` नहीं रख सकते। अपने औज़ार में stderr से JSON diagnostic पढ़ें और अंग्रेज़ी संदेश के बजाय `code` देखें। Schema 1 में `primary.span` UTF-8 bytes की अर्ध-खुली range है, यानी अंत शामिल नहीं है। `line` और `column` की गिनती 1 से शुरू होती है। Column Unicode scalar values गिनता है, bytes या स्क्रीन के खाने नहीं। ऊपर की एक-पंक्ति वाली मिसाल में गलत string byte offset 58 पर, लेकिन column 47 पर शुरू होती है। Diagnostic का filename source चलाने के तरीके पर निर्भर है।
 
+### एक कॉल में अनुबंध किस क्रम में चलते हैं?
+
+<!-- scarp-example: runtime-contracts -->
+
+यह उदाहरण प्रकाशित v0.0.7-alpha.5 और [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1) दोनों पर जाँचा गया है। इसे `reservation.srp` में सहेजें और `scarp exec reservation.srp` चलाएँ।
+
+~~~scarp
+funcra reserve(start: integer, count: integer = 3, end: integer = start + count) -> integer
+    needs count >= 0;
+    needs end >= start;
+    ensures result <= end;
+{
+    print("body", start, count, end);
+    return start + count;
+}
+print(reserve(10));
+print(reserve(end: 18, start: 10, count: 2));
+~~~
+
+पहली कॉल में `count` का डिफ़ॉल्ट 3 है। उसके बाद `end` का डिफ़ॉल्ट पहले से तय `start` और `count` पढ़ता है। दूसरी कॉल तीनों मान नाम से देती है, इसलिए कोई डिफ़ॉल्ट नहीं चलता, भले ही कॉल में `end` पहले लिखा है। आउटपुट:
+
+~~~text
+body 10 3 13
+13
+body 10 2 18
+12
+~~~
+
+अनुबंध की विफलता देखने के लिए अंत की दोनों `print` पंक्तियों को हटाकर नीचे की किसी एक कॉल का परिणाम `print` करें:
+
+| कॉल | प्रोग्राम चलने पर क्या विफल होगा |
+| --- | --- |
+| `reserve(start: 10, count: -1, end: 9)` | दोनों `needs` शर्तें गलत हैं। फ़ंक्शन शुरू होने से पहले पहली शर्त `needs count >= 0;` पर त्रुटि मिलेगी। |
+| `reserve(start: 10, count: 4, end: 13)` | दोनों `needs` शर्तें सही हैं। फ़ंक्शन 14 निकालता है, लेकिन कॉलर को परिणाम मिलने से पहले `ensures result <= end;` विफल होती है। |
+
+दोनों उदाहरण `scarp verify reservation.srp` में सफल होते हैं, क्योंकि यह कमांड सोर्स की जाँच करता है, उसे चलाता नहीं। `scarp exec --diagnostic-format=json reservation.srp` चलाने पर E0026 की मुख्य location विफल शर्त पर और related location कॉल पर होती है। सामान्य buffered execution में दोनों विफलताओं पर stdout खाली रहता है। सिर्फ़ `body` न दिखने से यह तय नहीं होता कि फ़ंक्शन चला था या नहीं। Interactive execution में explicit flush अलग व्यवहार है; इस उदाहरण में उसका उपयोग नहीं है।
+
+डिफ़ॉल्ट का मूल्यांकन किसी भी `needs` से पहले विफल हो सकता है। न्यूनतम signed 64-bit integer को `start`, और `-1` को `count` देने पर अगर `end` नहीं दिया है, तो डिफ़ॉल्ट `start + count` में overflow (E0007) होगा। अनुबंध arguments या defaults में पहले ही किए गए गणित को नहीं रोक सकता।
+
 ## चरण 4: वर्तमान सुविधाओं को समझें
 
 वर्तमान release में generic functions, contextual inference, string operators और bounded native aggregate locals उपलब्ध हैं; पुराने interpreter सुधार भी बने हुए हैं।
@@ -93,3 +132,54 @@ Object-only system programming के लिए [प्रयोगात्म�
 [Alpha.5 tensors, gradients और native-exe पाठ](/hi/guide/tensors-and-native-alpha5) पढ़ें।
 
 Keyword, exact phrase और section filter खोजने के लिए [वर्तमान हिन्दी search guide](/hi/guide/search-and-navigation) पढ़ें।
+
+## इंडेक्स और भाग के लिए short-circuit शर्तें
+
+<!-- scarp-example: short-circuit-guards -->
+
+सुरक्षा की जाँच `and` या `or` के **बाएँ** रखें। `and` का बायाँ भाग `true` हो तभी Scarp दायाँ भाग चलाता है। `or` का बायाँ भाग `false` हो तभी वह दायाँ भाग चलाता है। नीचे `and` वेक्टर को पढ़ने से पहले जाँचता है कि इंडेक्स शून्य से कम या लंबाई के बराबर अथवा उससे अधिक न हो। भाजक शून्य होने पर `or` भाग नहीं देता, क्योंकि इस उदाहरण में शून्य भाजक का मामला `true` माना गया है।
+
+इसे `guards.srp` के नाम से सहेजें और `scarp exec guards.srp` चलाएँ:
+
+~~~scarp
+pure funcra has_positive(index: integer) -> boolean {
+    bind values = [5.0, 0.0, 9.0];
+    return (0 <= index and index < 3) and values[index] > 0.0;
+}
+
+pure funcra skip_ratio(divisor: integer) -> boolean {
+    return divisor == 0 or 8 / divisor >= 4;
+}
+
+print(has_positive(-1));
+print(has_positive(1));
+print(has_positive(2));
+print(has_positive(3));
+print(skip_ratio(0));
+print(skip_ratio(2));
+print(skip_ratio(4));
+~~~
+
+~~~text
+false
+false
+true
+false
+true
+true
+false
+~~~
+
+अगर जाँच से पहले वेक्टर पढ़ते हैं, तो जाँच सुरक्षा नहीं देती। नीचे का अलग प्रोग्राम `scarp verify` में सफल होता है, पर चलाने पर दाएँ भाग तक पहुँचने से पहले इंडेक्स 3 पढ़ते समय `E0033` देता है:
+
+~~~scarp
+bind values = [5.0, 0.0, 9.0];
+bind index = 3;
+print(values[index] > 0.0 and index < 3);
+~~~
+
+Short-circuit चलाते समय दायाँ भाग छोड़ सकता है, पर प्रकार की जाँच नहीं छोड़ता। इस अलग प्रोग्राम पर `scarp verify` में `E0015` आता है: केवल छोड़ दिए जाने से integer का प्रकार Boolean नहीं हो जाता।
+
+~~~scarp
+print(false and 7);
+~~~
