@@ -19,6 +19,10 @@ Follow the official **Scarp Programming Language** accounts for project announce
 
 Accounts may not have published posts yet; an account being listed here does **not** imply that content or a feature has already been released.
 
+## Scarp AI Data on Hugging Face
+
+Visit the [official ScarpLang organization profile](https://huggingface.co/ScarpLang) to browse Scarp's Hugging Face projects. The separate [Scarp AI Data dataset page](https://huggingface.co/datasets/ScarpLang/scarp-ai-data) tracks Scarp programming examples and test cases. The dataset is under development; no training dataset has been released yet.
+
 ### Discord access
 
 The links above open **specific channels inside the Scarp Discord server**, not a server invitation. You may need to sign in to Discord, join the server, and have permission to view each channel. If you are not yet a member, these URLs alone might not let you join. No public invite link has been provided.
