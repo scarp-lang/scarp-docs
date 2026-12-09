@@ -5,7 +5,7 @@
 **प्रकाशित संस्करण:** यह पाठ 2 नवंबर 2026 को जारी **[Scarp v0.0.5-alpha.2](https://github.com/scarp-lang/scarp/releases/tag/v0.0.5-alpha.2)** के bitwise operators, integer remainder, binary/hex literals और compound assignments पर आधारित है। बिल्कुल सही source commit: [`e4db8e191cd7ea623123cae7348450ca6c95b170`](https://github.com/scarp-lang/scarp/commit/e4db8e191cd7ea623123cae7348450ca6c95b170)।
 
 ::: warning सही compiler चुनें
-मुख्य [operators reference](/hi/language/operators) अभी **v0.0.5-alpha.1** पर आधारित है। इसमें नए bitwise syntax का दावा नहीं है। नवीनतम प्रकाशित compiler **[v0.0.5-alpha.3](/hi/releases/v0.0.5-alpha.3)** है; लेकिन इस पाठ में दिए examples का अलग सत्यापन **tagged alpha.2 executable** से हुआ है। इनमें से कोई भी stable नहीं है।
+सामान्य [operators reference](/hi/language/operators) अभी **v0.0.5-alpha.1** पर आधारित है और bitwise syntax का दावा नहीं करता। बाद का **[v0.0.5-alpha.3](/hi/releases/v0.0.5-alpha.3)** भी prerelease था। इस पेज के उदाहरण केवल प्रकाशित **alpha.2 executable** पर जाँचे गए हैं।
 :::
 
 ## 1. Integer में bits कैसे काम करते हैं?
@@ -59,6 +59,36 @@ Published [`bit_fields.stdout`](https://github.com/scarp-lang/scarp/blob/v0.0.5-
 | `a % b` | Remainder | Signed integer remainder; शून्य से भाग देना error है |
 
 ये operations केवल **integers** पर चलते हैं; float, boolean या string पर नहीं। Shift count **0 से 63** तक ही मान्य है। सामान्य integer arithmetic में overflow जाँचा जाता है, जबकि left shift का परिणाम 64-bit bit pattern के अंदर ही रहता है। नकारात्मक मान में `>>` और `>>>` के परिणाम अलग होते हैं।
+
+### Signed remainder और non-negative index
+
+Integer division `/` का परिणाम शून्य की ओर truncate होता है। नीचे की छोटी संख्याओं में `a == (a / b) * b + (a % b)` है। `%` का गैर-शून्य परिणाम `a` का चिह्न रखता है, `b` का नहीं; यह हमेशा non-negative modulo नहीं देता। धनात्मक `modulus` के लिए उसे remainder में **तभी जोड़ें जब remainder ऋणात्मक हो**। इससे index की सीमा `0` से `modulus - 1` रहती है। हमेशा modulus जोड़ने से बड़े signed integers के लिए overflow हो सकता है।
+
+इस नए उदाहरण को प्रकाशित alpha.2 compiler से जाँचा गया है; यह ऊपर की tagged example files का भाग नहीं है।
+
+<!-- alpha2-signed-remainder -->
+
+~~~scarp
+println(-7 / 5, -7 % 5);
+println(7 / -5, 7 % -5);
+println(-7 / -5, -7 % -5);
+
+bind modulus = 5;
+var index = -7 % modulus;
+if index < 0 {
+    index += modulus;
+}
+println(index);
+~~~
+
+~~~text
+-1 -2
+-1 2
+1 -2
+3
+~~~
+
+<!-- /alpha2-signed-remainder -->
 
 ### Compound assignments और precedence
 
