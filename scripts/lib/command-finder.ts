@@ -37,11 +37,13 @@ export const RELEASES = [
   { tag: 'v0.0.7-alpha.2', label: 'v0.0.7-alpha.2', source: '638dc4c227f34f1c660be66834bcc0cbdb22dec8' },
   { tag: 'v0.0.7-alpha.3', label: 'v0.0.7-alpha.3', source: '44a3bb0a91e67570e46ce058a3f6211f8e5db0f5' },
   { tag: 'v0.0.7-alpha.4', label: 'v0.0.7-alpha.4', source: 'e620bdcb512fbe909b08f1b4cc625865e4cdf339' },
-  { tag: 'v0.0.7-alpha.5', label: 'v0.0.7-alpha.5 (latest)', source: 'e36ad4164244742bdfea65465783e274686dacda' }
+  { tag: 'v0.0.7-alpha.5', label: 'v0.0.7-alpha.5', source: 'e36ad4164244742bdfea65465783e274686dacda' },
+  { tag: 'v0.0.8-alpha.1', label: 'v0.0.8-alpha.1', source: '1fb543716cdac3ecf99d271a071c3129cfc6ab86' },
+  { tag: 'v0.0.8-alpha.2', label: 'v0.0.8-alpha.2 (latest)', source: '65dd873ef80347ca31b29b2e0e7b3d798337a568' }
 ] as const
 
 export type ReleaseTag = (typeof RELEASES)[number]['tag']
-export const LATEST_RELEASE: ReleaseTag = 'v0.0.7-alpha.5'
+export const LATEST_RELEASE: ReleaseTag = 'v0.0.8-alpha.2'
 
 export const TASKS = [
   { id: 'run-file', en: 'Run a source file', hi: 'Source file चलाएँ', first: 0, reference: '/tooling/cli-alpha1' },
@@ -89,17 +91,22 @@ export function commandAdvice(release: ReleaseTag, task: CommandTask): CommandAd
     commands: [], reference: topic.reference, note: 'exec'
   }
   if (!supported) return result
+  // This tag has a verified current workflow. Older choices keep their own
+  // historical boundaries even as the picker gains newer releases.
+  const referenceFor = (historical: string): string =>
+    release === 'v0.0.8-alpha.2' ? '/tooling/current-cli-v008-alpha2' : historical
+  if (task !== 'native-exe' && task !== 'native-object') result.reference = referenceFor(result.reference)
   switch (task) {
     case 'run-file':
       return { ...result, commands: [versionIndex <= 1 ? 'scarp run FILE.srp' : 'scarp exec FILE.srp'],
-        reference: versionIndex <= 1 ? '/tooling/cli-alpha1' :
+        reference: referenceFor(versionIndex <= 1 ? '/tooling/cli-alpha1' :
           versionIndex === 2 ? '/tooling/cli' :
           versionIndex === 3 ? '/tooling/cli-alpha4' :
-          versionIndex === 4 ? '/tooling/cli-alpha5' : '/tooling/cli-alpha6',
+          versionIndex === 4 ? '/tooling/cli-alpha5' : '/tooling/cli-alpha6'),
         note: versionIndex <= 1 ? 'legacy-run' : 'exec' }
     case 'exec-default':
       return { ...result, commands: ['scarp exec'],
-        reference: '/guide/exec-and-lifetime-alpha18', note: 'exec-default' }
+        reference: referenceFor('/guide/exec-and-lifetime-alpha18'), note: 'exec-default' }
     case 'native-exe':
       return { ...result, commands: ['scarp native-exe linux-x86_64 1000 4096 main.srp -o scarp-exit'], note: 'native-exe' }
     case 'native-object':
@@ -121,11 +128,11 @@ export function commandAdvice(release: ReleaseTag, task: CommandTask): CommandAd
       ], note: 'symbols' }
     case 'diagnose-host':
       return { ...result, commands: ['scarp diagnose --json'],
-        reference: versionIndex >= 5 ? '/tooling/diagnose-alpha6' : '/tooling/cli',
+        reference: referenceFor(versionIndex >= 5 ? '/tooling/diagnose-alpha6' : '/tooling/cli'),
         note: 'diagnose' }
     case 'inspect-ast':
       return { ...result, commands: ['scarp inspect ast FILE.srp'],
-        reference: versionIndex >= 5 ? '/tooling/inspect-ast-alpha6' : '/tooling/cli',
+        reference: referenceFor(versionIndex >= 5 ? '/tooling/inspect-ast-alpha6' : '/tooling/cli'),
         note: 'ast' }
     case 'init-project':
       return { ...result, commands: [

@@ -1,0 +1,39 @@
+name: Published Scarp v0.0.8-alpha.2 conformance
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  v008-alpha2-published-compiler-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install TypeScript tooling
+        run: npm install --no-audit --no-fund
+      - name: Verify and extract the pinned official Linux compiler archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=scarp-0.0.8-alpha.2-x86_64-unknown-linux-gnu.tar.gz
+          dir="$RUNNER_TEMP/scarp-v008-alpha2"
+          mkdir -p "$dir"
+          curl --fail --location --silent --show-error --retry 3 \
+            "https://github.com/scarp-lang/scarp/releases/download/v0.0.8-alpha.2/$name" \
+            --output "$dir/$name"
+          digest=$(node -e 'console.log(require("./data/compiler-v008-alpha2-release.json").assetDigests[process.argv[1]].slice(7))' "$name")
+          printf '%s  %s\n' "$digest" "$dir/$name" | sha256sum --check -
+          tar --extract --gzip --file "$dir/$name" --directory "$dir" --strip-components=1
+          grep -Fx 'commit=65dd873ef80347ca31b29b2e0e7b3d798337a568' "$dir/BUILD-INFO.txt"
+          "$dir/scarp" version
+      - name: Verify current bilingual diagnostics and interpreter examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          compiler="$RUNNER_TEMP/scarp-v008-alpha2/scarp"
+          node --import tsx scripts/test-v008-alpha2-migration.ts "$compiler"
+          node --import tsx scripts/test-v008-alpha2-small-floats.ts "$compiler"
+          SCARP_BIN="$compiler" node --import tsx scripts/test-v008-alpha2-project-discovery.ts

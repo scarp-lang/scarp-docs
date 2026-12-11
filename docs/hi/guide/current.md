@@ -1,8 +1,8 @@
 # वर्तमान Scarp compiler से शुरुआत करें
 
-<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-cli-release: v0.0.8-alpha.2 -->
 
-नए उपयोगकर्ताओं को **नवीनतम प्रकाशित Scarp prerelease** [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से लेना चाहिए। 29 नवंबर 2026 तक सत्यापित प्रकाशित संस्करण **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** है। यह Rust-आधारित **experimental interpreter** है, स्थिर भाषा specification या सामान्य native compiler नहीं।
+नए उपयोगकर्ताओं को **नवीनतम प्रकाशित Scarp prerelease** [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से लेना चाहिए। 10 दिसंबर 2026 तक सत्यापित प्रकाशित संस्करण **[v0.0.8-alpha.2](/hi/releases/v0.0.8-alpha.2)** है। यह Rust-आधारित **experimental interpreter** है, स्थिर भाषा specification या सामान्य native compiler नहीं।
 
 ## चरण 1: सही पैकेज इंस्टॉल करें
 
@@ -28,9 +28,9 @@ Extracted binary folder से अपने सिस्टम के अनु�
 
 दिखाया गया version archive के असली version से मिलाएँ। मशीन में कई Scarp binaries हों तो `PATH` के अनुमान के बजाय extracted executable को सीधे चलाएँ।
 
-## चरण 3: v0.0.7-alpha.5 में प्रमाणित project चलाएँ
+## चरण 3: v0.0.8-alpha.2 में प्रमाणित project चलाएँ
 
-**प्रकाशित v0.0.7-alpha.5** में बिना filename `scarp exec` केवल **वर्तमान directory** जाँचता है। `scarp.project` अथवा पुराना `Scarp.project` manifest मिलने पर उसे validate करके घोषित entrypoint चुनता है। Manifest न हो तो `src/main.srp`, फिर `main.srp` खोजता है। गलत manifest पर fallback नहीं होता।
+**प्रकाशित v0.0.8-alpha.2** में बिना filename `scarp exec` केवल **वर्तमान directory** जाँचता है। `scarp.project` अथवा पुराना `Scarp.project` manifest मिलने पर उसे validate करके घोषित entrypoint चुनता है। Manifest न हो तो `src/main.srp`, फिर `main.srp` खोजता है। गलत manifest पर fallback नहीं होता।
 
 ~~~sh
 scarp exec
@@ -44,7 +44,7 @@ scarp verify src/main.srp
 
 <!-- scarp-example: verify-check-exec -->
 
-`verify` statements चलाए बिना source और imports की जाँच करता है। `check` चुने हुए execution path को बिना print किए चलाता है; गणना और execution की सीमाएँ फिर भी लागू होती हैं। `exec` प्रोग्राम चलाकर उसका output देता है। प्रकाशित alpha.5 compiler में `check` के दौरान चलने वाला `read_line` stdin से नहीं पढ़ता। ऐसे प्रोग्राम की static जाँच के लिए `verify` और terminal input के लिए `exec --interactive` चलाएँ (या `exec` में stdin redirect करें)।
+`verify` statements चलाए बिना source और imports की जाँच करता है। `check` चुने हुए execution path को बिना print किए चलाता है; गणना और execution की सीमाएँ फिर भी लागू होती हैं। `exec` प्रोग्राम चलाकर उसका output देता है। प्रकाशित alpha.2 compiler में `check` के दौरान चलने वाला `read_line` stdin से नहीं पढ़ता। ऐसे प्रोग्राम की static जाँच के लिए `verify` और terminal input के लिए `exec --interactive` चलाएँ (या `exec` में stdin redirect करें)।
 
 इस प्रोग्राम को `runtime.srp` नाम से सहेजें:
 
@@ -76,9 +76,13 @@ scarp verify --diagnostic-format=json -- types.srp
 
 ## चरण 4: वर्तमान सुविधाओं को समझें
 
-वर्तमान release में generic functions, contextual inference, string operators और bounded native aggregate locals उपलब्ध हैं; पुराने interpreter सुधार भी बने हुए हैं।
+Alpha.2 में project manifest की असली त्रुटियाँ स्पष्ट दिखती हैं। Sampled calculus और order statistics में बहुत छोटी संख्याओं की rounding और बड़े nominal type की त्रुटियाँ सुधरी हैं। Interpreter की पिछली सुविधाएँ और सीमित Linux native-exe विकल्प बने हुए हैं।
 
-[वर्तमान compiler reference](/hi/reference/current) में इस रिलीज़ के exact decimal, tuple operations, entrypoint चुनाव और Lifetime व्यवहार का सार है। [Release notes](/hi/releases/v0.0.7-alpha.5) में प्रकाशित source और checksums उपलब्ध हैं।
+[वर्तमान compiler reference](/hi/reference/current) में इस रिलीज़ के exact decimal, tuple operations, entrypoint चुनाव और Lifetime व्यवहार का सार है। [Release notes](/hi/releases/v0.0.8-alpha.2) में प्रकाशित source और checksums उपलब्ध हैं।
+
+[बड़े nominal types की E0047 त्रुटि](/hi/guide/nominal-complexity-v008-alpha2) को चलाकर देखें।
+
+[प्रकाशित alpha.2 के project और tooling commands](/hi/tooling/current-cli-v008-alpha2) देखें।
 
 [Systems programming और Rust embedding](/hi/guide/alpha7-first) में array concatenation, integer reductions और native ABI की सीमाएँ पढ़ें।
 

@@ -1,8 +1,8 @@
 # Current Scarp compiler reference
 
-<!-- scarp-cli-release: v0.0.7-alpha.5 -->
+<!-- scarp-cli-release: v0.0.8-alpha.2 -->
 
-**Current published snapshot:** [v0.0.7-alpha.5](/releases/v0.0.7-alpha.5), published November 29, 2026. This page describes **verified current behavior**, not a promise of stable syntax across future prereleases.
+**Current published snapshot:** [v0.0.8-alpha.2](/releases/v0.0.8-alpha.2), published December 10, 2026. This page describes **verified current behavior**, not a promise of stable syntax across future prereleases.
 
 ## CLI and entrypoint selection
 
@@ -142,7 +142,7 @@ ELF64 object emission is now exposed through an experimental CLI; C11 emission a
 
 ## Download and evidence
 
-Use [official downloads](https://scarp-lang.github.io/downloads/), the [current installation guide](/guide/install-latest), the [current language lesson](/guide/alpha7-first), and [immutable compiler source](https://github.com/scarp-lang/scarp/tree/e36ad4164244742bdfea65465783e274686dacda). Archived versioned pages are **retired from current documentation discovery**, though their source and test evidence remain in Git.
+Use [official downloads](https://scarp-lang.github.io/downloads/), the [current installation guide](/guide/install-latest), the [current language lesson](/guide/alpha7-first), and [immutable compiler source](https://github.com/scarp-lang/scarp/tree/65dd873ef80347ca31b29b2e0e7b3d798337a568). Archived versioned pages are **retired from current documentation discovery**, though their source and test evidence remain in Git.
 
 ## Alpha.5: tensors and bounded Linux executables
 

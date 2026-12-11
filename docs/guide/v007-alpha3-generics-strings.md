@@ -3,7 +3,7 @@
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 <!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-This lesson preserves examples first introduced with alpha.3 and supported by [current v0.0.7-alpha.5](/releases/v0.0.7-alpha.5). Examples target the interpreter, not the native-exe subset.
+This lesson preserves examples first introduced with alpha.3 and supported by [published v0.0.7-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5). Examples target the interpreter, not the native-exe subset.
 
 ## Type inference
 

@@ -5,7 +5,7 @@
 
 **नवीनतम binaries:** [आधिकारिक Scarp Downloads](https://scarp-lang.github.io/downloads/) · [वर्तमान इंस्टॉलेशन](/hi/guide/install-latest)। नीचे पुरानी releases का मूल compiler source और परीक्षण प्रमाण सुरक्षित है।
 
-**नवीनतम प्रकाशित compiler: [v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5), 29 नवंबर 2026।** Source tensors, gradients, fixed-width integers, सीमित Linux x86-64 executable और checksummed BigInt files; general native compiler नहीं।
+**नवीनतम प्रकाशित compiler: [v0.0.8-alpha.2](/hi/releases/v0.0.8-alpha.2), 10 दिसंबर 2026।** Source tensors, gradients, fixed-width integers, सीमित Linux x86-64 executable और checksummed BigInt files; general native compiler नहीं।
 
 नए डाउनलोड के लिए [v0.0.7-alpha.3 archive और checksum](/hi/releases/v0.0.7-alpha.3) देखें। [alpha.1 installation](/hi/guide/installation-alpha6) अपने पुराने संस्करण पर pinned है। पुराने alpha.5 के लिए [प्रकाशित alpha.5 इंस्टॉलेशन](/hi/guide/installation-alpha5) और [alpha.5 CLI](/hi/tooling/cli-alpha5) पढ़ें। पुरानी project-generation प्रक्रिया [alpha.4 quickstart](/hi/guide/quickstart-alpha4) में है। पुराने individual file commands के लिए [alpha.3 CLI reference](/hi/tooling/cli) उपलब्ध है। पुराने programs migrate करने से पहले [version compatibility](/hi/reference/compatibility) जाँचें।
 
@@ -25,6 +25,7 @@
 | **[v0.0.6-alpha.5](/hi/releases/v0.0.6-alpha.5)** (9 नवंबर 2026) | `205e92f166f186c3905e5880d41c31717b697b8e` | निश्चित Top-P, centered Pearson correlation और सीमित Rust ELF64 object API; सामान्य native compiler नहीं | [Alpha.5 release](/hi/releases/v0.0.6-alpha.5) |
 | **[v0.0.6-alpha.6](/hi/releases/v0.0.6-alpha.6)** (10 नवंबर 2026) | `cdf6a3924ec2a36c7beca5a9aec4f01a0bce515e` | सीमित redirected UTF-8 input, छह स्पष्ट text/scalar intrinsics और immutable tuples; interactive prompt या सामान्य native CLI नहीं | [Alpha.6 release](/hi/releases/v0.0.6-alpha.6) |
 | **[v0.0.6-alpha.7](/hi/releases/v0.0.6-alpha.7)** (11 नवंबर 2026) | `b1c1fd232b418267d95520c69ee563ac99ecae30` | Typed conditional expressions और Unicode scalar escapes; expression केवल interpreter में चलता है | [Alpha.7 release](/hi/releases/v0.0.6-alpha.7) |
+| **[v0.0.8-alpha.2](/hi/releases/v0.0.8-alpha.2)** | `65dd873ef80347ca31b29b2e0e7b3d798337a568` | Manifest diagnostics, subnormal rounding और nominal type complexity | [Alpha.2](/hi/releases/v0.0.8-alpha.2) |
 | **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** (29 नवंबर 2026) | `e36ad4164244742bdfea65465783e274686dacda` | Typed tensors, gradients, bounded native-exe, fixed-width integers और checked BigInt files | [वर्तमान पाठ](/hi/guide/tensors-and-native-alpha5) |
 | **[v0.0.7-alpha.4](/hi/releases/v0.0.7-alpha.4)** (28 नवंबर 2026) | `e620bdcb512fbe909b08f1b4cc625865e4cdf339` | Bounded native recursion, nested locals, generic inference और BigInt file arithmetic | [ऐतिहासिक release](/hi/releases/v0.0.7-alpha.4) |
 | **[v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.3)** (Nov 27, 2026) | `44a3bb0a91e67570e46ce058a3f6211f8e5db0f5` | Generic functions, contextual type inference, generic Option/Result, bounded string operators तथा private aggregate locals के साथ experimental native integer specialization; सामान्य native executable compiler नहीं। | [Release guide](/hi/guide/alpha7-first) |

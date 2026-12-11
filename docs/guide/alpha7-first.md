@@ -3,7 +3,7 @@
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 <!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-This lesson targets the interpreter and experimental native backend in [published v0.0.7-alpha.3](/releases/v0.0.7-alpha.5).
+This lesson targets the interpreter and experimental native backend in [published v0.0.7-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5).
 
 ## Join fixed arrays
 
