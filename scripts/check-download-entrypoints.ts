@@ -69,4 +69,9 @@ const archiveRow = installer.split(/\r?\n/).find(value=>value.startsWith('|') &&
 assert.ok(archiveDigestIssues(installer.replace(digest,'0'.repeat(64)),manifest).length)
 assert.ok(archiveDigestIssues(installer.replace(archiveRow,''),manifest).length)
 assert.ok(archiveDigestIssues(installer+'\n'+archiveRow,manifest).length)
-console.log('PASS: '+announcementContracts(manifest.compilerRef).length+' current release announcements, bilingual archive digests, official download entrypoints and 8 regression mutations')
+const releasePage = read('docs/releases/' + manifest.compilerRef + '.md')
+const exactArchiveUrl = 'https://github.com/scarp-lang/scarp/releases/download/' + manifest.compilerRef + '/' + archive
+if (releasePage.includes('[`' + archive + '`](' + exactArchiveUrl + ')')) {
+  assert.ok(archiveDigestIssues(releasePage.replace(exactArchiveUrl, exactArchiveUrl + '.incorrect'), manifest).length)
+}
+console.log('PASS: '+announcementContracts(manifest.compilerRef).length+' current release announcements, bilingual archive digests, official download entrypoints and regression mutations')

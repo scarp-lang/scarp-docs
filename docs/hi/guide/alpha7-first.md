@@ -3,7 +3,7 @@
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 <!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-यह पाठ [प्रकाशित v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.5) के interpreter तथा experimental Rust API की सीमाएँ बताता है।
+यह पाठ [प्रकाशित v0.0.7-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5) के interpreter तथा experimental Rust API की सीमाएँ बताता है।
 
 ## Fixed arrays जोड़ना
 

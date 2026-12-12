@@ -1,9 +1,11 @@
 # वर्तमान Scarp type system
 
-<!-- scarp-cli-release: v0.0.7-alpha.5 -->
-<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
+<!-- scarp-cli-release: v0.0.8-alpha.2 -->
+<!-- scarp-current-source: 65dd873ef80347ca31b29b2e0e7b3d798337a568 -->
 
-यह reference [प्रकाशित v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5) के source types समझाता है। केवल [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से compiler लें। Type बताता है कि value किस प्रकार की है और कौन से operations मान्य हैं। Mutable binding का अर्थ mutable backing storage नहीं है। Interpreter में चलने वाला example अपने आप native backend में समर्थित नहीं होता।
+यह reference [प्रकाशित v0.0.8-alpha.2](/hi/releases/v0.0.8-alpha.2) के source types समझाता है। केवल [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से compiler लें। Type बताता है कि value किस प्रकार की है और कौन से operations मान्य हैं। Mutable binding का अर्थ mutable backing storage नहीं है। Interpreter में चलने वाला example अपने आप native backend में समर्थित नहीं होता।
+
+[बड़े nominal types की E0047 त्रुटि](/hi/guide/nominal-complexity-v008-alpha2) को चलाकर देखें।
 
 ## सही type चुनें
 

@@ -60,7 +60,13 @@ export function archiveDigestIssues(markdown: string, evidence: CompilerReleaseE
     const matching = rows.filter(row=>row.includes(quoted))
     const digest = evidence.assetDigests[name]?.slice(7)
     if (matching.length !== 1) errors.push(name+': expected one archive checksum row')
-    else if (!matching[0].includes(quoted+' | '+ '`'+digest+'` |')) errors.push(name+': checksum differs from release evidence')
+    else {
+      const link = '[' + quoted + '](https://github.com/scarp-lang/scarp/releases/download/' + evidence.compilerRef + '/' + name + ')'
+      const cells = matching[0].split('|').map(cell => cell.trim())
+      const archive = cells.findIndex(cell => cell === quoted || cell.endsWith(' ' + quoted) || cell === link)
+      if (archive < 0 || cells[archive + 1] !== '`' + digest + '`')
+        errors.push(name + ': archive link or checksum differs from release evidence')
+    }
   }
   return errors
 }

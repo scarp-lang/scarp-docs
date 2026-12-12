@@ -3,7 +3,7 @@
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 <!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
 
-यह पाठ प्रकाशित [v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.5) पर आधारित है। उदाहरण interpreter के लिए हैं, native executable के लिए नहीं।
+यह पाठ प्रकाशित [v0.0.7-alpha.3](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.3) पर आधारित है। उदाहरण interpreter के लिए हैं, native executable के लिए नहीं।
 
 ## Type inference
 

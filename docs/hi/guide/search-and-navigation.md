@@ -29,7 +29,7 @@ Dropdown filter और query operator एक साथ काम करते �
 
 ## वर्तमान compiler और offline search
 
-Scarp command चलाने से पहले [वर्तमान शुरुआत](/hi/guide/current), [वर्तमान reference](/hi/reference/current), [आधिकारिक installation](/hi/guide/install-latest) और [नवीनतम प्रकाशित compiler डाउनलोड](/hi/releases/v0.0.7-alpha.5) देखें। Search आपका binary version नहीं पहचानती, और Scarp code execute नहीं करती। पुराने tutorials सक्रिय search में नहीं हैं।
+Scarp command चलाने से पहले [वर्तमान शुरुआत](/hi/guide/current), [वर्तमान reference](/hi/reference/current), [आधिकारिक installation](/hi/guide/install-latest) और [नवीनतम प्रकाशित compiler डाउनलोड](/hi/releases/v0.0.8-alpha.2) देखें। Search आपका binary version नहीं पहचानती, और Scarp code execute नहीं करती। पुराने tutorials सक्रिय search में नहीं हैं।
 
 Index लोड हो जाने के बाद search browser में ही चलती है। JavaScript बंद होने या index उपलब्ध न होने पर current guide links से सीधे आगे बढ़ें। Clipboard permission की जरूरत नहीं है।
 

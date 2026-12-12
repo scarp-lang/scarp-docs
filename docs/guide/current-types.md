@@ -1,9 +1,11 @@
 # Current Scarp type system
 
-<!-- scarp-cli-release: v0.0.7-alpha.5 -->
-<!-- scarp-current-source: e36ad4164244742bdfea65465783e274686dacda -->
+<!-- scarp-cli-release: v0.0.8-alpha.2 -->
+<!-- scarp-current-source: 65dd873ef80347ca31b29b2e0e7b3d798337a568 -->
 
-This reference describes the source type model of [published v0.0.7-alpha.5](/releases/v0.0.7-alpha.5). Install only from [official downloads](https://scarp-lang.github.io/downloads/). Types describe values and allowed operations; a mutable binding does not imply mutable backing storage. A successful interpreter example does not establish native-backend support.
+This reference describes the source type model of [published v0.0.8-alpha.2](/releases/v0.0.8-alpha.2). Install only from [official downloads](https://scarp-lang.github.io/downloads/). Types describe values and allowed operations; a mutable binding does not imply mutable backing storage. A successful interpreter example does not establish native-backend support.
+
+Reproduce [E0047 on expanded nominal types](/guide/nominal-complexity-v008-alpha2) with a version-pinned example.
 
 ## Choosing a type
 

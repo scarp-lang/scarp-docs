@@ -20,6 +20,7 @@ export function isActiveDocumentationSource(source: string, currentTag: string):
     'project/deployments.md',
     'releases/' + currentTag + '.md'
   ])
+  if (currentTag === 'v0.0.8-alpha.2') active.add('tutorials/small-floats-v008-alpha2.md')
   if (currentTag === 'v0.0.7-alpha.5') active.add('guide/alpha5-module-snapshots.md')
   if(currentTag==='v0.0.6-alpha.20') {
     active.add('guide/alpha20-language.md')
@@ -43,6 +44,17 @@ export function isActiveDocumentationSource(source: string, currentTag: string):
   }
   // The focused lesson is only current while its exact compiler tag is current.
   if(currentTag==='v0.0.6-alpha.18') active.add('guide/exec-and-lifetime-alpha18.md')
+  if (currentTag === 'v0.0.8-alpha.2') {
+    // Retain evergreen guides with explicit compatibility/provenance, but do
+    // not activate any earlier release page or versioned module snapshot.
+    for (const page of [
+      'guide/alpha7-first.md', 'guide/current-types.md', 'guide/native-object.md',
+      'guide/native-abi.md', 'guide/native-layout.md', 'guide/v007-alpha3-generics-strings.md',
+      'guide/native-aggregate-locals.md', 'guide/tensors-and-native-alpha5.md',
+      'language/bigint-exact-roots.md', 'guide/nominal-complexity-v008-alpha2.md',
+      'tooling/current-cli-v008-alpha2.md'
+    ]) active.add(page)
+  }
   return active.has(name)
 }
 

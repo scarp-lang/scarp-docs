@@ -26,9 +26,9 @@ hero:
       link: https://scarp-lang.github.io/downloads/
 
 features:
-  - title: नवीनतम प्रकाशित v0.0.7-alpha.5 compiler
-    details: Experimental native-object CLI और bounded direct calls देखें।
-    link: /hi/releases/v0.0.7-alpha.5
+  - title: नवीनतम प्रकाशित v0.0.8-alpha.2 compiler
+    details: Manifest की साफ़ त्रुटियाँ, बहुत छोटी संख्याओं की rounding और nominal type की जटिलता में प्रकाशित सुधार।
+    link: /hi/releases/v0.0.8-alpha.2
 
   - title: वर्तमान compiler से शुरुआत
     details: केवल वर्तमान प्रकाशित Scarp interpreter के सत्यापित commands और installation steps सीखें।
@@ -102,7 +102,7 @@ features:
 ---
 
 ::: warning प्रयोगात्मक रिलीज़
-नवीनतम सत्यापित प्रकाशित compiler **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** है। [आधिकारिक Scarp डाउनलोड](https://scarp-lang.github.io/downloads/) और [वर्तमान इंस्टॉलेशन गाइड](/hi/guide/install-latest) से शुरुआत करें। यह experimental prerelease है; पुराने पृष्ठ केवल अपने मूल release के परीक्षण बताते हैं। [फ़ीचर स्थिति](/hi/reference/status) देखें।
+नवीनतम सत्यापित प्रकाशित compiler **[v0.0.8-alpha.2](/hi/releases/v0.0.8-alpha.2)** है। [आधिकारिक Scarp डाउनलोड](https://scarp-lang.github.io/downloads/) और [वर्तमान इंस्टॉलेशन गाइड](/hi/guide/install-latest) से शुरुआत करें। यह experimental prerelease है; पुराने पृष्ठ केवल अपने मूल release के परीक्षण बताते हैं। [फ़ीचर स्थिति](/hi/reference/status) देखें।
 :::
 
 [ऐतिहासिक alpha.9 BigInt और JSON-v2 रिलीज़](/hi/releases/v0.0.6-alpha.9) अपने मूल compiler version के लिए उपलब्ध है।
