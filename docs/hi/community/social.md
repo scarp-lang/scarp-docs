@@ -21,6 +21,13 @@ Scarp Programming Language के सार्वजनिक खातों �
 
 ऊपर दिए दोनों URL Scarp Discord सर्वर के **विशिष्ट चैनल** खोलते हैं। ये नए सदस्य को जोड़ने वाले **invite links नहीं** हैं। इन्हें खोलने के लिए Discord में sign in करना, सर्वर का सदस्य होना और उस चैनल की अनुमति होना आवश्यक हो सकता है। अभी सार्वजनिक server invite URL उपलब्ध नहीं कराया गया है।
 
+## Hugging Face पर Scarp
+
+- [Hugging Face पर ScarpLang की प्रोफ़ाइल](https://huggingface.co/ScarpLang)
+- [Hugging Face पर Scarp AI Data का डेटासेट कार्ड](https://huggingface.co/datasets/ScarpLang/scarp-ai-data)
+
+डेटासेट कार्ड पर जारी काम की जानकारी है। प्रशिक्षण के लिए डेटासेट अभी प्रकाशित नहीं हुआ है।
+
 ## मदद और संपर्क
 
 Compiler की समस्या [compiler issues](https://github.com/scarp-lang/scarp/issues) में और docs/अनुवाद की गलती [docs issues](https://github.com/scarp-lang/scarp-docs/issues) में दर्ज करें। सार्वजनिक संपर्क ईमेल [scarplang@gmail.com](mailto:scarplang@gmail.com) है।
