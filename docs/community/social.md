@@ -23,6 +23,13 @@ Accounts may not have published posts yet; an account being listed here does **n
 
 The links above open **specific channels inside the Scarp Discord server**, not a server invitation. You may need to sign in to Discord, join the server, and have permission to view each channel. If you are not yet a member, these URLs alone might not let you join. No public invite link has been provided.
 
+## Scarp on Hugging Face
+
+- [ScarpLang profile on Hugging Face](https://huggingface.co/ScarpLang)
+- [Scarp AI Data dataset card on Hugging Face](https://huggingface.co/datasets/ScarpLang/scarp-ai-data)
+
+The dataset card describes work in progress. It is not a published training dataset.
+
 ## Get help and contribute
 
 For a compiler bug or a language feature discussion, use the [compiler issue tracker](https://github.com/scarp-lang/scarp/issues). For mistakes in these docs, use the [documentation issue tracker](https://github.com/scarp-lang/scarp-docs/issues) or [contribute a correction](/community/contributing).
