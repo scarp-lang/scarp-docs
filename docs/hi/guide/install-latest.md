@@ -20,6 +20,19 @@
 
 [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) पर archive का वास्तविक version जाँचें। Extract या execute करने से पहले **उसी version** की प्रकाशित SHA-256 value से मिलाएँ। नए संस्करण के लिए पुराने v0.0.7-alpha.5 checksum का उपयोग न करें।
 
+Download folder में अपने OS का command चलाएँ और असली archive filename लिखें। Extract करने से पहले उसी फ़ाइल और version के आधिकारिक SHA-256 से मिलाएँ।
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\your-scarp-archive.zip'
+~~~
+
+~~~sh
+# Linux
+sha256sum -- './your-scarp-archive.tar.gz'
+# macOS
+shasum -a 256 './your-scarp-archive.tar.gz'
+~~~
+
 | सत्यापित v0.0.7-alpha.5 archive | SHA-256 |
 | --- | --- |
 | Windows x64 `scarp-0.0.7-alpha.5-x86_64-pc-windows-msvc.zip` | `082c2081e5db146627f31b6fa00c772f59ab4110afc3904fa8947a6739d3816b` |

@@ -20,6 +20,19 @@ The permanent links check for the newest **published** Scarp release (including 
 
 After selecting the download, confirm the archive's **actual version** on the [official downloads page](https://scarp-lang.github.io/downloads/). Verify its SHA-256 against the checksum posted for **that exact version** before extraction or execution. Never assume the v0.0.7-alpha.5 checksum below is valid for a newer archive.
 
+Run the matching command in the download folder; substitute the exact archive filename. Compare its SHA-256 with the official checksum for that same file and version before extracting.
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\your-scarp-archive.zip'
+~~~
+
+~~~sh
+# Linux
+sha256sum -- './your-scarp-archive.tar.gz'
+# macOS
+shasum -a 256 './your-scarp-archive.tar.gz'
+~~~
+
 | Verified v0.0.7-alpha.5 archive | SHA-256 |
 | --- | --- |
 | Windows x64 `scarp-0.0.7-alpha.5-x86_64-pc-windows-msvc.zip` | `082c2081e5db146627f31b6fa00c772f59ab4110afc3904fa8947a6739d3816b` |
