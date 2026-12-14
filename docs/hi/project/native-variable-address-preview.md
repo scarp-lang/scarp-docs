@@ -67,6 +67,44 @@ scarp native-exe linux-x86_64 1000 4096 native-memory.srp -o native-memory
 address print नहीं करता। UEFI kernel target में भी intrinsic उपलब्ध है;
 firmware loader में नहीं।
 
+## Windows x86-64 native विकास पूर्वावलोकन
+
+एक अलग अप्रकाशित compiler candidate सीधे PE32+ console executable बनाता है।
+इन illustrative उदाहरणों से पहले उसी candidate को build करें। Windows
+runtime की पुष्टि अभी बाकी है।
+
+इसे `memory.srp` नाम से save करें:
+
+~~~text
+funcra main() -> integer {
+    var x = 100;
+    bind original = address_of(x);
+    x = 200;
+    if original != address_of(x) { return 1; }
+    bind y = 200;
+    if original == address_of(y) { return 2; }
+    return 0;
+}
+~~~
+
+उदाहरण PowerShell commands (प्रकाशित release के runnable snippets नहीं):
+
+~~~text
+scarp native-exe windows-x86_64 1000 4096 memory.srp -o memory.exe
+.\memory.exe
+$LASTEXITCODE
+~~~
+
+अपेक्षित exit status: 0। Windows target में Linux जैसा bounded integer
+entry और checked exit-status contract है। यह external linker या C runtime
+के बिना सीधे PE32+ bytes बनाता है। Windows ABI bridge Microsoft x64 calling
+convention से `ExitProcess` call करता है; निजी Scarp functions का मौजूदा
+checked scalar ABI वही रहता है। इसमें general Windows API binding, console
+output implementation या exception-unwinding support नहीं है। सामान्य
+local interpreter inspection इससे अलग है।
+
+[Windows compiler candidate](https://github.com/scarp-lang/scarp/commit/e52ded1d3767972e2866f2afcb767dd21580bba2) · [Windows PE emitter](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/src/scalar_ir/elf64/windows.rs) · [Windows regression tests](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/tests/windows_executable.rs)
+
 ## अर्थ और सीमाएँ
 
 - `address_of(binding) -> usize` को एक positional, initialized और नाम वाली

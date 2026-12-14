@@ -67,6 +67,44 @@ Expected process exit status: 0. This native target reports an exit status,
 not a printed address. The UEFI kernel target also supports the intrinsic;
 the firmware loader does not.
 
+## Windows x86-64 native development preview
+
+A separate, unreleased compiler candidate adds direct PE32+ console
+executable generation. Build that exact candidate before using these
+illustrative examples. Windows runtime qualification is pending.
+
+Save as `memory.srp`:
+
+~~~text
+funcra main() -> integer {
+    var x = 100;
+    bind original = address_of(x);
+    x = 200;
+    if original != address_of(x) { return 1; }
+    bind y = 200;
+    if original == address_of(y) { return 2; }
+    return 0;
+}
+~~~
+
+Illustrative PowerShell commands (not published-release runnable snippets):
+
+~~~text
+scarp native-exe windows-x86_64 1000 4096 memory.srp -o memory.exe
+.\memory.exe
+$LASTEXITCODE
+~~~
+
+Expected exit status: 0. The Windows target has the same bounded integer
+entry and checked exit-status contract as Linux. It emits PE32+ bytes directly
+without an external linker or C runtime. Its Windows ABI bridge calls
+`ExitProcess` using the Microsoft x64 calling convention; private Scarp
+function calls retain the existing checked scalar ABI. There is no general
+Windows API binding, console output implementation, or exception-unwinding
+support in this candidate. Normal local interpreter inspection is separate.
+
+[Windows compiler candidate](https://github.com/scarp-lang/scarp/commit/e52ded1d3767972e2866f2afcb767dd21580bba2) · [Windows PE emitter](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/src/scalar_ir/elf64/windows.rs) · [Windows regression tests](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/tests/windows_executable.rs)
+
 ## Semantics and boundaries
 
 - `address_of(binding) -> usize` requires one positional, initialized,
