@@ -17,6 +17,10 @@ Scarp Programming Language के सार्वजनिक खातों �
 | Discord — स्वागत | [#welcome](https://discord.com/channels/1566388621085253663/1566389853531152454) |
 | Discord — भाषा विकास | [#language-development](https://discord.com/channels/1566388621085253663/1566388870826827856) |
 
+## Hugging Face पर Scarp AI Data
+
+Scarp की Hugging Face परियोजनाएँ देखने के लिए [आधिकारिक ScarpLang संगठन प्रोफ़ाइल](https://huggingface.co/ScarpLang) खोलें। Scarp प्रोग्रामिंग के उदाहरणों और टेस्ट केस की जानकारी अलग [Scarp AI Data डेटासेट पेज](https://huggingface.co/datasets/ScarpLang/scarp-ai-data) पर है। डेटासेट अभी तैयार किया जा रहा है; प्रशिक्षण के लिए कोई संस्करण अभी जारी नहीं हुआ है।
+
 ## Discord चैनल कैसे खोलें?
 
 ऊपर दिए दोनों URL Scarp Discord सर्वर के **विशिष्ट चैनल** खोलते हैं। ये नए सदस्य को जोड़ने वाले **invite links नहीं** हैं। इन्हें खोलने के लिए Discord में sign in करना, सर्वर का सदस्य होना और उस चैनल की अनुमति होना आवश्यक हो सकता है। अभी सार्वजनिक server invite URL उपलब्ध नहीं कराया गया है।
