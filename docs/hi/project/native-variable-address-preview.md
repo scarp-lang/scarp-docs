@@ -6,6 +6,8 @@
 compiler build करने पर ही लागू होते हैं; इन्हें प्रकाशित release पर चलाया
 नहीं गया है।
 
+ये command उदाहरण केवल अप्रकाशित candidate के लिए हैं; ये प्रकाशित release के runnable snippets नहीं हैं।
+
 ## स्थानीय integer binding का पता
 
 इस उदाहरण को `memory.srp` नाम से save करें।
@@ -25,7 +27,7 @@ print(first != address_of(y));
 
 केवल विश्वसनीय standalone files के लिए स्पष्ट local inspection mode चलाएँ।
 
-~~~sh
+~~~text
 scarp exec --inspect-addresses memory.srp
 ~~~
 
@@ -56,7 +58,7 @@ funcra main() -> integer {
 }
 ~~~
 
-~~~sh
+~~~text
 scarp native-exe linux-x86_64 1000 4096 native-memory.srp -o native-memory
 ./native-memory
 ~~~
@@ -88,7 +90,7 @@ firmware loader में नहीं।
 
 ## Implementation evidence
 
-[Compiler candidate commit](https://github.com/scarp-lang/scarp/commit/c4281c3d95a35ef9bd0e70af74cea74068121e73) · [Local inspection tests](https://github.com/scarp-lang/scarp/blob/c4281c3d95a35ef9bd0e70af74cea74068121e73/tests/local_address_inspection.rs) · [Linux native tests](https://github.com/scarp-lang/scarp/blob/c4281c3d95a35ef9bd0e70af74cea74068121e73/tests/linux_executable.rs) · [UEFI tests](https://github.com/scarp-lang/scarp/blob/c4281c3d95a35ef9bd0e70af74cea74068121e73/tests/uefi_application.rs)
+[Compiler candidate commit](https://github.com/scarp-lang/scarp/commit/776044279a435df015c1d6859b9bda2ad85c1ff5) · [Local inspection tests](https://github.com/scarp-lang/scarp/blob/776044279a435df015c1d6859b9bda2ad85c1ff5/tests/local_address_inspection.rs) · [Linux native tests](https://github.com/scarp-lang/scarp/blob/776044279a435df015c1d6859b9bda2ad85c1ff5/tests/linux_executable.rs) · [UEFI tests](https://github.com/scarp-lang/scarp/blob/776044279a435df015c1d6859b9bda2ad85c1ff5/tests/uefi_application.rs)
 
 जब तक compiler CI और native runtime tests सफल नहीं होते तथा आधिकारिक release
 स्वीकृत नहीं होता, उदाहरण केवल development के लिए हैं।
