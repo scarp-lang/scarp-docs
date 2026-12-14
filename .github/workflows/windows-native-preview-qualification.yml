@@ -1,0 +1,33 @@
+name: Windows native documentation branch qualification
+
+on:
+  push:
+    branches: [docs/native-windows-x86-64]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-native-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate documentation and bilingual examples
+        run: npm run check:docs && npm run check:i18n && npm run check:snippets
+      - name: Validate TypeScript
+        run: npm run typecheck
+      - name: Build and validate the full documentation site
+        run: npm run docs:build && npm run check:retirement && npm run check:site-build
