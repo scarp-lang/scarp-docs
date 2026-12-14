@@ -48,12 +48,23 @@ for (const p of ['docs/releases/' + tag + '.md', 'docs/hi/releases/' + tag + '.m
     '--max-input-line-bytes', '--max-tuple-bytes'
   ]) assert.ok(content.includes(expected), p + ': missing release evidence ' + expected)
 }
-for (const p of [
-  'README.md', 'docs/index.md', 'docs/hi/index.md',
-  'docs/guide/learning-path.md', 'docs/hi/guide/learning-path.md',
-  'docs/reference/compatibility.md', 'docs/hi/reference/compatibility.md',
-  'docs/guide/search-and-navigation.md', 'docs/hi/guide/search-and-navigation.md'
-]) assert.ok(read(p).includes('releases/' + LATEST_RELEASE), p + ': missing current compiler release')
+// The repository README points to GitHub's release-tag route, while the
+// published site uses localized documentation routes for the same release.
+const upstream = 'https://github.com/scarp-lang/scarp/releases/tag/' + LATEST_RELEASE
+assert.ok(read('README.md').includes('](' + upstream + ')'),
+  'README.md: missing official current compiler release link')
+
+for (const locale of ['', 'hi/']) {
+  const releaseRoute = '/' + locale + 'releases/' + LATEST_RELEASE
+  for (const page of [
+    'index.md', 'guide/learning-path.md', 'reference/compatibility.md',
+    'guide/search-and-navigation.md'
+  ]) {
+    const path = 'docs/' + locale + page
+    assert.ok(read(path).includes('](' + releaseRoute + ')'),
+      path + ': missing localized current compiler release link')
+  }
+}
 
 assert.ok(!read('docs/hi/guide/learning-path.md')
   .includes('[v0.0.6-alpha.6](/hi/releases/v0.0.6-alpha.5)'),

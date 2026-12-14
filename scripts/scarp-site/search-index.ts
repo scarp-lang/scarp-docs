@@ -180,8 +180,11 @@ function indexedPages(entries: readonly SearchEntry[]): readonly IndexedPage[] {
 
 function isWordBoundary(text: string, index: number): boolean {
   if (index <= 0) return true
-  const previous = Array.from(text.slice(0, index)).at(-1)
-  return previous === undefined || !/[\p{L}\p{N}\p{M}_]/u.test(previous)
+  // Read just the preceding code point, not the entire prefix of a long page.
+  const trail = text.charCodeAt(index - 1)
+  const lead = text.charCodeAt(index - 2)
+  const paired = trail >= 0xdc00 && trail <= 0xdfff && lead >= 0xd800 && lead <= 0xdbff
+  return !/[\p{L}\p{N}\p{M}_]/u.test(text.slice(index - (paired ? 2 : 1), index))
 }
 
 function fieldScore(source: string, needle: string, base: number): number {
@@ -204,11 +207,10 @@ function fieldScore(source: string, needle: string, base: number): number {
   return points + repeats * Math.min(4, Math.round(base / 16))
 }
 
-interface MatchResult { score: number; titleHit: boolean; bodyPositions: number[] }
+interface MatchResult { score: number; titleHit: boolean }
 function scorePage(page: IndexedPage, query: SearchQuery): MatchResult | null {
   let score = 0
   let titleHit = false
-  const positions: number[] = []
   for (const clause of query.clauses) {
     const {field, text, exclude} = clause
     const title = field === 'any' || field === 'title'
@@ -226,9 +228,8 @@ function scorePage(page: IndexedPage, query: SearchQuery): MatchResult | null {
     titleHit ||= title > 0
     // Highest field wins; avoid double counting mirrored title in body.
     score += Math.max(title, section, body)
-    if (body) positions.push(page.body.indexOf(text))
   }
-  return {score, titleHit, bodyPositions:positions}
+  return {score, titleHit}
 }
 
 /**
@@ -237,17 +238,24 @@ function scorePage(page: IndexedPage, query: SearchQuery): MatchResult | null {
  * locate the raw match first, then fall back to normalized search position.
  */
 export function searchPreview(content: string, query: string, maxLength = 160): string {
+  return renderSearchPreview(content, previewTerms(parseDocumentationQuery(query)), maxLength)
+}
+
+function previewTerms(parsed: SearchQuery): string[] {
+  return parsed.clauses.filter(clause => !clause.exclude && clause.field !== 'section')
+    .map(clause => clause.text)
+}
+
+function renderSearchPreview(content: string, terms: readonly string[], maxLength = 160, foldedBody?: string): string {
   const budget = Number.isInteger(maxLength) ? Math.max(24, Math.min(500, maxLength)) : 160
   const characters = Array.from(content)
   if (characters.length <= budget) return content
-  const parsed = parseDocumentationQuery(query)
-  const terms = parsed.clauses.filter(clause => !clause.exclude && clause.field !== 'section')
-    .map(clause => clause.text)
-  const folded = fold(content)
+  let folded = foldedBody
+  const raw = terms.length ? content.toLocaleLowerCase() : ''
   let first = Number.POSITIVE_INFINITY
   for (const term of terms) {
-    const rawAt = content.toLocaleLowerCase().indexOf(term)
-    const at = rawAt >= 0 ? rawAt : folded.indexOf(term)
+    const rawAt = raw.indexOf(term)
+    const at = rawAt >= 0 ? rawAt : (folded ??= fold(content)).indexOf(term)
     if (at >= 0) first = Math.min(first, at)
   }
   const anchor = Number.isFinite(first) ? Array.from(content.slice(0, first)).length : 0
@@ -283,18 +291,21 @@ export function searchDocumentation(
        !/^[a-z][a-z0-9-]{0,63}$/.test(options.section))) {
     return []
   }
-  const found: DocumentationSearchResult[] = []
+  const found: (MatchResult & { page: IndexedPage })[] = []
   for (const page of indexedPages(entries)) {
     if (page.entry.locale !== options.locale) continue
     if (options.section && page.entry.section !== options.section) continue
     const match = scorePage(page, query)
     if (!match) continue
-    const preview = searchPreview(page.entry.excerpt, queryText, options.previewLength)
-    found.push({entry:page.entry, score:match.score,
-      titleHit:match.titleHit, preview})
+    found.push({...match, page})
   }
   // Routes form a stable tie breaker independent of source ordering.
   found.sort((a,b)=>b.score-a.score ||
-    (a.entry.route < b.entry.route ? -1 : a.entry.route > b.entry.route ? 1 : 0))
-  return found.slice(0, limit)
+    (a.page.entry.route < b.page.entry.route ? -1 : a.page.entry.route > b.page.entry.route ? 1 : 0))
+  // Do not build snippets for pages that are ranked below the result limit.
+  const terms = previewTerms(query)
+  return found.slice(0, limit).map(({page, score, titleHit}) => ({
+    entry:page.entry, score, titleHit,
+    preview:renderSearchPreview(page.entry.excerpt, terms, options.previewLength, page.body)
+  }))
 }

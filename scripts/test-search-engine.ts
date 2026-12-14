@@ -369,3 +369,35 @@ test('facet selection respects locale isolation across repeated calls',()=>{
     locale:'hi',section:'reference'
   }).length===0)
 })
+
+test('late body matches preserve Unicode word boundaries',()=>{
+  const prefix=' हिंदी '.repeat(1200)
+  const rows=parseSearchIndex([
+    entry('astral-letter','First note','guide',prefix+'𐐀needle'),
+    entry('ascii-letter','Second note','guide',prefix+'xneedle'),
+    entry('combining','Third note','guide',prefix+'\u093cneedle'),
+    entry('emoji','Fourth note','guide',prefix+'🔧needle'),
+    entry('space','Fifth note','guide',prefix+' needle'),
+  ])
+  const matches=searchDocumentation(rows,'body:needle',{locale:'en'})
+  assert.deepEqual(matches.map(x=>x.entry.route.split('/').at(-1)),[
+    'emoji','space','ascii-letter','astral-letter','combining'
+  ])
+  assert.ok(matches[0]!.score>matches[2]!.score)
+  assert.equal(matches[0]!.score,matches[1]!.score)
+  assert.equal(matches[2]!.score,matches[4]!.score)
+})
+
+test('top-ranked bounded results retain their standalone previews',()=>{
+  const body='प्राक्कथन 🔧 '.repeat(500)+' Ｓｃａｒｐ टूल '+ 'परिशिष्ट '.repeat(500)
+  const rows=parseSearchIndex(Array.from({length:64},(_,i)=>
+    entry('guide-'+String(64-i).padStart(3,'0'),'स्थानीय मार्गदर्शिका','guide',body,'hi')
+  ))
+  const query='in:guide body:scarp -अन्य'
+  const visible=searchDocumentation(rows,query,{locale:'hi',limit:3,previewLength:72})
+  assert.deepEqual(visible.map(x=>x.entry.route.split('/').at(-1)),[
+    'guide-001','guide-002','guide-003'
+  ])
+  assert.ok(visible.every(x=>x.preview===searchPreview(x.entry.excerpt,query,72)))
+  assert.ok(visible.every(x=>x.preview.includes('Ｓｃａｒｐ')))
+})
