@@ -30,6 +30,8 @@ For new content, start from the [current compiler reference](/reference/current)
 
 Read the compiler's [CONTRIBUTING.md](https://github.com/scarp-lang/scarp/blob/main/CONTRIBUTING.md), run its Rust formatting/lint/test gates, and report implementation bugs in the compiler repository. **Documentation fixes cannot themselves introduce language features.**
 
+See the [native variable address development preview](/project/native-variable-address-preview) for an unreleased compiler feature and its qualification status.
+
 ## Licensing
 
 The Scarp docs repository uses **MIT**. The compiler repository uses **Apache-2.0**. These are separate licenses and should not be conflated.
