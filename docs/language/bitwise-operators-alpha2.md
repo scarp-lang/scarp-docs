@@ -5,7 +5,7 @@
 **Release scope:** This lesson covers signed 64-bit bitwise operators, remainder, radix literals, and compound assignments introduced in the published **[Scarp v0.0.5-alpha.2](https://github.com/scarp-lang/scarp/releases/tag/v0.0.5-alpha.2)** on November 2, 2026. Exact compiler source: [`e4db8e191cd7ea623123cae7348450ca6c95b170`](https://github.com/scarp-lang/scarp/commit/e4db8e191cd7ea623123cae7348450ca6c95b170).
 
 ::: warning Use the correct compiler
-The general [operator reference](/language/operators) is pinned to **v0.0.5-alpha.1** and does **not** claim support for this syntax. The latest separately released compiler is **[v0.0.5-alpha.3](/releases/v0.0.5-alpha.3)**, but the examples on this page are proven against the **published alpha.2 executable**, not every future version. Neither version is stable.
+The general [operator reference](/language/operators) is pinned to **v0.0.5-alpha.1** and does **not** claim support for this syntax. A later published prerelease is **[v0.0.5-alpha.3](/releases/v0.0.5-alpha.3)**, but the examples on this page are proven against the **published alpha.2 executable**, not every future version. Neither version is stable.
 :::
 
 ## 1. Understand integers as bits
@@ -59,6 +59,36 @@ Step-by-step: `0xA0` is decimal 160. `flags |= 0b0011` sets its two low bits, ma
 | `a % b` | Integer remainder | Result follows signed remainder semantics; a zero divisor is an error |
 
 These operators require **integers**, not floats, booleans, strings, or vectors. Shift counts must be **integers from 0 through 63**, inclusive. Unlike ordinary checked integer arithmetic, left shift preserves the 64-bit bit pattern rather than reporting an arithmetic-overflow error when a high bit moves out of range. `>>` and `>>>` differ for negative inputs.
+
+### Signed remainder and non-negative indexes
+
+Integer division `/` truncates toward zero. For the small values below, `a == (a / b) * b + (a % b)`; a nonzero `%` result has the sign of `a`, not of `b`. It is not a non-negative modulo operation. For a positive `modulus`, add it **only if the remainder is negative** to get an index from `0` to `modulus - 1`. Unconditionally adding the modulus can overflow for large signed integers.
+
+The following original example is checked against the published alpha.2 compiler, and is separate from the tagged example files above.
+
+<!-- alpha2-signed-remainder -->
+
+~~~scarp
+println(-7 / 5, -7 % 5);
+println(7 / -5, 7 % -5);
+println(-7 / -5, -7 % -5);
+
+bind modulus = 5;
+var index = -7 % modulus;
+if index < 0 {
+    index += modulus;
+}
+println(index);
+~~~
+
+~~~text
+-1 -2
+-1 2
+1 -2
+3
+~~~
+
+<!-- /alpha2-signed-remainder -->
 
 ### Assignment and precedence
 
