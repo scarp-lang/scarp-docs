@@ -103,7 +103,7 @@ function calls retain the existing checked scalar ABI. There is no general
 Windows API binding, console output implementation, or exception-unwinding
 support in this candidate. Normal local interpreter inspection is separate.
 
-[Windows compiler candidate](https://github.com/scarp-lang/scarp/commit/e52ded1d3767972e2866f2afcb767dd21580bba2) · [Windows PE emitter](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/src/scalar_ir/elf64/windows.rs) · [Windows regression tests](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/tests/windows_executable.rs)
+[Windows compiler candidate](https://github.com/scarp-lang/scarp/commit/b67e3a2ee61b75318e7c22dde8b10ff6d3e56515) · [Windows PE emitter](https://github.com/scarp-lang/scarp/blob/b67e3a2ee61b75318e7c22dde8b10ff6d3e56515/src/scalar_ir/elf64/windows.rs) · [Windows regression tests](https://github.com/scarp-lang/scarp/blob/b67e3a2ee61b75318e7c22dde8b10ff6d3e56515/tests/windows_executable.rs)
 
 ## Semantics and boundaries
 

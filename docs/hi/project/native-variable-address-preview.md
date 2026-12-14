@@ -103,7 +103,7 @@ checked scalar ABI वही रहता है। इसमें general Wind
 output implementation या exception-unwinding support नहीं है। सामान्य
 local interpreter inspection इससे अलग है।
 
-[Windows compiler candidate](https://github.com/scarp-lang/scarp/commit/e52ded1d3767972e2866f2afcb767dd21580bba2) · [Windows PE emitter](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/src/scalar_ir/elf64/windows.rs) · [Windows regression tests](https://github.com/scarp-lang/scarp/blob/e52ded1d3767972e2866f2afcb767dd21580bba2/tests/windows_executable.rs)
+[Windows compiler candidate](https://github.com/scarp-lang/scarp/commit/b67e3a2ee61b75318e7c22dde8b10ff6d3e56515) · [Windows PE emitter](https://github.com/scarp-lang/scarp/blob/b67e3a2ee61b75318e7c22dde8b10ff6d3e56515/src/scalar_ir/elf64/windows.rs) · [Windows regression tests](https://github.com/scarp-lang/scarp/blob/b67e3a2ee61b75318e7c22dde8b10ff6d3e56515/tests/windows_executable.rs)
 
 ## अर्थ और सीमाएँ
 
