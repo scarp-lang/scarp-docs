@@ -88,7 +88,7 @@ firmware loader में नहीं।
 
 ## Implementation evidence
 
-[Compiler candidate commit](https://github.com/scarp-lang/scarp/commit/6b5d993abae8601cb404d528c8fbb3a1bebf4ae5) · [Local inspection tests](https://github.com/scarp-lang/scarp/blob/6b5d993abae8601cb404d528c8fbb3a1bebf4ae5/tests/local_address_inspection.rs) · [Linux native tests](https://github.com/scarp-lang/scarp/blob/6b5d993abae8601cb404d528c8fbb3a1bebf4ae5/tests/linux_executable.rs) · [UEFI tests](https://github.com/scarp-lang/scarp/blob/6b5d993abae8601cb404d528c8fbb3a1bebf4ae5/tests/uefi_application.rs)
+[Compiler candidate commit](https://github.com/scarp-lang/scarp/commit/c4281c3d95a35ef9bd0e70af74cea74068121e73) · [Local inspection tests](https://github.com/scarp-lang/scarp/blob/c4281c3d95a35ef9bd0e70af74cea74068121e73/tests/local_address_inspection.rs) · [Linux native tests](https://github.com/scarp-lang/scarp/blob/c4281c3d95a35ef9bd0e70af74cea74068121e73/tests/linux_executable.rs) · [UEFI tests](https://github.com/scarp-lang/scarp/blob/c4281c3d95a35ef9bd0e70af74cea74068121e73/tests/uefi_application.rs)
 
 जब तक compiler CI और native runtime tests सफल नहीं होते तथा आधिकारिक release
 स्वीकृत नहीं होता, उदाहरण केवल development के लिए हैं।
