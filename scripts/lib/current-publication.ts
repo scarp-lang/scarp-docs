@@ -18,6 +18,7 @@ export function isActiveDocumentationSource(source: string, currentTag: string):
     'community/social.md',
     'community/contributing.md',
     'project/deployments.md',
+    'project/native-variable-address-preview.md',
     'releases/' + currentTag + '.md'
   ])
   if (currentTag === 'v0.0.7-alpha.5') active.add('guide/alpha5-module-snapshots.md')

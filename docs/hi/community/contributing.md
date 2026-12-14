@@ -26,6 +26,8 @@ npm run docs:build
 
 Compiler के bug और language implementation के PR [compiler repo](https://github.com/scarp-lang/scarp) में दें। Document लिख देने से नया syntax अपने-आप implement नहीं हो जाता। नया feature तभी “प्रकाशित” कहलाएगा जब official tag/tests में मौजूद हो।
 
+अप्रकाशित compiler सुविधा और उसकी जाँच की स्थिति के लिए [Native variable address development preview](/hi/project/native-variable-address-preview) देखें।
+
 ## अनुवाद के नियम
 
 अंग्रेज़ी source file का संबंधित Hindi page `docs/hi/` में उसी relative path पर रखें। Keywords (`bind`, `var`, `funcra`), CLI options, filename, और runnable examples को अनुवाद में न बदलें। तकनीकी अर्थ और सही version status बनाए रखें। [आधिकारिक चैनल](/hi/community/social) देखें।
