@@ -26,15 +26,18 @@ export interface RenderedPage {
 }
 
 export function splitFrontMatter(markdown: string): {matter: FrontMatter; content: string} {
-  const source = markdown.replace(/^\uFEFF/, '')
+  // Front matter is parsed before Markdown-it can normalize line endings.
+  const source = markdown.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
   if (!source.startsWith('---\n')) return {matter:{}, content:source}
-  const end = source.indexOf('\n---\n', 4)
-  if (end === -1) throw new Error('Unclosed YAML front matter')
-  const raw = parseYaml(source.slice(4, end))
+  const afterOpening = source.slice(4)
+  // A delimiter must start a line: indented `---` may belong to a YAML value.
+  const closing = /^---[ \t]*(?:\n|$)/m.exec(afterOpening)
+  if (!closing) throw new Error('Unclosed YAML front matter')
+  const raw = parseYaml(afterOpening.slice(0, closing.index))
   if (raw !== null && (typeof raw !== 'object' || Array.isArray(raw))) {
     throw new TypeError('Documentation front matter must be a YAML object')
   }
-  return {matter:(raw ?? {}) as FrontMatter,content:source.slice(end+5)}
+  return {matter:(raw ?? {}) as FrontMatter,content:afterOpening.slice(closing.index+closing[0].length)}
 }
 
 /**
