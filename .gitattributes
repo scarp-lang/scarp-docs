@@ -1,0 +1,2 @@
+# Preserve published compiler fixture bytes for offline conformance checks.
+/conformance/** -text

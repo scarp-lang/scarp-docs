@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
-import { join, resolve, relative } from 'node:path'
+import { join, resolve, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { extractCodeFences, firstMissingCodeBlock } from './lib/code-fences.ts'
 import { BASE, ORIGIN, pairedRoutes, sourceRoute } from './scarp-site/routes.ts'
@@ -15,7 +15,7 @@ function allMarkdown(base: string, current = base): string[] {
   return readdirSync(current,{withFileTypes:true}).flatMap(item => {
     const full=join(current,item.name)
     return item.isDirectory() ? item.name.startsWith('.') ? [] : allMarkdown(base,full)
-      : item.name.endsWith('.md') ? [relative(base,full)] : []
+      : item.name.endsWith('.md') ? [relative(base,full).split(sep).join('/')] : []
   })
 }
 const enPaths = allMarkdown(docs).filter(path => !path.startsWith('hi/'))

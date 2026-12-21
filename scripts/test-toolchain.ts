@@ -55,7 +55,7 @@ mustFail('incorrect Dependabot scope',pkg,
 mustFail('disabled major-upgrade review',pkg,
   yaml.replace('version-update:semver-major','version-update:semver-patch'),'Dependabot')
 mustFail('obsolete VitePress ignore rule',pkg,
-  yaml.replace('ignore:\n','ignore:\n      - dependency-name: "vitepress"\n        versions: ["1.6.4"]\n'),
+  yaml.replace(/^([ \t]*ignore:)\r?\n/m,'$1\n      - dependency-name: "vitepress"\n        versions: ["1.6.4"]\n'),
   'obsolete')
 console.log('PASS: Scarp-owned TypeScript toolchain, source-parser locks, VitePress removal and '+
   negative+' negative policy regressions')

@@ -28,7 +28,7 @@ export function announcementContracts(tag: string): Contract[] {
     const add = (path: string, marker: RegExp, expected = link): void => {
       contracts.push({path:root+path,marker,expected})
     }
-    add('index.md', hi ? /^नवीनतम सत्यापित प्रकाशित compiler / : /^The latest verified published compiler is /)
+    add('index.md', hi ? /^यहाँ दस्तावेज़ित compiler / : /^The compiler documented here is /)
     add('guide/current.md', hi ? /^नए उपयोगकर्ताओं को / : /^The recommended compiler for new users is /)
     add('guide/install-latest.md', hi ? /नवीनतम सत्यापित प्रकाशित compiler \*\*/ : /the latest verified published compiler is \*\*/, releaseLink(tag,prefix,'Scarp '+tag))
     add('reference/current.md', hi ? /^\*\*प्रकाशित वर्तमान snapshot:/ : /^\*\*Current published snapshot:/)

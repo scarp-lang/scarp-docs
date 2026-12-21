@@ -70,6 +70,30 @@ assert.throws(()=>splitFrontMatter('---\nkey: value\n'),/Unclosed/)
 const home=splitFrontMatter(readFileSync(join(docs,'index.md'),'utf8'))
 check(home.matter.layout==='home','English front matter must include home layout')
 check((home.matter.features?.length??0)>10,'Home YAML feature cards must be parsed')
+const hindiHomeSource=readFileSync(join(docs,'hi/index.md'),'utf8')
+for (const [source, filename] of [
+  [readFileSync(join(docs,'index.md'),'utf8'), 'index.md'],
+  [hindiHomeSource, 'hi/index.md']
+] as const) {
+  const expected=renderMarkdown(source,filename)
+  for (const ending of ['\r\n','\r']) {
+    const copied='\uFEFF'+source.replace(/\r\n|\r|\n/g,ending)
+    assert.deepEqual(renderMarkdown(copied,filename),expected,
+      'Windows/legacy line endings and a BOM must preserve rendered '+filename)
+  }
+}
+assert.deepEqual(splitFrontMatter('---\n---\n# Body\n'),
+  {matter:{},content:'# Body\n'},'Empty front matter must leave the body intact')
+assert.deepEqual(splitFrontMatter('---\r\ntitle: Present\r\n---'),
+  {matter:{title:'Present'},content:''},'A closing delimiter may end the file')
+assert.deepEqual(splitFrontMatter('---\ntitle: Present\n--- \t\n# Body\n'),
+  {matter:{title:'Present'},content:'# Body\n'},'Horizontal whitespace after the closing delimiter is valid')
+assert.deepEqual(splitFrontMatter('---\ntitle: |-\n  ---\n---\n# Body\n'),
+  {matter:{title:'---'},content:'# Body\n'},'An indented YAML string cannot close front matter')
+assert.deepEqual(splitFrontMatter('# Only Markdown\r\n\r\n---'),
+  {matter:{},content:'# Only Markdown\n\n---'},'Body rules are not front matter')
+assert.throws(()=>splitFrontMatter('---\r\ntitle: Missing closing delimiter\r\n'),/Unclosed/)
+
 const fixture=renderMarkdown([
   '# परीक्षण Heading',
   '## Duplicate test',
@@ -285,8 +309,8 @@ assert.deepEqual(auditPublishedLinks(renderedPages), [],
   'Scarp engine must not emit broken cross-language links or heading fragments')
 const homeHtml=readFileSync(join(site,'index.html'),'utf8')
 const hindiHome=readFileSync(join(site,'hi/index.html'),'utf8')
-check(homeHtml.includes('Build Beyond Boundaries.'),'English homepage hero missing')
-check(hindiHome.includes('सीमाओं से आगे'),'Hindi homepage hero missing')
+check(homeHtml.includes('<h1>Scarp Programming Language</h1>'),'English homepage hero missing')
+check(hindiHome.includes('<h1>Scarp प्रोग्रामिंग लैंग्वेज</h1>'),'Hindi homepage hero missing')
 check(homeHtml.includes('class="features"'),'Feature cards missing')
 check(homeHtml.includes('href="https://scarp-lang.github.io/downloads/">Download</a>'),
   'English main navigation must point to official Scarp downloads')
