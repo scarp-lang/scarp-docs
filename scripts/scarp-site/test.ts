@@ -285,8 +285,8 @@ assert.deepEqual(auditPublishedLinks(renderedPages), [],
   'Scarp engine must not emit broken cross-language links or heading fragments')
 const homeHtml=readFileSync(join(site,'index.html'),'utf8')
 const hindiHome=readFileSync(join(site,'hi/index.html'),'utf8')
-check(homeHtml.includes('Build Beyond Boundaries.'),'English homepage hero missing')
-check(hindiHome.includes('सीमाओं से आगे'),'Hindi homepage hero missing')
+check(homeHtml.includes('<h1>Scarp Programming Language</h1>'),'English homepage hero missing')
+check(hindiHome.includes('<h1>Scarp प्रोग्रामिंग लैंग्वेज</h1>'),'Hindi homepage hero missing')
 check(homeHtml.includes('class="features"'),'Feature cards missing')
 check(homeHtml.includes('href="https://scarp-lang.github.io/downloads/">Download</a>'),
   'English main navigation must point to official Scarp downloads')

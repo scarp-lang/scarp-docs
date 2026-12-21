@@ -5,8 +5,8 @@ title: Scarp Programming Language
 titleTemplate: Official Documentation
 
 hero:
-  name: Scarp
-  text: Build Beyond Boundaries.
+  name: Official documentation
+  text: Scarp Programming Language
   tagline: Explore an experimental, Rust-implemented programming language. Learn from the behavior of the published compiler—not unshipped proposals.
   image:
     src: https://avatars.githubusercontent.com/u/350973173?v=4
@@ -26,12 +26,12 @@ hero:
       link: https://scarp-lang.github.io/downloads/
 
 features:
-  - title: Latest published compiler v0.0.7-alpha.5
-    details: The third v0.0.7 prerelease adds generic functions, string operators and bounded native aggregate locals.
+  - title: Compiler documented here — v0.0.7-alpha.5
+    details: Read version-pinned compiler documentation and compare it with the latest official download.
     link: /releases/v0.0.7-alpha.5
 
   - title: Current compiler getting started
-    details: Install and use only the latest published and verified Scarp interpreter.
+    details: Install and use the interpreter version covered by these guides.
     link: /guide/current
   - title: Current compiler reference
     details: Learn the published decimal, tuple, project and host embedding contracts.

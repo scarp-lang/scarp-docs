@@ -64,7 +64,7 @@ function homeFeatures(items:HomeFeature[]|undefined,source:string,active:Set<str
     '<p>'+escapeHtml(item.details)+'</p></a>').join('')+'</div>'
 }
 
-function homeMarkup(page:RenderedPage,source:string,active:Set<string>):string {
+function homeMarkup(page:RenderedPage,source:string,active:Set<string>,documentedTag:string):string {
   const hero=page.frontmatter.hero
   if (!hero || page.frontmatter.layout!=='home') return page.html
   return '<div class="hero"><img src="'+BASE+'assets/scarp-mark.svg" width="110" height="110" alt="Scarp"/>'+
@@ -74,8 +74,8 @@ function homeMarkup(page:RenderedPage,source:string,active:Set<string>):string {
     '<div class="hero-actions">'+homeActions(hero.actions,source,active)+'</div></div>'+
     homeFeatures(page.frontmatter.features,source,active)+
     (source.startsWith('hi/')
-      ?'<section><h2>वर्तमान Scarp</h2><p>नए users के लिए केवल नवीनतम प्रकाशित compiler की दस्तावेज़ सामग्री और आधिकारिक डाउनलोड उपलब्ध हैं। पुराने versions को खोज, नेविगेशन और sitemap से हटाया गया है। पुराने परीक्षण Git में सुरक्षित हैं।</p><p><a href="'+BASE+'hi/guide/current">वर्तमान शुरुआत</a> · <a href="'+BASE+'hi/reference/current">वर्तमान संदर्भ</a></p></section>'
-      :'<section><h2>Current Scarp</h2><p>Use the latest published compiler and official downloads for new projects. Previous versions are retired from search, navigation and the sitemap; their test records remain in Git.</p><p><a href="'+BASE+'guide/current">Current getting started</a> · <a href="'+BASE+'reference/current">Current reference</a></p></section>')
+      ?'<section><h2>वर्तमान Scarp</h2><p>ये मार्गदर्शिकाएँ '+escapeHtml(documentedTag)+' के लिए हैं। नवीनतम प्रकाशित compiler के लिए आधिकारिक डाउनलोड देखें; उसका दस्तावेज़ यहाँ बाद में आ सकता है। पुराने दस्तावेज़ बुकमार्क या Git में उपलब्ध हैं।</p><p><a href="'+BASE+'hi/guide/current">वर्तमान शुरुआत</a> · <a href="'+BASE+'hi/reference/current">वर्तमान संदर्भ</a></p></section>'
+      :'<section><h2>Current Scarp</h2><p>These guides are pinned to '+escapeHtml(documentedTag)+'. Check the official downloads for the newest published compiler; a newer release may not yet be covered here. Older documentation remains available by bookmark or in Git.</p><p><a href="'+BASE+'guide/current">Current getting started</a> · <a href="'+BASE+'reference/current">Current reference</a></p></section>')
 }
 function navigation(locale:'en'|'hi',active:string,views:PageView[]):string {
   const inLocale=views.filter(v=>v.active && v.locale===locale && v.source!=='index.md' && v.source!=='hi/index.md')
@@ -138,7 +138,7 @@ function htmlDocument(view:PageView, views:PageView[], currentTag:string,activeR
     localized('Read current Scarp documentation','वर्तमान Scarp दस्तावेज़ पढ़ें',locale)+'</a></p></section>'
   const body=retiredNotice+(retired
     ? (legacyFinder?unlinkRetiredCrossReferences(page.html,activeRoutes):retiredStub)
-    : (home?homeMarkup(page,source,activeRoutes):unlinkRetiredCrossReferences(page.html,activeRoutes)))
+    : (home?homeMarkup(page,source,activeRoutes,currentTag):unlinkRetiredCrossReferences(page.html,activeRoutes)))
   const heading=home||page.headings.some(item=>item.level===1)
     ?'':'<h1 class="page-heading">'+escapeHtml(page.title)+'</h1>'
   const seoDescription=retired?'Retired Scarp compiler documentation. Use the latest published Scarp release at the official download hub.':((home?page.frontmatter.hero?.tagline:page.bodyText)??page.bodyText)
@@ -160,7 +160,7 @@ function htmlDocument(view:PageView, views:PageView[], currentTag:string,activeR
     '<meta name="description" content="'+htmlAttr(description)+'"/>'+
     (retired?'<meta name="robots" content="noindex, follow"/>':'')+
     '<title>'+escapeHtml(title)+'</title>'+
-    renderSeoHead(source)+
+    renderSeoHead(source,{title,description,active:!retired})+
     '<link rel="icon" type="image/svg+xml" href="'+BASE+'assets/scarp-mark.svg"/>'+
     '<link rel="stylesheet" href="'+BASE+'assets/scarp-site.css"/>'+
     '<script type="module" src="'+BASE+'assets/scarp-site.js"></script></head><body>'+

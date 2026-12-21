@@ -5,8 +5,8 @@ title: Scarp प्रोग्रामिंग लैंग्वेज
 titleTemplate: आधिकारिक हिन्दी दस्तावेज़
 
 hero:
-  name: Scarp
-  text: सीमाओं से आगे बनाएँ।
+  name: आधिकारिक हिन्दी दस्तावेज़
+  text: Scarp प्रोग्रामिंग लैंग्वेज
   tagline: Scarp के प्रकाशित compiler पर आधारित सत्यापित मार्गदर्शिकाएँ, अब हिन्दी में। यह भाषा अभी प्रयोगात्मक है।
   image:
     src: https://avatars.githubusercontent.com/u/350973173?v=4
@@ -26,12 +26,12 @@ hero:
       link: https://scarp-lang.github.io/downloads/
 
 features:
-  - title: नवीनतम प्रकाशित v0.0.7-alpha.5 compiler
+  - title: यहाँ दस्तावेज़ित compiler — v0.0.7-alpha.5
     details: Experimental native-object CLI और bounded direct calls देखें।
     link: /hi/releases/v0.0.7-alpha.5
 
   - title: वर्तमान compiler से शुरुआत
-    details: केवल वर्तमान प्रकाशित Scarp interpreter के सत्यापित commands और installation steps सीखें।
+    details: इन मार्गदर्शिकाओं में शामिल Scarp interpreter के सत्यापित commands और installation steps सीखें।
     link: /hi/guide/current
   - title: वर्तमान Scarp language reference
     details: Generic functions, string operators और bounded native aggregate locals।
