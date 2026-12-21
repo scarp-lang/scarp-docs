@@ -5,8 +5,8 @@ title: Scarp प्रोग्रामिंग लैंग्वेज
 titleTemplate: आधिकारिक हिन्दी दस्तावेज़
 
 hero:
-  name: Scarp
-  text: सीमाओं से आगे बनाएँ।
+  name: आधिकारिक हिन्दी दस्तावेज़
+  text: Scarp प्रोग्रामिंग लैंग्वेज
   tagline: Scarp के प्रकाशित compiler पर आधारित सत्यापित मार्गदर्शिकाएँ, अब हिन्दी में। यह भाषा अभी प्रयोगात्मक है।
   image:
     src: https://avatars.githubusercontent.com/u/350973173?v=4
@@ -26,12 +26,12 @@ hero:
       link: https://scarp-lang.github.io/downloads/
 
 features:
-  - title: नवीनतम प्रकाशित v0.0.8-alpha.2 compiler
+  - title: "यहाँ दस्तावेज़ित compiler: v0.0.8-alpha.2"
     details: Manifest की साफ़ त्रुटियाँ, बहुत छोटी संख्याओं की rounding और nominal type की जटिलता में प्रकाशित सुधार।
     link: /hi/releases/v0.0.8-alpha.2
 
   - title: वर्तमान compiler से शुरुआत
-    details: केवल वर्तमान प्रकाशित Scarp interpreter के सत्यापित commands और installation steps सीखें।
+    details: इन मार्गदर्शिकाओं में शामिल Scarp interpreter के सत्यापित commands और installation steps सीखें।
     link: /hi/guide/current
   - title: वर्तमान Scarp language reference
     details: Generic functions, string operators और bounded native aggregate locals।
@@ -102,7 +102,7 @@ features:
 ---
 
 ::: warning प्रयोगात्मक रिलीज़
-नवीनतम सत्यापित प्रकाशित compiler **[v0.0.8-alpha.2](/hi/releases/v0.0.8-alpha.2)** है। [आधिकारिक Scarp डाउनलोड](https://scarp-lang.github.io/downloads/) और [वर्तमान इंस्टॉलेशन गाइड](/hi/guide/install-latest) से शुरुआत करें। यह experimental prerelease है; पुराने पृष्ठ केवल अपने मूल release के परीक्षण बताते हैं। [फ़ीचर स्थिति](/hi/reference/status) देखें।
+यहाँ दस्तावेज़ित compiler **[v0.0.8-alpha.2](/hi/releases/v0.0.8-alpha.2)** है। [आधिकारिक Scarp डाउनलोड](https://scarp-lang.github.io/downloads/) और [वर्तमान इंस्टॉलेशन गाइड](/hi/guide/install-latest) से शुरुआत करें। यह experimental prerelease है; पुराने पृष्ठ केवल अपने मूल release के परीक्षण बताते हैं। [फ़ीचर स्थिति](/hi/reference/status) देखें।
 :::
 
 [ऐतिहासिक alpha.9 BigInt और JSON-v2 रिलीज़](/hi/releases/v0.0.6-alpha.9) अपने मूल compiler version के लिए उपलब्ध है।

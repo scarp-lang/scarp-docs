@@ -25,6 +25,7 @@ assert.ok(existsSync(dist), `Missing site build at ${dist}: run npm run docs:bui
 const pages = documentationPages(docs)
 const activeSources = currentDocumentationSources(pages,LATEST_RELEASE)
 let checked = 0
+const activeTitles = new Map<string, string>()
 const failures: string[] = []
 const renderedPages: PublishedHtmlPage[] = []
 for (const path of pages) {
@@ -44,6 +45,38 @@ for (const path of pages) {
     }
   }
   const meta = headTags(html, 'meta')
+  const title = /<title>([^<]+)<\/title>/.exec(html)?.[1] ?? ''
+  const descriptive = meta.filter(attrs => attrs.name === 'description')
+  if (descriptive.length !== 1 || !descriptive[0]?.content?.trim()) failures.push(`${path}: missing/duplicate description`)
+  for (const [attribute, key, expected] of [
+    ['property','og:title',title], ['property','og:description',descriptive[0]?.content],
+    ['name','twitter:title',title], ['name','twitter:description',descriptive[0]?.content]
+  ]) {
+    const matches = meta.filter(attrs => attrs[attribute!] === key)
+    if (!expected || matches.length !== 1 || matches[0].content !== expected) {
+      failures.push(`${path}: ${key} must match its single primary field`)
+    }
+  }
+  const active = activeSources.includes(path)
+  if (active) {
+    const first = activeTitles.get(title)
+    if (first) failures.push(`${path}: duplicate indexable title (also ${first})`)
+    else activeTitles.set(title, path)
+  }
+  const structured = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+  const home = path === 'index.md' || path === 'hi/index.md'
+  const article = /^(?:hi\/)?(?:guide|reference|language|tutorials)\//.test(path)
+  if (structured.length !== Number(active && (home || article))) {
+    failures.push(`${path}: incorrect structured-data presence`)
+  } else if (structured.length) {
+    try {
+      const item = JSON.parse(structured[0][1])
+      if (item['@context'] !== 'https://schema.org' || item['@type'] !== (home ? 'WebSite' : 'TechArticle') ||
+          item.url !== expected.canonical || item.inLanguage !== expected.locale) {
+        failures.push(`${path}: incorrect structured-data identity or locale`)
+      }
+    } catch { failures.push(`${path}: invalid JSON-LD`) }
+  }
   for (const [tag, attrs] of pageSeoHead(path)) {
     const actual = tag === 'link' ? links : meta
     if (actual.filter(found => Object.entries(attrs).every(([key,value]) => found[key] === value)).length !== 1) {

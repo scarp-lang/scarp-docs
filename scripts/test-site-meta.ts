@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { pairedRoutes, urlForPage } from './scarp-site/routes.ts'
-import { pageSeoHead, renderSeoHead } from './scarp-site/seo.ts'
+import { pageSeoHead, renderSeoHead, pageStructuredData } from './scarp-site/seo.ts'
 
 const en = pairedRoutes('guide/first-program.md')
 const hi = pairedRoutes('hi/guide/first-program.md')
@@ -29,3 +29,19 @@ assert.match(renderSeoHead('guide/first-program.md'), /<link rel="canonical" hre
 assert.ok(!renderSeoHead('hi/index.md').includes('<script'))
 assert.equal(urlForPage('guide/कक्षा.md'), 'https://scarp-lang.github.io/scarp-docs/guide/%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE')
 console.log('PASS: canonical URL, paired hreflang, homepage, locale and invalid path checks')
+
+const details = { title: 'कक्षा & <Scarp>', description: 'A </script> \"quoted\" example.', active: true }
+const discovery = renderSeoHead('hi/guide/current.md', details)
+assert.match(discovery, /property="og:title" content="कक्षा &amp; &lt;Scarp&gt;"/)
+assert.match(discovery, /name="twitter:card" content="summary"/)
+assert.equal((discovery.match(/<\/script>/g) ?? []).length, 1)
+assert.ok(discovery.includes('\\u003c/script>'))
+const struct = pageStructuredData('hi/guide/current.md', details)
+assert.equal(struct?.['@type'], 'TechArticle')
+assert.equal(struct?.inLanguage, 'hi')
+assert.equal(struct?.url, 'https://scarp-lang.github.io/scarp-docs/hi/guide/current')
+assert.equal(pageStructuredData('index.md', details)?.['@type'], 'WebSite')
+assert.equal(pageStructuredData('community/contributing.md', details), undefined)
+assert.equal(pageStructuredData('hi/guide/current.md', { ...details, active: false }), undefined)
+assert.equal(renderSeoHead('404.md', details), '')
+console.log('PASS: discoverability metadata, structured language/type, and safe JSON-LD encoding')
