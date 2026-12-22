@@ -2,11 +2,11 @@
 
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-नए उपयोगकर्ताओं को **नवीनतम प्रकाशित Scarp prerelease** [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/) से लेना चाहिए। 29 नवंबर 2026 तक सत्यापित प्रकाशित संस्करण **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** है। यह Rust-आधारित **experimental interpreter** है, स्थिर भाषा specification या सामान्य native compiler नहीं।
+नए उपयोगकर्ताओं को सलाह है कि package चुनने से पहले दस्तावेज़ों में जाँचे गए **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** की compatibility पढ़ें। नया सार्वजनिक compiler prerelease **[v0.0.8-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.5)** अभी प्रयोगात्मक है। इसके platform packages और उनसे मेल खाने वाली SHA-256 फ़ाइलें उसी आधिकारिक रिलीज़ से लें। नीचे के version-pinned उदाहरण जाँचे गए guide baseline के लिए हैं; वे नए compiler की compatibility का प्रमाण नहीं हैं।
 
 ## चरण 1: सही पैकेज इंस्टॉल करें
 
-अपने सिस्टम का **स्थायी latest-version** लिंक इस्तेमाल करें। ये लिंक पुराने compiler के बजाय नए प्रकाशित version तक पहुँचाते हैं।
+Package और उससे मेल खाने वाली checksum फ़ाइल सत्यापित release page से लें। नीचे के website shortcuts उसकी अपनी जाँची गई snapshot दिखाते हैं; guide के उदाहरण चलाने से पहले version देख लें।
 
 - [Windows x64 नवीनतम](https://scarp-lang.github.io/downloads/windows/latest)
 - [Linux x64 नवीनतम](https://scarp-lang.github.io/downloads/linux/latest)
