@@ -2,11 +2,11 @@
 
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-The recommended compiler for new users is the **latest published Scarp prerelease**, available from the [official downloads hub](https://scarp-lang.github.io/downloads/). As of November 29, 2026, that verified release is **[v0.0.7-alpha.5](/releases/v0.0.7-alpha.5)**. This is an experimental Rust-powered **interpreter**, not a stable language specification or a general native-code compiler.
+The recommended compiler for new users is the to read the documentation-reviewed **[v0.0.7-alpha.5](/releases/v0.0.7-alpha.5)** compatibility notes before choosing a package. The newer public compiler **[v0.0.8-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.5)** is experimental; get its platform packages and matching SHA-256 files from that official release. Version-pinned examples below describe the reviewed guide baseline, not a new compatibility certification.
 
 ## Step 1: Install the correct package
 
-Choose the platform's **permanent latest-version** download. These links track new published releases instead of sending you to an archived interpreter.
+Use the verified release page for the package and its matching checksum. The website shortcuts below still point to its own reviewed snapshot; check the version they resolve to before using these guide examples.
 
 - [Windows x64 latest](https://scarp-lang.github.io/downloads/windows/latest)
 - [Linux x64 latest](https://scarp-lang.github.io/downloads/linux/latest)
