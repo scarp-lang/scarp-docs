@@ -1,7 +1,8 @@
-import { readFileSync, readdirSync } from 'node:fs'
-import { join, resolve, relative } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { extractCodeFences, firstMissingCodeBlock } from './lib/code-fences.ts'
+import { documentationPages } from './lib/docs-pages.ts'
 import { BASE, ORIGIN, pairedRoutes, sourceRoute } from './scarp-site/routes.ts'
 import { currentPublishedCompilerTag } from './scarp-site/current-release.ts'
 
@@ -10,16 +11,8 @@ const docs = join(root, 'docs')
 const hi = join(docs, 'hi')
 const currentRelease = currentPublishedCompilerTag(JSON.parse(readFileSync(join(root,'data/compiler-latest-release.json'),'utf8')) as unknown)
 const failures: string[] = []
-// Use a common root for recursion; do not change it for nested directories.
-function allMarkdown(base: string, current = base): string[] {
-  return readdirSync(current,{withFileTypes:true}).flatMap(item => {
-    const full=join(current,item.name)
-    return item.isDirectory() ? item.name.startsWith('.') ? [] : allMarkdown(base,full)
-      : item.name.endsWith('.md') ? [relative(base,full)] : []
-  })
-}
-const enPaths = allMarkdown(docs).filter(path => !path.startsWith('hi/'))
-const hiPaths = new Set(allMarkdown(hi))
+const enPaths = documentationPages(docs).filter(path => !path.startsWith('hi/'))
+const hiPaths = new Set(documentationPages(hi))
 const devanagari = /[\u0900-\u097F]/g
 for (const path of enPaths) {
   if (!hiPaths.has(path)) {failures.push(`Hindi page missing for ${path}`);continue}
