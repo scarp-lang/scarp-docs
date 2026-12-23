@@ -93,3 +93,7 @@ Read the new [generics and strings lesson](/guide/v007-alpha3-generics-strings) 
 Read the [alpha.5 tensors, gradients and native executable guide](/guide/tensors-and-native-alpha5).
 
 For local keyword, phrase and section-filter searches, read the [current bilingual search guide](/guide/search-and-navigation).
+
+## Practice with a separately verified workbook
+
+The [practical workbook](../tutorials/practical-workbook.md) checks 75 small programs on the official Windows x64 v0.0.8-alpha.6 release. It is a separately pinned learning track; the reviewed compatibility examples on this page retain their own compiler version.

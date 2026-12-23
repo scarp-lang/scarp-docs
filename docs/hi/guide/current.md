@@ -93,3 +93,7 @@ Object-only system programming के लिए [प्रयोगात्म�
 [Alpha.5 tensors, gradients और native-exe पाठ](/hi/guide/tensors-and-native-alpha5) पढ़ें।
 
 Keyword, exact phrase और section filter खोजने के लिए [वर्तमान हिन्दी search guide](/hi/guide/search-and-navigation) पढ़ें।
+
+## अलग से जाँची हुई अभ्यास-पुस्तिका
+
+[व्यावहारिक अभ्यास-पुस्तिका](../tutorials/practical-workbook.md) के 75 छोटे प्रोग्राम आधिकारिक Windows x64 v0.0.8-alpha.6 रिलीज़ पर जाँचे गए हैं। इसका वर्ज़न अलग से तय है; इस पेज के समीक्षित उदाहरण अपने कंपाइलर वर्ज़न पर ही आधारित हैं।

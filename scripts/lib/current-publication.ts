@@ -41,6 +41,27 @@ export function isActiveDocumentationSource(source: string, currentTag: string):
     active.add('guide/tensors-and-native-alpha5.md')
     active.add('language/bigint-exact-roots.md')
   }
+  // These separately pinned Windows workbook examples do not replace the compiler baseline.
+  if (['v0.0.7-alpha.5', 'v0.0.8-alpha.6'].includes(currentTag)) {
+    for (const chapter of [
+      'tutorials/workbook-values.md',
+      'tutorials/workbook-choices.md',
+      'tutorials/workbook-iteration.md',
+      'tutorials/workbook-functions.md',
+      'tutorials/workbook-arrays.md',
+      'tutorials/workbook-persistent.md',
+      'tutorials/workbook-composition.md',
+      'tutorials/workbook-text.md',
+      'tutorials/workbook-bigints.md',
+      'tutorials/workbook-decimals.md',
+      'tutorials/workbook-bits.md',
+      'tutorials/workbook-vectors.md',
+      'tutorials/workbook-statistics.md',
+      'tutorials/workbook-scope.md',
+      'tutorials/workbook-safe-lookups.md',
+      'tutorials/practical-workbook.md',
+    ]) active.add(chapter)
+  }
   // The focused lesson is only current while its exact compiler tag is current.
   if(currentTag==='v0.0.6-alpha.18') active.add('guide/exec-and-lifetime-alpha18.md')
   return active.has(name)
