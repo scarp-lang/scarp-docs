@@ -1,8 +1,3 @@
----
-title: Scarp v0.0.8-alpha.8 उम्मीदवार की जाँच
-description: प्रोजेक्ट सीमा, conditional values और native आउटपुट की जाँच।
----
-
 # Scarp v0.0.8-alpha.8 उम्मीदवार की जाँच
 
 [v0.0.8-alpha.7](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.7) तुलना के लिए प्रकाशित prerelease है। [कंपाइलर PR](https://github.com/scarp-lang/scarp/pull/498), [conditional diagnostics](https://github.com/scarp-lang/scarp/pull/499), और [पैकेज जाँच](https://github.com/scarp-lang/scarp/pull/501) का दायरा अलग है। PR की जाँच सफल होना नया release प्रकाशित होने के बराबर नहीं है।
