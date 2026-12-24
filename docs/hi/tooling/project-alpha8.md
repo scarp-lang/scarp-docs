@@ -60,3 +60,5 @@ Test discovery filename के अनुसार sorted और **nonrecursive**
 ## क्या नहीं आया?
 
 Project tests वास्तव में source execute करते हैं; केवल भरोसेमंद test files चलाएँ। `project info` और `test --list` application code execute नहीं करते। Package registry, automatic dependency installer, native `scarp compile`, हर पुराने version की code compatibility या parent directory से automatic project lookup उपलब्ध नहीं हैं। [Alpha.8 release](/hi/releases/v0.0.6-alpha.8) · [Alpha.4 historical guide](/hi/guide/quickstart-alpha4) · [Command finder](/hi/tooling/command-finder)।
+
+नए release की प्रोजेक्ट सीमा के लिए [v0.0.8-alpha.8 उम्मीदवार की जाँच](compiler-v008-alpha8-rollout.md) भी देखें।

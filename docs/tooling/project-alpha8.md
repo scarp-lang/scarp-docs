@@ -60,3 +60,5 @@ Tests are sorted by filename and discovery is **nonrecursive**, limited to **64 
 ## Boundaries
 
 Project source is executed only by runtime commands. Neither project-info nor test listing runs program statements. No package manager, lockfile resolution, native `scarp compile`, cross-release compatibility guarantee, or automatic parent-directory discovery is included. Use the exact [alpha.8 release](/releases/v0.0.6-alpha.8), [old alpha.4 workflow](/guide/quickstart-alpha4) and [version-aware command finder](/tooling/command-finder) to avoid mixing behaviors.
+
+See [the v0.0.8-alpha.8 candidate workflows](compiler-v008-alpha8-rollout.md) for the newer release line and its project-root boundary.
