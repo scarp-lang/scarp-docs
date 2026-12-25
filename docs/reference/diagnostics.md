@@ -4,6 +4,23 @@
 
 Scarp uses compiler diagnostics with error identifiers, source locations and contextual help. Status code **1** indicates source/runtime/file/output errors; status code **2** indicates invalid CLI usage. A successful `check` returns 0 silently.
 
+## Native diagnostics in v0.0.8-alpha.9
+
+[Scarp v0.0.8-alpha.9](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.9) improves diagnostic excerpts without changing the language or the schema-1 JSON format.
+
+```sh
+scarp verify --diagnostic-format=json example.srp
+scarp exec --diagnostic-format=json example.srp
+scarp explain E0015
+```
+
+- **Verify** checks a file or project without executing it. A program can pass Verify and still fail at runtime, for example when dividing by zero.
+- **Exec** runs the code. Capture stdout and stderr separately: program output is not a JSON diagnostic stream. An invalid program exits with status 1; invalid command syntax exits with status 2.
+- A JSON diagnostic's `primary.span` is a half-open UTF-8 byte range. Its line and column positions are one-based and count Unicode scalar values, not bytes or editor UTF-16 code units. Use the path carried by the diagnostic, including for an imported source file.
+- Related locations are useful context, not necessarily extra independent errors. In a type mismatch, a related location can point to the original type annotation.
+
+The table below retains its original baseline; updating the troubleshooting instructions does not requalify those historical examples.
+
 ## Selected errors
 
 | Code | Meaning | Typical repair |
