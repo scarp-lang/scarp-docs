@@ -37,11 +37,12 @@ export const RELEASES = [
   { tag: 'v0.0.7-alpha.2', label: 'v0.0.7-alpha.2', source: '638dc4c227f34f1c660be66834bcc0cbdb22dec8' },
   { tag: 'v0.0.7-alpha.3', label: 'v0.0.7-alpha.3', source: '44a3bb0a91e67570e46ce058a3f6211f8e5db0f5' },
   { tag: 'v0.0.7-alpha.4', label: 'v0.0.7-alpha.4', source: 'e620bdcb512fbe909b08f1b4cc625865e4cdf339' },
-  { tag: 'v0.0.7-alpha.5', label: 'v0.0.7-alpha.5 (latest)', source: 'e36ad4164244742bdfea65465783e274686dacda' }
+  { tag: 'v0.0.7-alpha.5', label: 'v0.0.7-alpha.5', source: 'e36ad4164244742bdfea65465783e274686dacda' },
+  { tag: 'v0.0.9-alpha.2', label: 'v0.0.9-alpha.2 (latest)', source: '45233a9e7dac6742465377edbeba40a69a81ed59' }
 ] as const
 
 export type ReleaseTag = (typeof RELEASES)[number]['tag']
-export const LATEST_RELEASE: ReleaseTag = 'v0.0.7-alpha.5'
+export const LATEST_RELEASE: ReleaseTag = 'v0.0.9-alpha.2'
 
 export const TASKS = [
   { id: 'run-file', en: 'Run a source file', hi: 'Source file चलाएँ', first: 0, reference: '/tooling/cli-alpha1' },

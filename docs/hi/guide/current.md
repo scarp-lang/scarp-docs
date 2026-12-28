@@ -2,11 +2,11 @@
 
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-नए उपयोगकर्ताओं को सलाह है कि package चुनने से पहले दस्तावेज़ों में जाँचे गए **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** की compatibility पढ़ें। नया सार्वजनिक compiler prerelease **[v0.0.8-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.5)** अभी प्रयोगात्मक है। इसके platform packages और उनसे मेल खाने वाली SHA-256 फ़ाइलें उसी आधिकारिक रिलीज़ से लें। नीचे के version-pinned उदाहरण जाँचे गए guide baseline के लिए हैं; वे नए compiler की compatibility का प्रमाण नहीं हैं।
+नए उपयोगकर्ताओं को [v0.0.9-alpha.2](/hi/releases/v0.0.9-alpha.2) से शुरुआत करनी चाहिए। नीचे v0.0.7-alpha.5 में जाँचे गए उदाहरण अपनी पुरानी compiler सीमा के साथ रखे गए हैं। नए CLI workflows के लिए [वर्तमान reference](/hi/reference/current) पढ़ें।
 
 ## चरण 1: सही पैकेज इंस्टॉल करें
 
-Package और उससे मेल खाने वाली checksum फ़ाइल सत्यापित release page से लें। नीचे के website shortcuts उसकी अपनी जाँची गई snapshot दिखाते हैं; guide के उदाहरण चलाने से पहले version देख लें।
+Package और उसका checksum आधिकारिक release page से लें। Shortcut जिस version पर ले जाए, उसे देख लें।
 
 - [Windows x64 नवीनतम](https://scarp-lang.github.io/downloads/windows/latest)
 - [Linux x64 नवीनतम](https://scarp-lang.github.io/downloads/linux/latest)
@@ -78,7 +78,7 @@ scarp verify --diagnostic-format=json -- types.srp
 
 वर्तमान release में generic functions, contextual inference, string operators और bounded native aggregate locals उपलब्ध हैं; पुराने interpreter सुधार भी बने हुए हैं।
 
-[वर्तमान compiler reference](/hi/reference/current) में इस रिलीज़ के exact decimal, tuple operations, entrypoint चुनाव और Lifetime व्यवहार का सार है। [Release notes](/hi/releases/v0.0.7-alpha.5) में प्रकाशित source और checksums उपलब्ध हैं।
+[वर्तमान compiler reference](/hi/reference/current) में इस रिलीज़ के exact decimal, tuple operations, entrypoint चुनाव और Lifetime व्यवहार का सार है। [Release notes](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5) में प्रकाशित source और checksums उपलब्ध हैं।
 
 [Systems programming और Rust embedding](/hi/guide/alpha7-first) में array concatenation, integer reductions और native ABI की सीमाएँ पढ़ें।
 

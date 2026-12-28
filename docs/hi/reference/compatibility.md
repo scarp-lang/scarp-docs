@@ -6,7 +6,8 @@ Scarp के शुरुआती prereleases में syntax और API ब�
 
 | संस्करण | प्रमुख प्रकाशित सुविधा |
 | --- | --- |
-| **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** | **नवीनतम (29 नवंबर):** Source tensors, autodiff, SGD/Adam/AdamW, fixed-width integer types, सीमित Linux executable और checksummed BigInt file format। |
+| **[v0.0.9-alpha.2](/hi/releases/v0.0.9-alpha.2)** | **नवीनतम (28 दिसंबर):** प्रोजेक्ट tests को shards में बाँटें और module बदलने पर उसके importers देखें। Native x86-64 और freestanding C11 के सीमित subsets में integer और Boolean matching है; exec अब भी source interpret करता है। |
+| **[v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5)** | **29 नवंबर:** Source tensors, autodiff, SGD/Adam/AdamW, fixed-width integer types, सीमित Linux executable और checksummed BigInt file format। |
 | **[v0.0.7-alpha.4](/hi/releases/v0.0.7-alpha.4)** | **पूर्व (28 नवंबर):** Bounded native recursion, nested private locals, contextual generics और BigInt file operations। |
 | **[v0.0.7-alpha.3](/hi/releases/v0.0.7-alpha.3)** | **पूर्व (27 नवंबर):** Generic functions, contextual type inference, generic Option/Result, bounded string operators तथा private aggregate locals के साथ experimental native integer specialization; सामान्य native executable compiler नहीं। |
 | **[v0.0.7-alpha.2](/hi/releases/v0.0.7-alpha.2)** | **पूर्व (26 नवंबर):** Experimental ELF64 object CLI, bounded direct calls और Rust aggregate layout queries; सामान्य native executable compiler नहीं। |

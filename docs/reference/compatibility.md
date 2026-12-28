@@ -6,7 +6,8 @@ The language is **prerelease and evolving**. Use the exact executable version ma
 
 | Version | Distinguishing features |
 | --- | --- |
-| **[v0.0.7-alpha.5](/releases/v0.0.7-alpha.5)** | **Latest (Nov 29):** Typed tensors, autodiff, SGD/Adam/AdamW, fixed-width integers, bounded Linux executable and checksummed BigInt files. |
+| **[v0.0.9-alpha.2](/releases/v0.0.9-alpha.2)** | **Latest (Dec 28):** The bounded native x86-64 and freestanding C11 paths support integer and Boolean matching. Project tooling adds test sharding and import-impact inspection; exec still interprets .srp source. |
+| **[v0.0.7-alpha.5](/releases/v0.0.7-alpha.5)** | **Nov 29:** Typed tensors, autodiff, SGD/Adam/AdamW, fixed-width integers, bounded Linux executable and checksummed BigInt files. |
 | **[v0.0.7-alpha.4](/releases/v0.0.7-alpha.4)** | **Earlier (Nov 28):** Bounded native recursion, private nested locals, contextual generics and BigInt file arithmetic. |
 | **[v0.0.7-alpha.3](/releases/v0.0.7-alpha.3)** | **Earlier (Nov 27):** Generic functions, contextual type inference, generic Option/Result, bounded string operators and experimental native integer specialization with private aggregate locals; no general native executable compiler. |
 | **[v0.0.7-alpha.2](/releases/v0.0.7-alpha.2)** | **Earlier (Nov 26):** Experimental ELF64 object CLI, bounded direct calls and Rust aggregate layout queries; no general native executable compiler. |

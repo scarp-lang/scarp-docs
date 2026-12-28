@@ -5,7 +5,7 @@
 
 **नवीनतम binaries:** [आधिकारिक Scarp Downloads](https://scarp-lang.github.io/downloads/) · [वर्तमान इंस्टॉलेशन](/hi/guide/install-latest)। नीचे पुरानी releases का मूल compiler source और परीक्षण प्रमाण सुरक्षित है।
 
-**नवीनतम प्रकाशित compiler: [v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5), 29 नवंबर 2026।** Source tensors, gradients, fixed-width integers, सीमित Linux x86-64 executable और checksummed BigInt files; general native compiler नहीं।
+**नवीनतम प्रकाशित compiler: [v0.0.9-alpha.2](/hi/releases/v0.0.9-alpha.2).** प्रोजेक्ट tests को shards में बाँटें और module बदलने पर उसके importers देखें। Native x86-64 और freestanding C11 के सीमित subsets में integer और Boolean matching है; exec अब भी source interpret करता है।
 
 नए डाउनलोड के लिए [v0.0.7-alpha.3 archive और checksum](/hi/releases/v0.0.7-alpha.3) देखें। [alpha.1 installation](/hi/guide/installation-alpha6) अपने पुराने संस्करण पर pinned है। पुराने alpha.5 के लिए [प्रकाशित alpha.5 इंस्टॉलेशन](/hi/guide/installation-alpha5) और [alpha.5 CLI](/hi/tooling/cli-alpha5) पढ़ें। पुरानी project-generation प्रक्रिया [alpha.4 quickstart](/hi/guide/quickstart-alpha4) में है। पुराने individual file commands के लिए [alpha.3 CLI reference](/hi/tooling/cli) उपलब्ध है। पुराने programs migrate करने से पहले [version compatibility](/hi/reference/compatibility) जाँचें।
 

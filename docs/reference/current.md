@@ -2,7 +2,31 @@
 
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-**Current published snapshot:** [v0.0.7-alpha.5](/releases/v0.0.7-alpha.5), published November 29, 2026. This page describes **verified current behavior**, not a promise of stable syntax across future prereleases.
+**Current published snapshot:** [v0.0.9-alpha.2](/releases/v0.0.9-alpha.2) (December 28, 2026). Historical examples keep their original version evidence.
+
+## Alpha.2: shard tests and inspect the impact of a change
+
+From your project root, list the filtered inventory, then run the two subsets in separate CI jobs. Shards are one-based (up to 64); after filtering, the compiler sorts filenames and assigns each test to one shard by its ordinal.
+
+~~~sh
+scarp test --list
+scarp test --list --filter core --shard 1/2
+scarp test --filter core --shard 1/2
+scarp test --filter core --shard 2/2
+~~~
+
+Get the changed file’s source ID from the module inventory. The `2` below is an example; use the actual ID from your project.
+
+~~~sh
+scarp inspect modules .
+scarp inspect modules --affected=2 --json .
+~~~
+
+Follow `next_hop` to see how each importer reaches the changed module. The report lists dependency-first rebuild waves; the command is static inspection, not a build.
+
+The bounded native x86-64 and freestanding C11 subsets support integer and Boolean matching, not native string or payload-bearing variant matching. Windows and Linux x86-64 are distinct native executable targets. The macOS ARM64 archive runs the compiler; it does not imply native macOS output.
+
+[Checksums and scoped release notes](/releases/v0.0.9-alpha.2).
 
 ## CLI and entrypoint selection
 
@@ -120,7 +144,7 @@ invalid denominator
 
 For fractions `a/b` and `c/d`, the helper finds `g = gcd(b,d)`, forms the numerator `a × (d/g) + c × (b/g)`, then reduces it over `(b/g) × d`. This avoids forming the full denominator product when the two denominators share factors. For example, the two large fractions above share the same denominator. Zero normalizes to `0/1`.
 
-Do not compare these tuples lexicographically to order fractions. With positive denominators, compare the exact cross products `a × d` and `c × b` instead. Intermediate BigInts still consume digit, allocation and work budgets; `None` does not catch a resource diagnostic. This example was verified with published [v0.0.7-alpha.5](/releases/v0.0.7-alpha.5) and [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1) Linux binaries.
+Do not compare these tuples lexicographically to order fractions. With positive denominators, compare the exact cross products `a × d` and `c × b` instead. Intermediate BigInts still consume digit, allocation and work budgets; `None` does not catch a resource diagnostic. This example was verified with published [v0.0.7-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5) and [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1) Linux binaries.
 
 ## Generics, strings and Lifetime
 
@@ -136,7 +160,7 @@ The experimental native-object backend accepts pure integer functions, up to six
 
 Read the [current release guide](/guide/alpha7-first) for array concatenation, integer reductions and native limitations.
 
-## What remains outside this compiler
+## Historical native scope in v0.0.7-alpha.5
 
 ELF64 object emission is now exposed through an experimental CLI; C11 emission and checked aggregate layout planning remain Rust host APIs. Only the separate bounded alpha.5 native-exe command emits a Linux executable; earlier APIs are not general-purpose executable compilers. The native-exe subset excludes recursion, I/O, external calls, heap-backed data and general aggregates; the object API has separate bounded recursion support. Private flat integer/Boolean arrays, tuples and records are supported as bounded native stack locals. Scarp remains an experimental interpreter, with no stable compiler or standard-library compatibility promise.
 
@@ -144,8 +168,8 @@ ELF64 object emission is now exposed through an experimental CLI; C11 emission a
 
 Use [official downloads](https://scarp-lang.github.io/downloads/), the [current installation guide](/guide/install-latest), the [current language lesson](/guide/alpha7-first), and [immutable compiler source](https://github.com/scarp-lang/scarp/tree/e36ad4164244742bdfea65465783e274686dacda). Archived versioned pages are **retired from current documentation discovery**, though their source and test evidence remain in Git.
 
-## Alpha.5: tensors and bounded Linux executables
+## Historical v0.0.7-alpha.5: tensors and bounded Linux executables
 
 `tensor<float, ...>` includes shape in the type. Immutable source tensors support checked indexing, broadcasting, batched `matmul`, gradients and bounded SGD/Adam/AdamW updates. Signed `i8`–`i128` and unsigned `u8`–`u128` require explicit checked conversions. `scarp native-exe` emits a Linux x86-64 executable for a bounded pure scalar subset only; it is not a general compiler. `scarp exec` remains interpreted.
 
-[Alpha.5 detailed lesson](/guide/tensors-and-native-alpha5) · [Published release](/releases/v0.0.7-alpha.5).
+[Alpha.5 detailed lesson](/guide/tensors-and-native-alpha5) · [Published release](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5).

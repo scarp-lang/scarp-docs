@@ -12,7 +12,8 @@ const read=(p:string)=>readFileSync(join(root,p),'utf8')
 const latest=JSON.parse(read('data/compiler-latest-release.json'))
 const evidence=JSON.parse(read('data/compiler-v007-alpha5-release.json'))
 const previous=JSON.parse(read('data/compiler-v007-alpha4-release.json'))
-assert.deepEqual(latest,evidence)
+// Match an active pointer only when it points at this release; its archive stays pinned.
+if(latest.compilerRef===evidence.compilerRef)assert.deepEqual(latest,evidence)
 assert.equal(evidence.compilerRef,'v0.0.7-alpha.5')
 assert.equal(evidence.compilerCommit,'e36ad4164244742bdfea65465783e274686dacda')
 assert.equal(evidence.releasedAt,'2026-11-29T11:52:58Z')
@@ -51,7 +52,7 @@ assert.equal(examples[0]![1]!.code,read('conformance/v007-alpha5/tensor_learning
 assert.equal(examples[0]![2]!.code,read('conformance/v007-alpha5/native_linux_exit.srp').trimEnd())
 assert.ok(examples[0]![3]!.code.includes('scarp native-exe linux-x86_64 1000 4096'))
 for(const prefix of ['','hi/']){
- assert.ok(read('docs/'+prefix+'reference/current.md').includes('/'+prefix+'releases/v0.0.7-alpha.5'))
+ assert.ok(read('docs/'+prefix+'reference/current.md').includes('https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5'))
  assert.ok(read('docs/'+prefix+'releases/v0.0.7-alpha.3.md').includes('44a3bb0a91e67570e46ce058a3f6211f8e5db0f5'))
 }
 const fractionMarker='<!-- scarp-example: exact-bigint-fractions -->'

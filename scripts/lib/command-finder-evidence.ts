@@ -45,7 +45,8 @@ const publishedReleases = [
   ['v0.0.7-alpha.2', '638dc4c227f34f1c660be66834bcc0cbdb22dec8'],
   ['v0.0.7-alpha.3', '44a3bb0a91e67570e46ce058a3f6211f8e5db0f5'],
   ['v0.0.7-alpha.4', 'e620bdcb512fbe909b08f1b4cc625865e4cdf339'],
-  ['v0.0.7-alpha.5', 'e36ad4164244742bdfea65465783e274686dacda']
+  ['v0.0.7-alpha.5', 'e36ad4164244742bdfea65465783e274686dacda'],
+  ['v0.0.9-alpha.2', '45233a9e7dac6742465377edbeba40a69a81ed59']
 ]
 const firstSupported = [
   ['run-file', 0],
@@ -82,7 +83,7 @@ export function validateCommandFinder(
   }
 
   if (JSON.stringify(releases.map(r => [r.tag,r.source])) !== JSON.stringify(publishedReleases)) {
-    errors.push('Release list must match thirty exact published compiler tag commits in order')
+    errors.push('Release list must match the exact published compiler tag commits in order')
   }
   if (JSON.stringify(tasks.map(t => [t.id,t.first])) !== JSON.stringify(firstSupported)) {
     errors.push('Task availability boundaries differ from the published tagged CLI')

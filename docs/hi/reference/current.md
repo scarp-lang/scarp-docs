@@ -2,7 +2,31 @@
 
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-**प्रकाशित वर्तमान snapshot:** [v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5), 29 नवंबर 2026। यह पृष्ठ **सत्यापित वर्तमान व्यवहार** बताता है; भविष्य के releases में syntax हमेशा समान रहने की गारंटी नहीं।
+**प्रकाशित वर्तमान snapshot:** [v0.0.9-alpha.2](/hi/releases/v0.0.9-alpha.2) (28 दिसंबर 2026)। पुराने उदाहरण अपनी मूल version सीमा के साथ दिए गए हैं।
+
+## Alpha.2: tests बाँटें और बदलाव का असर देखें
+
+अपने project root से पहले filtered inventory देखें, फिर अलग CI jobs में दो हिस्से चलाएँ। Shards 1 से शुरू होते हैं; compiler sort और filter करने के बाद filename के क्रम से हर test एक shard में रखता है।
+
+~~~sh
+scarp test --list
+scarp test --list --filter core --shard 1/2
+scarp test --filter core --shard 1/2
+scarp test --filter core --shard 2/2
+~~~
+
+Import inventory से बदली हुई file का source ID लें। केवल `2` उदाहरण है; अपने project का वास्तविक ID इस्तेमाल करें।
+
+~~~sh
+scarp inspect modules .
+scarp inspect modules --affected=2 --json .
+~~~
+
+`next_hop` से हर importer का सबसे छोटा रास्ता समझें। Report में dependencies पहले आती हैं; यह केवल static analysis है, rebuild नहीं।
+
+Native x86-64 और freestanding C11 में integer और Boolean matching सीमित रूप से उपलब्ध है। Native string या payload वाली variant matching इसमें नहीं है। Windows और Linux x86-64 native executable targets अलग हैं; macOS ARM64 archive compiler चलाता है, native macOS executables नहीं बनाता।
+
+[SHA-256 और scoped release notes](/hi/releases/v0.0.9-alpha.2).
 
 ## CLI और entrypoint चुनाव
 
@@ -120,7 +144,7 @@ invalid denominator
 
 `a/b` और `c/d` के लिए फ़ंक्शन पहले `g = gcd(b,d)` निकालता है। फिर अंश `a × (d/g) + c × (b/g)` और हर `(b/g) × d` से बनी भिन्न को सरल करता है। इससे साझा गुणनखंड होने पर दोनों हरों का पूरा गुणनफल नहीं बनाना पड़ता। उदाहरण की दोनों बड़ी भिन्नों का हर समान है। शून्य सरल होकर `0/1` बनता है।
 
-भिन्नों का क्रम निकालने के लिए tuples का क्रम न देखें। धनात्मक हरों के साथ सटीक गुणनफल `a × d` और `c × b` की तुलना करें। बीच की BigInt गणनाओं पर भी अंक, मेमोरी आवंटन और कार्य की सीमाएँ लागू हैं। संसाधन सीमा की त्रुटि को `None` नहीं संभालता। उदाहरण को प्रकाशित [v0.0.7-alpha.5](/hi/releases/v0.0.7-alpha.5) और [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1) के Linux कंपाइलर पर जाँचा गया है।
+भिन्नों का क्रम निकालने के लिए tuples का क्रम न देखें। धनात्मक हरों के साथ सटीक गुणनफल `a × d` और `c × b` की तुलना करें। बीच की BigInt गणनाओं पर भी अंक, मेमोरी आवंटन और कार्य की सीमाएँ लागू हैं। संसाधन सीमा की त्रुटि को `None` नहीं संभालता। उदाहरण को प्रकाशित [v0.0.7-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5) और [v0.0.8-alpha.1](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.1) के Linux कंपाइलर पर जाँचा गया है।
 
 ## Generic functions, strings और Lifetime
 
@@ -136,7 +160,7 @@ Experimental native-object backend pure integer functions, 16 तक required in
 
 [वर्तमान release guide](/hi/guide/alpha7-first) में array concatenation, integer reductions और native सीमाएँ पढ़ें।
 
-## वर्तमान compiler में क्या उपलब्ध नहीं है?
+## ऐतिहासिक v0.0.7-alpha.5 की native सीमाएँ
 
 ELF64 object emission अब experimental CLI से उपलब्ध है; C11 emission और checked aggregate layout planning Rust host APIs हैं। सामान्य executable linking, recursion, external calls, heap-backed values और general aggregate parameters/results उपलब्ध नहीं हैं। Flat integer/Boolean arrays, tuples और records private bounded native stack locals के रूप में उपलब्ध हैं। Scarp experimental interpreter ही है; syntax तथा standard-library compatibility स्थिर नहीं।
 
@@ -144,8 +168,8 @@ ELF64 object emission अब experimental CLI से उपलब्ध है; 
 
 [आधिकारिक Downloads](https://scarp-lang.github.io/downloads/), [वर्तमान इंस्टॉलेशन](/hi/guide/install-latest), [वर्तमान भाषा पाठ](/hi/guide/alpha7-first) तथा [compiler का मूल source](https://github.com/scarp-lang/scarp/tree/e36ad4164244742bdfea65465783e274686dacda) पढ़ें। पुराने version-specific pages अब current search/navigation में नहीं दिखते; उनके परीक्षण Git में सुरक्षित हैं।
 
-## Alpha.5: tensors और सीमित Linux executable
+## ऐतिहासिक v0.0.7-alpha.5: tensors और सीमित Linux executable
 
 `tensor<float, ...>` shape type में शामिल करता है। Immutable source tensors में shape-checked indexing, broadcasting, batched `matmul`, gradient computation और bounded SGD/Adam/AdamW updates उपलब्ध हैं। `i8`–`i128` तथा `u8`–`u128` के लिए explicit checked conversions हैं। `scarp native-exe` Linux x86-64 पर bounded pure scalar subset बनाता है; यह general compiler नहीं और `scarp exec` अभी interpreter है।
 
-[Alpha.5 का पूरा पाठ](/hi/guide/tensors-and-native-alpha5) · [Published release](/hi/releases/v0.0.7-alpha.5).
+[Alpha.5 का पूरा पाठ](/hi/guide/tensors-and-native-alpha5) · [Published release](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5).

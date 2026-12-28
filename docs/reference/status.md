@@ -5,7 +5,7 @@
 
 **Get the latest binaries:** [Official Scarp Downloads](https://scarp-lang.github.io/downloads/) · [Current installation](/guide/install-latest). The historical release table preserves original compiler source and conformance evidence.
 
-**Latest published compiler: [v0.0.7-alpha.5](/releases/v0.0.7-alpha.5), November 29, 2026.** Source tensors and gradients, fixed-width integers, bounded Linux native executables and checksummed BigInt files; not general native compilation.
+**Latest published compiler: [v0.0.9-alpha.2](/releases/v0.0.9-alpha.2).** The bounded native x86-64 and freestanding C11 paths support integer and Boolean matching. Project tooling adds test sharding and import-impact inspection; exec still interprets .srp source.
 
 For current downloads use the [published v0.0.7-alpha.5 archives and checksum pairs](/releases/v0.0.7-alpha.5). The [alpha.1 installation walkthrough](/guide/installation-alpha6) stays pinned to its tagged source. For the older alpha.5 release, start with [published alpha.5 installation](/guide/installation-alpha5) and [alpha.5 CLI](/tooling/cli-alpha5). The earlier [alpha.4 project quickstart](/guide/quickstart-alpha4) remains useful for the unchanged creation workflow. The [alpha.3 CLI reference](/tooling/cli) remains useful for individual file commands. Use the [version compatibility guide](/reference/compatibility) before migrating existing projects.
 

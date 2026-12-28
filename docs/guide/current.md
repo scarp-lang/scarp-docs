@@ -2,11 +2,11 @@
 
 <!-- scarp-cli-release: v0.0.7-alpha.5 -->
 
-The recommended compiler for new users is the to read the documentation-reviewed **[v0.0.7-alpha.5](/releases/v0.0.7-alpha.5)** compatibility notes before choosing a package. The newer public compiler **[v0.0.8-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.5)** is experimental; get its platform packages and matching SHA-256 files from that official release. Version-pinned examples below describe the reviewed guide baseline, not a new compatibility certification.
+The recommended compiler for new users is [v0.0.9-alpha.2](/releases/v0.0.9-alpha.2). The pinned v0.0.7-alpha.5 examples below retain their original evidence; use the [current reference](/reference/current) for workflows added in v0.0.9-alpha.2.
 
 ## Step 1: Install the correct package
 
-Use the verified release page for the package and its matching checksum. The website shortcuts below still point to its own reviewed snapshot; check the version they resolve to before using these guide examples.
+Use the official release page for the archive and its checksum. Confirm which release the website shortcuts resolve to before comparing hashes.
 
 - [Windows x64 latest](https://scarp-lang.github.io/downloads/windows/latest)
 - [Linux x64 latest](https://scarp-lang.github.io/downloads/linux/latest)
@@ -78,7 +78,7 @@ This time `verify` rejects the program with `E0015` because an integer binding c
 
 The published alpha.5 release adds typed tensors, gradient computation, bounded optimizers, checked fixed-width integers and a limited Linux native-exe command. Earlier interpreted language features remain available.
 
-The [current compiler reference](/reference/current) summarizes what is demonstrably available in this release, including exact decimal literals, tuple operations, source entrypoint selection, and Lifetime behavior. The [release notes](/releases/v0.0.7-alpha.5) provide immutable source provenance and published checksums.
+The [current compiler reference](/reference/current) summarizes what is demonstrably available in this release, including exact decimal literals, tuple operations, source entrypoint selection, and Lifetime behavior. The [release notes](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5) provide immutable source provenance and published checksums.
 
 Read [systems programming and Rust embedding](/guide/alpha7-first) for array concatenation, integer reductions and native ABI boundaries.
 

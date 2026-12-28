@@ -1,0 +1,31 @@
+# Preserve bytes consumed by toolchain regressions and pinned compiler evidence.
+/.github/dependabot.yml text eol=lf
+/conformance/v007-alpha5/tensor_learning.srp text eol=lf
+/conformance/v007-alpha5/tensor_learning.stdout text eol=lf
+/conformance/v007-alpha5/native_linux_exit.srp text eol=lf
+
+# Canonical bytes for the fixed baseline conformance/manifest.json Git blob checks.
+/conformance/programs/functions.srp text eol=lf
+/conformance/programs/functions.stdout text eol=lf
+/conformance/programs/hello.srp text eol=lf
+/conformance/programs/hello.stdout text eol=lf
+/conformance/programs/loops.srp text eol=lf
+/conformance/programs/loops.stdout text eol=lf
+/conformance/programs/module_demo.srp text eol=lf
+/conformance/programs/module_demo.stdout text eol=lf
+/conformance/programs/modules/linear.srp text eol=lf
+/conformance/programs/modules/settings.srp text eol=lf
+/conformance/programs/output.srp text eol=lf
+/conformance/programs/output.stdout text eol=lf
+/conformance/programs/repeat.srp text eol=lf
+/conformance/programs/repeat.stdout text eol=lf
+/conformance/programs/vectors.srp text eol=lf
+/conformance/programs/vectors.stdout text eol=lf
+/conformance/programs/matrix_forward.srp text eol=lf
+/conformance/programs/matrix_forward.stdout text eol=lf
+/conformance/programs/matrix_classification.srp text eol=lf
+/conformance/programs/matrix_classification.stdout text eol=lf
+/conformance/programs/matrix_probabilities.srp text eol=lf
+/conformance/programs/matrix_probabilities.stdout text eol=lf
+/conformance/programs/matrix_targets.srp text eol=lf
+/conformance/programs/matrix_targets.stdout text eol=lf

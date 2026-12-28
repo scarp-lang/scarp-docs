@@ -1,6 +1,6 @@
 # Scarp का परिचय
 
-**नवीनतम प्रकाशित compiler [v0.0.7-alpha.5](https://github.com/scarp-lang/scarp/releases/tag/v0.0.7-alpha.5) है।** Generic functions, contextual type inference, generic Option/Result, bounded string operators तथा private aggregate locals के साथ experimental native integer specialization; सामान्य native executable compiler नहीं। [वर्तमान release](/hi/releases/v0.0.7-alpha.5) · [ऐतिहासिक alpha.18](/hi/releases/v0.0.6-alpha.18) · [पिछली alpha.17](/hi/releases/v0.0.6-alpha.17) · [Learning path](/hi/guide/learning-path)।
+**नवीनतम प्रकाशित compiler [v0.0.9-alpha.2](https://github.com/scarp-lang/scarp/releases/tag/v0.0.9-alpha.2) है।** प्रोजेक्ट tests को shards में बाँटें और module बदलने पर उसके importers देखें। Native x86-64 और freestanding C11 के सीमित subsets में integer और Boolean matching है; exec अब भी source interpret करता है।
 
 **वर्तमान compiler इंस्टॉल करें:** [आधिकारिक Scarp Downloads](https://scarp-lang.github.io/downloads/) · [नई इंस्टॉलेशन गाइड](/hi/guide/install-latest)। यह नए इंस्टॉलेशन का अनुशंसित रास्ता है; पुराने उदाहरण अपने मूल release पर सत्यापित हैं।
 
