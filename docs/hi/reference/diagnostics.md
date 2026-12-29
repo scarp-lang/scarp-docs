@@ -48,3 +48,14 @@ Scarp त्रुटि होने पर आमतौर पर `error[E000X
 **प्रकाशित प्रमाण:** [न्यूमेरिकल त्रुटियाँ](https://github.com/scarp-lang/scarp/blob/v0.0.5-alpha.1/docs/reference/numerical-errors.md) और [टाइल का व्यवहार](https://github.com/scarp-lang/scarp/blob/v0.0.5-alpha.1/docs/tiles.md)। वास्तविक error text और caret स्थान source तथा platform के अनुसार बदल सकते हैं।
 
 हर error में फ़ाइल की पहली detected समस्या आती है; बाद में अतिरिक्त समस्याएँ मिल सकती हैं। Syntax/name validation arithmetic evaluation से पहले होता है। [समस्या निवारण](/hi/tooling/troubleshooting) और [official diagnostic reference](https://github.com/scarp-lang/scarp/blob/v0.0.5-alpha.1/docs/reference/diagnostics.md) विस्तृत सूची रखते हैं।
+
+## v0.0.8-alpha.9 में स्थानीय CLI की जाँच
+
+[Scarp v0.0.8-alpha.9](https://github.com/scarp-lang/scarp/releases/tag/v0.0.8-alpha.9) में त्रुटि के आसपास का स्रोत बेहतर दिखता है। JSON schema 1 का प्रारूप नहीं बदला है।
+
+```sh
+scarp verify --diagnostic-format=json example.srp
+scarp exec --diagnostic-format=json example.srp
+```
+
+`verify` प्रोग्राम चलाए बिना उसकी जाँच करता है। कोई प्रोग्राम जाँच में सफल हो सकता है, पर चलने पर शून्य से भाग देने जैसी त्रुटि दे सकता है। प्रोग्राम का आउटपुट stdout पर और त्रुटि stderr पर अलग रखें। JSON में `span` UTF-8 बाइट की सीमा है; पंक्ति और कॉलम की गिनती 1 से शुरू होती है और कॉलम Unicode scalar values गिनता है।
